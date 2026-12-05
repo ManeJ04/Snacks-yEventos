@@ -1,0 +1,1708 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snacks & More | Control de Evento</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --navy:#263445;
+    --sidebar:#202c3a;
+    --bg:#f4f6f8;
+    --border:#e5ebf0;
+    --muted:#788494;
+    --green:#398261;
+    --red:#b45353;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--navy);
+    font:14px 'Segoe UI',Arial,sans-serif;
+}
+.text-muted,.form-text { color:var(--muted)!important; }
+[hidden] { display:none!important; }
+
+/* NAVEGACIÓN LATERAL */
+.navbar-tarsi {
+    position:fixed;
+    inset:0 auto 0 0;
+    width:245px;
+    z-index:100;
+    background:var(--sidebar);
+    padding:27px 18px!important;
+    overflow-y:auto;
+    align-items:stretch;
+}
+.navbar-tarsi .container {
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:23px;
+    padding:0;
+}
+.navbar-tarsi .navbar-brand {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    margin:0;
+    padding-bottom:24px;
+    border-bottom:1px solid #ffffff20;
+    white-space:normal;
+}
+.navbar-tarsi img {
+    width:45px;
+    height:45px;
+    object-fit:contain;
+    border-radius:9px;
+}
+.navbar-tarsi .navbar-brand span {
+    color:white;
+    font-size:15px;
+    font-weight:700;
+    line-height:1.4;
+}
+.side-label {
+    margin-bottom:10px;
+    color:#94a6b8;
+    font-size:10px;
+    font-weight:750;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+.side-menu { display:grid;gap:7px; }
+.side-menu a {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:12px;
+    color:#c8d3de;
+    border:1px solid transparent;
+    border-radius:9px;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:650;
+}
+.side-menu a:hover {
+    background:#ffffff10;
+    color:white;
+}
+.side-menu a.active {
+    background:#ffffff17;
+    border-color:#ffffff16;
+    color:white;
+}
+.side-icon {
+    display:grid;
+    place-items:center;
+    flex:0 0 29px;
+    width:29px;
+    height:29px;
+    background:#ffffff12;
+    border-radius:8px;
+    font-size:16px;
+}
+.side-footer {
+    display:grid;
+    gap:12px;
+    margin-top:auto;
+}
+.side-user {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px;
+    border:1px solid #ffffff15;
+    border-radius:9px;
+    background:#ffffff0b;
+}
+.side-avatar {
+    display:grid;
+    place-items:center;
+    flex:0 035px;
+    width:35px;
+    height:35px;
+    background:#ffffff18;
+    border-radius:9px;
+    color:white;
+    font-weight:750;
+}
+.side-user strong {
+    display:block;
+    color:white;
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+.side-user small {
+    color:#aebccc;
+    font-size:11px;
+}
+.side-back {
+    display:block;
+    padding:12px;
+    background:#ffffff10;
+    border:1px solid #ffffff25;
+    border-radius:8px;
+    color:white;
+    text-decoration:none;
+    text-align:center;
+    font-size:12px;
+    font-weight:650;
+}
+.side-back:hover { background:#354557;color:white; }
+
+/* CONTENIDO */
+main.container {
+    width:calc(100% - 245px);
+    max-width:none;
+    margin-left:245px;
+    padding:32px 30px 55px!important;
+}
+.page-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+}
+.page-heading h1 {
+    margin:0 0 7px;
+    font-size:27px;
+    font-weight:780;
+    letter-spacing:-.5px;
+}
+.page-heading p {
+    margin:0;
+    color:var(--muted);
+    font-size:13px;
+}
+.eyebrow {
+    display:block;
+    margin-bottom:8px;
+    color:#8998a8;
+    font-size:10px;
+    font-weight:750;
+    letter-spacing:1.1px;
+    text-transform:uppercase;
+}
+
+/* BOTONES */
+.btn {
+    border-radius:8px;
+    font-size:12px;
+    font-weight:650;
+}
+.btn-tarsi {
+    background:var(--navy);
+    border:1px solid var(--navy);
+    color:white;
+}
+.btn-tarsi:hover {
+    background:#41546a;
+    border-color:#41546a;
+    color:white;
+}
+.btn-outline-primary {
+    background:white;
+    color:var(--navy);
+    border-color:#dce3e9;
+}
+.btn-outline-primary:hover {
+    color:var(--navy);
+    background:#edf2f6;
+    border-color:#c6d1dc;
+}
+.btn-success {
+    background:var(--green);
+    border-color:var(--green);
+}
+.btn-success:hover {
+    background:#306d52;
+    border-color:#306d52;
+}
+.btn-main {
+    min-height:43px;
+    padding:11px 17px;
+    font-size:13px;
+}
+
+/* INDICADORES */
+.metric-card {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    height:100%;
+    padding:19px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    box-shadow:0 2px 8px #20304008;
+}
+.metric-card small {
+    display:block;
+    margin-bottom:7px;
+    color:var(--muted);
+    font-size:11px;
+    font-weight:650;
+}
+.metric-card strong {
+    display:block;
+    color:var(--navy);
+    font-size:23px;
+    font-weight:800;
+    line-height:1.15;
+    overflow-wrap:anywhere;
+}
+.metric-icon {
+    display:grid;
+    place-items:center;
+    flex:0 0 43px;
+    width:43px;
+    height:43px;
+    border-radius:10px;
+    background:#edf2f6;
+    font-size:20px;
+}
+
+/* PANELES */
+.panel-card {
+    overflow:hidden;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:0 2px 8px #20304008;
+}
+.panel-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:20px 23px;
+    background:#fafbfd;
+    border-bottom:1px solid var(--border);
+}
+.panel-header h2 {
+    margin:0;
+    color:var(--navy);
+    font-size:17px;
+    font-weight:750;
+}
+.panel-header p {
+    margin:5px 0 0;
+    color:var(--muted);
+    font-size:12px;
+}
+.panel-body { padding:23px; }
+
+/* DETALLES GENERALES */
+.event-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:11px;
+}
+.event-dato {
+    min-width:0;
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:#f9fafc;
+    overflow-wrap:anywhere;
+}
+.event-dato small {
+    display:block;
+    margin-bottom:7px;
+    color:var(--muted);
+    font-size:11px;
+}
+.event-dato strong {
+    display:block;
+    color:var(--navy);
+    font-size:13px;
+    font-weight:700;
+}
+.event-actions { margin-top:17px; }
+
+/* ETAPAS OPERATIVAS */
+.workflow-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+    align-items:start;
+}
+.workflow-card {
+    min-width:0;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    overflow:hidden;
+    box-shadow:0 2px 8px #20304008;
+}
+.workflow-head {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:19px;
+    border-bottom:1px solid var(--border);
+    background:#fafbfd;
+}
+.workflow-icon {
+    display:grid;
+    place-items:center;
+    flex:0 0 38px;
+    width:38px;
+    height:38px;
+    background:#edf2f6;
+    border-radius:9px;
+    font-size:18px;
+}
+.workflow-head h2 {
+    margin:0 0 4px;
+    font-size:15px;
+    font-weight:750;
+}
+.workflow-head p {
+    margin:0;
+    color:var(--muted);
+    font-size:11px;
+}
+.workflow-body { padding:19px; }
+.workflow-body > p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.65;
+}
+.workflow-card.full { grid-column:1 / -1; }
+.workflow-card.final .workflow-head {
+    border-top:3px solid #57947c;
+}
+
+/* FORMULARIOS */
+.form-label {
+    margin-bottom:7px;
+    color:var(--navy);
+    font-size:12px;
+    font-weight:650;
+}
+.form-control,.form-select {
+    min-height:43px;
+    padding:11px 12px;
+    border:1px solid #dce3e9;
+    border-radius:8px;
+    background:#fbfcfd;
+    color:var(--navy);
+    font-size:13px;
+}
+.form-control:focus,.form-select:focus {
+    background:white;
+    border-color:#829aaf;
+    box-shadow:0 0 0 3px #829aaf20;
+}
+.form-check-input:checked {
+    background-color:var(--navy);
+    border-color:var(--navy);
+}
+.form-check-label { font-size:12px; }
+.form-text {
+    color:var(--muted);
+    font-size:11px;
+}
+textarea.form-control { resize:vertical; }
+.check-item {
+    padding:12px;
+    background:#f8fafb;
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+.aviso {
+    padding:14px;
+    background:#fff9ef;
+    border:1px solid #f0dfc4;
+    border-radius:8px;
+    color:#80602f;
+    font-size:12px;
+    line-height:1.65;
+}
+.alert {
+    border-radius:8px;
+    font-size:12px;
+    line-height:1.65;
+}
+
+/* GARANTÍA */
+.money-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:11px;
+    margin-bottom:18px;
+}
+.money-box {
+    min-width:0;
+    padding:16px;
+    background:#f8fafb;
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+.money-box small {
+    display:block;
+    margin-bottom:8px;
+    color:var(--muted);
+    font-size:11px;
+}
+.money-box strong {
+    display:block;
+    font-size:22px;
+    font-weight:800;
+    overflow-wrap:anywhere;
+}
+.money-box .estado-garantia {
+    font-size:14px;
+    text-transform:capitalize;
+}
+.plan-devolucion {
+    margin:17px 0;
+    padding:18px;
+    background:#f0f5f9;
+    border:1px solid #d8e5ef;
+    border-radius:9px;
+}
+.plan-devolucion h3 {
+    margin:0 0 14px;
+    font-size:14px;
+    font-weight:750;
+}
+#totalDevolver {
+    color:var(--green);
+    font-size:21px;
+    font-weight:800;
+}
+#planDevoluciones {
+    margin-top:12px;
+    font-size:12px;
+}
+#planDevoluciones > div:last-child {
+    border-bottom:0!important;
+}
+
+/* HISTORIAL */
+.table-responsive {
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+.table { margin:0;font-size:12px; }
+.table thead th {
+    background:#f7f9fb;
+    color:#64748b;
+    font-weight:650;
+    white-space:nowrap;
+}
+.table th,.table td {
+    padding:12px 10px;
+    border-color:var(--border);
+}
+.badge {
+    padding:7px 10px;
+    border-radius:6px;
+    font-size:10px;
+    font-weight:650;
+}
+
+/* RESPONSIVE */
+@media(max-width:1450px) {
+    .event-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:1100px) {
+    .workflow-grid { grid-template-columns:1fr; }
+    .workflow-card.full { grid-column:auto; }
+}
+@media(max-width:991px) {
+    .navbar-tarsi {
+        position:relative;
+        width:100%;
+        padding:16px 18px!important;
+    }
+    .navbar-tarsi .container {
+        height:auto;
+        flex-direction:row;
+        align-items:center;
+        justify-content:space-between;
+        flex-wrap:wrap;
+    }
+    .navbar-tarsi .navbar-brand {
+        padding:0;
+        border:0;
+    }
+    .side-menu { display:flex;flex-wrap:wrap; }
+    .side-label { display:none; }
+    .side-footer { margin:0; }
+    main.container {
+        width:100%;
+        margin:0;
+        padding:23px 17px!important;
+    }
+}
+@media(max-width:650px) {
+    .page-heading h1 { font-size:23px; }
+    .side-menu,.side-footer { width:100%; }
+    .event-grid,.money-grid { grid-template-columns:1fr 1fr; }
+    .panel-header,.panel-body { padding:17px; }
+    .workflow-head,.workflow-body { padding:16px; }
+}
+@media(max-width:400px) {
+    .event-grid,.money-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BARRA LATERAL -->
+<nav class="navbar navbar-tarsi">
+    <div class="container">
+
+        <a href="/" class="navbar-brand">
+            <img src="/img/logo.jpg" alt="Snacks & More">
+            <span>Control de Eventos</span>
+        </a>
+
+        <div>
+            <div class="side-label">Seguimiento del evento</div>
+            <div class="side-menu">
+                <a href="#informacionEvento" class="active">
+                    <span class="side-icon">▦</span>
+                    Información general
+                </a>
+                <a href="#aperturaEvento">
+                    <span class="side-icon">🔑</span>
+                    Apertura
+                </a>
+                <a href="#inspeccionEvento">
+                    <span class="side-icon">📋</span>
+                    Inspección
+                </a>
+                <a href="#garantiaEvento">
+                    <span class="side-icon">💳</span>
+                    Garantía
+                </a>
+                <a href="#finalizacionEvento">
+                    <span class="side-icon">✓</span>
+                    Finalización
+                </a>
+                <a href="#historialEvento">
+                    <span class="side-icon">☷</span>
+                    Historial
+                </a>
+            </div>
+        </div>
+
+        <div class="side-footer">
+            <div class="side-user">
+                <div class="side-avatar">
+                    <%= usuario.nombre.charAt(0).toUpperCase() %>
+                </div>
+                <div>
+                    <strong><%= usuario.nombre %></strong>
+                    <small><%= usuario.rol %></small>
+                </div>
+            </div>
+
+            <a href="/caja/eventos" class="side-back">
+                Volver a Reservaciones
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- ENCABEZADO -->
+    <header class="page-heading">
+        <div>
+            <span class="eyebrow">Eventos / Seguimiento</span>
+            <h1>Control del Evento #<%= reserva.id %></h1>
+            <p>Supervisa la apertura, inspección, garantía y cierre del evento.</p>
+        </div>
+
+        <span class="badge fs-6 <%= reserva.estado === 'finalizada'
+            ? 'bg-success'
+            : reserva.estado === 'en_curso'
+                ? 'bg-primary'
+                : reserva.estado === 'confirmada'
+                    ? 'bg-info text-dark'
+                    : reserva.estado === 'pendiente'
+                        ? 'bg-warning text-dark'
+                        : 'bg-danger' %>">
+            <%= reserva.estado.toUpperCase().replace('_', ' ') %>
+        </span>
+    </header>
+
+    <!-- MENSAJES -->
+    <% if (typeof mensaje !== 'undefined' && mensaje) { %>
+        <div class="alert alert-success mb-4"><%= mensaje %></div>
+    <% } %>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger mb-4"><%= error %></div>
+    <% } %>
+
+    <!-- INDICADORES -->
+    <section class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Asistentes</small>
+                    <strong><%= reserva.cantidad_personas %></strong>
+                </div>
+                <span class="metric-icon">👥</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Depósito recibido</small>
+                    <strong>$<%= (montoGarantia / 100).toFixed(2) %></strong>
+                </div>
+                <span class="metric-icon">💳</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Inspección</small>
+                    <strong><%= inspeccion ? 'Registrada' : 'Pendiente' %></strong>
+                </div>
+                <span class="metric-icon">📋</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Garantía</small>
+                    <strong><%= garantiaResuelta ? 'Resuelta' : 'Pendiente' %></strong>
+                </div>
+                <span class="metric-icon">✓</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFORMACIÓN GENERAL -->
+    <section id="informacionEvento" class="panel-card mb-4">
+        <div class="panel-header">
+            <div>
+                <h2>Información del Evento</h2>
+                <p>Datos de contratación, responsables y horarios.</p>
+            </div>
+
+            <a href="/caja/eventos/<%= reserva.id %>/pagos"
+               class="btn btn-outline-primary">
+                Ver pagos e historial
+            </a>
+        </div>
+
+        <div class="panel-body">
+            <div class="event-grid">
+                <div class="event-dato">
+                    <small>Cliente</small>
+                    <strong><%= reserva.cliente_nombre %></strong>
+                </div>
+                <div class="event-dato">
+                    <small>Salón</small>
+                    <strong><%= reserva.salon_nombre %></strong>
+                </div>
+                <div class="event-dato">
+                    <small>Paquete</small>
+                    <strong><%= reserva.paquete_nombre %></strong>
+                </div>
+                <div class="event-dato">
+                    <small>Asistentes contratados</small>
+                    <strong>
+                        <%= reserva.cantidad_personas %>
+                        de máximo <%= reserva.capacidad_maxima %>
+                    </strong>
+                </div>
+                <div class="event-dato">
+                    <small>Inicio</small>
+                    <strong><%= reserva.inicio_texto %></strong>
+                </div>
+                <div class="event-dato">
+                    <small>Finalización programada</small>
+                    <strong><%= reserva.fin_texto %></strong>
+                </div>
+                <div class="event-dato">
+                    <small>Adulto responsable</small>
+                    <strong><%= reserva.responsable_nombre %></strong>
+                </div>
+                <div class="event-dato">
+                    <small>Teléfono del responsable</small>
+                    <strong><%= reserva.responsable_telefono %></strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ETAPAS -->
+    <div class="workflow-grid mb-4">
+
+        <!-- APERTURA -->
+        <section id="aperturaEvento" class="workflow-card">
+            <div class="workflow-head">
+                <span class="workflow-icon">🔑</span>
+                <div>
+                    <h2>01 · Apertura del salón</h2>
+                    <p>Verificación del adulto responsable</p>
+                </div>
+            </div>
+
+            <div class="workflow-body">
+
+                <% if (Number(reserva.responsable_presente) === 1) { %>
+
+                    <div class="alert alert-success mb-0">
+                        Adulto responsable verificado.
+
+                        <% if (reserva.verificado_texto) { %>
+                            <div class="small mt-2">
+                                Fecha: <%= reserva.verificado_texto %>
+                            </div>
+                        <% } %>
+                    </div>
+
+                <% } else if (reserva.estado === 'confirmada') { %>
+
+                    <% if (Number(reserva.dentro_horario) === 1) { %>
+
+                        <p>
+                            Verifica físicamente que el adulto
+                            registrado está presente y acreditó
+                            su identidad antes de abrir el salón.
+                        </p>
+
+                        <form action="/eventos/<%= reserva.id %>/iniciar"
+                              method="POST"
+                              onsubmit="return confirm('¿Confirmas que el adulto responsable está presente y que el salón puede abrirse?')">
+
+                            <div class="mb-3">
+                                <label for="responsableConfirmado"
+                                       class="form-label">
+                                    Nombre del adulto verificado
+                                </label>
+
+                                <input type="text"
+                                       id="responsableConfirmado"
+                                       name="responsable_confirmado"
+                                       class="form-control"
+                                       maxlength="120"
+                                       autocomplete="off"
+                                       placeholder="Nombre completo"
+                                       required>
+
+                                <div class="form-text mt-2">
+                                    Debe coincidir con el responsable
+                                    registrado en la reservación.
+                                </div>
+                            </div>
+
+                            <div class="check-item mb-2">
+                                <div class="form-check">
+                                    <input type="checkbox"
+                                           id="adultoPresente"
+                                           name="adulto_presente"
+                                           value="1"
+                                           class="form-check-input"
+                                           required>
+
+                                    <label for="adultoPresente"
+                                           class="form-check-label">
+                                        El adulto responsable está presente.
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="check-item mb-3">
+                                <div class="form-check">
+                                    <input type="checkbox"
+                                           id="identidadVerificada"
+                                           name="identidad_verificada"
+                                           value="1"
+                                           class="form-check-input"
+                                           required>
+
+                                    <label for="identidadVerificada"
+                                           class="form-check-label">
+                                        Verifiqué físicamente su identidad.
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-success btn-main w-100">
+                                Verificar y abrir salón
+                            </button>
+                        </form>
+
+                    <% } else { %>
+
+                        <div class="aviso">
+                            El salón solo puede abrirse durante
+                            el horario contratado:
+                            <strong>
+                                <%= reserva.inicio_texto %>
+                                a <%= reserva.fin_texto %>.
+                            </strong>
+                        </div>
+
+                    <% } %>
+
+                <% } else if (reserva.estado === 'pendiente') { %>
+
+                    <div class="aviso">
+                        Esta reservación todavía no está confirmada.
+                        Primero deben completarse sus pagos.
+                    </div>
+
+                <% } else { %>
+
+                    <div class="alert alert-secondary mb-0">
+                        La apertura ya no está disponible
+                        para este estado del evento.
+                    </div>
+
+                <% } %>
+            </div>
+        </section>
+
+        <!-- INSPECCIÓN -->
+        <section id="inspeccionEvento" class="workflow-card">
+            <div class="workflow-head">
+                <span class="workflow-icon">📋</span>
+                <div>
+                    <h2>02 · Inspección final</h2>
+                    <p>Revisión de limpieza e instalaciones</p>
+                </div>
+            </div>
+
+            <div class="workflow-body">
+
+                <% if (inspeccion) { %>
+                    <div class="alert alert-info">
+                        <strong>
+                            Inspección registrada:
+                            <%= inspeccion.revisado_texto %>
+                        </strong>
+
+                        <div class="small mt-2">
+                            <%= Number(inspeccion.basura_fuera_area) === 1
+                                ? 'Basura fuera de lugar. ' : '' %>
+
+                            <%= Number(inspeccion.comida_tirada) === 1
+                                ? 'Comida tirada. ' : '' %>
+
+                            <%= Number(inspeccion.danos_mobiliario) === 1
+                                ? 'Daños al mobiliario. ' : '' %>
+
+                            <%= Number(inspeccion.danos_brincolin) === 1
+                                ? 'Daños al brincolín. ' : '' %>
+
+                            <%= !inspeccion.basura_fuera_area &&
+                                !inspeccion.comida_tirada &&
+                                !inspeccion.danos_mobiliario &&
+                                !inspeccion.danos_brincolin
+                                    ? 'Sin incidencias.' : '' %>
+                        </div>
+
+                        <% if (inspeccion.observaciones) { %>
+                            <p class="mb-0 mt-2">
+                                <%= inspeccion.observaciones %>
+                            </p>
+                        <% } %>
+                    </div>
+                <% } %>
+
+                <% if (
+                    usuario.rol === 'admin' &&
+                    reserva.estado === 'en_curso' &&
+                    Number(reserva.horario_terminado) === 1 &&
+                    !garantiaResuelta
+                ) { %>
+
+                    <p>
+                        Revisa limpieza, brincolines y mobiliario.
+                        La suciedad normal del piso no debe
+                        considerarse una incidencia.
+                    </p>
+
+                    <form action="/admin/eventos/<%= reserva.id %>/inspeccion"
+                          method="POST"
+                          onsubmit="return confirm('¿Guardar los resultados de la inspección?')">
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-sm-6">
+                                <div class="check-item">
+                                    <div class="form-check">
+                                        <input type="checkbox"
+                                               name="basura_fuera_area"
+                                               value="1"
+                                               id="basuraFuera"
+                                               class="form-check-input"
+                                               <%= inspeccion?.basura_fuera_area ? 'checked' : '' %>>
+
+                                        <label for="basuraFuera"
+                                               class="form-check-label">
+                                            Basura fuera del área designada
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <div class="check-item">
+                                    <div class="form-check">
+                                        <input type="checkbox"
+                                               name="comida_tirada"
+                                               value="1"
+                                               id="comidaTirada"
+                                               class="form-check-input"
+                                               <%= inspeccion?.comida_tirada ? 'checked' : '' %>>
+
+                                        <label for="comidaTirada"
+                                               class="form-check-label">
+                                            Comida tirada o suciedad excesiva
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <div class="check-item">
+                                    <div class="form-check">
+                                        <input type="checkbox"
+                                               name="danos_mobiliario"
+                                               value="1"
+                                               id="danosMobiliario"
+                                               class="form-check-input"
+                                               <%= inspeccion?.danos_mobiliario ? 'checked' : '' %>>
+
+                                        <label for="danosMobiliario"
+                                               class="form-check-label">
+                                            Daños al mobiliario
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <div class="check-item">
+                                    <div class="form-check">
+                                        <input type="checkbox"
+                                               name="danos_brincolin"
+                                               value="1"
+                                               id="danosBrincolin"
+                                               class="form-check-input"
+                                               <%= inspeccion?.danos_brincolin ? 'checked' : '' %>>
+
+                                        <label for="danosBrincolin"
+                                               class="form-check-label">
+                                            Daños al brincolín
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="observacionesInspeccion"
+                                   class="form-label">
+                                Observaciones
+                            </label>
+
+                            <textarea name="observaciones"
+                                      id="observacionesInspeccion"
+                                      class="form-control"
+                                      rows="3"
+                                      maxlength="2000"
+                                      placeholder="Describe daños, basura o condiciones observadas"><%= inspeccion?.observaciones || '' %></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-tarsi btn-main w-100">
+                            Guardar inspección
+                        </button>
+                    </form>
+
+                <% } else if (usuario.rol !== 'admin') { %>
+
+                    <div class="alert alert-light border mb-0">
+                        La inspección y las decisiones sobre la
+                        garantía corresponden únicamente
+                        al administrador.
+                    </div>
+
+                <% } else if (!inspeccion) { %>
+
+                    <div class="aviso">
+                        La inspección estará disponible cuando
+                        el evento se haya abierto y finalice
+                        su horario programado.
+                    </div>
+
+                <% } %>
+            </div>
+        </section>
+
+        <!-- GARANTÍA -->
+        <section id="garantiaEvento" class="workflow-card full">
+            <div class="workflow-head">
+                <span class="workflow-icon">💳</span>
+                <div>
+                    <h2>03 · Depósito de garantía</h2>
+                    <p>Retenciones, cargos y devolución a pagadores</p>
+                </div>
+            </div>
+
+            <div class="workflow-body">
+
+                <div class="money-grid">
+                    <div class="money-box">
+                        <small>Depósito recibido</small>
+                        <strong>
+                            $<%= (montoGarantia / 100).toFixed(2) %>
+                        </strong>
+                    </div>
+
+                    <div class="money-box">
+                        <small>Monto retenido</small>
+                        <strong>
+                            $<%= Number(deposito?.monto_retenido || 0).toFixed(2) %>
+                        </strong>
+                    </div>
+
+                    <div class="money-box">
+                        <small>Estado de garantía</small>
+                        <strong class="estado-garantia">
+                            <%= deposito?.estado || 'Sin registro' %>
+                        </strong>
+                    </div>
+                </div>
+
+                <% if (garantiaResuelta) { %>
+
+                    <div class="alert alert-success mb-0">
+                        <strong>Garantía resuelta.</strong>
+
+                        <div class="row g-2 mt-2">
+                            <div class="col-md-4">
+                                Retención:
+                                <strong>
+                                    $<%= Number(deposito.monto_retenido).toFixed(2) %>
+                                </strong>
+                            </div>
+
+                            <div class="col-md-4">
+                                Devolución:
+                                <strong>
+                                    $<%= (
+                                        (
+                                            montoGarantia -
+                                            Math.round(Number(deposito.monto_retenido) * 100)
+                                        ) / 100
+                                    ).toFixed(2) %>
+                                </strong>
+                            </div>
+
+                            <div class="col-md-4">
+                                Cargo adicional:
+                                <strong>
+                                    $<%= Number(deposito.cargo_adicional).toFixed(2) %>
+                                </strong>
+                            </div>
+                        </div>
+
+                        <% if (deposito.motivo_retencion) { %>
+                            <p class="mt-3 mb-0">
+                                Motivo: <%= deposito.motivo_retencion %>
+                            </p>
+                        <% } %>
+                    </div>
+
+                <% } else if (
+                    usuario.rol === 'admin' &&
+                    reserva.estado === 'en_curso' &&
+                    inspeccion &&
+                    deposito?.estado === 'recibido'
+                ) { %>
+
+                    <p>
+                        Define cuánto se retendrá de la garantía
+                        y si corresponde aplicar un cargo adicional.
+                        Las devoluciones deben efectuarse al pagador
+                        original y mediante el mismo método de pago.
+                    </p>
+
+                    <form action="/admin/eventos/<%= reserva.id %>/garantia/resolver"
+                          method="POST"
+                          id="formResolverGarantia">
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="montoRetenido" class="form-label">
+                                    Importe a retener ($)
+                                </label>
+
+                                <input type="number"
+                                       id="montoRetenido"
+                                       name="monto_retenido"
+                                       class="form-control"
+                                       min="0"
+                                       max="<%= (montoGarantia / 100).toFixed(2) %>"
+                                       step="0.01"
+                                       value="0.00"
+                                       required>
+
+                                <div class="form-text mt-2">
+                                    Máximo:
+                                    $<%= (montoGarantia / 100).toFixed(2) %>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="cargoAdicional" class="form-label">
+                                    Cargo adicional ($)
+                                </label>
+
+                                <input type="number"
+                                       id="cargoAdicional"
+                                       name="cargo_adicional"
+                                       class="form-control"
+                                       min="0"
+                                       step="0.01"
+                                       value="0.00"
+                                       required>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="motivoRetencion" class="form-label">
+                                    Motivo de retención o cargo
+                                </label>
+
+                                <textarea name="motivo_retencion"
+                                          id="motivoRetencion"
+                                          class="form-control"
+                                          rows="3"
+                                          maxlength="500"
+                                          placeholder="Obligatorio si existe retención o cargo"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="plan-devolucion">
+                            <h3>Distribución de la devolución</h3>
+
+                            <div class="d-flex justify-content-between align-items-center gap-2">
+                                <span>Total a devolver</span>
+                                <strong id="totalDevolver">$0.00</strong>
+                            </div>
+
+                            <p class="small text-muted mt-3 mb-0">
+                                Realiza cada devolución al pagador
+                                original utilizando exactamente
+                                su método de pago.
+                            </p>
+
+                            <div id="planDevoluciones"></div>
+                        </div>
+
+                        <div class="check-item mb-3"
+                             id="bloqueConfirmacionDevolucion">
+                            <div class="form-check">
+                                <input type="checkbox"
+                                       id="devolucionesRealizadas"
+                                       name="devoluciones_realizadas"
+                                       value="1"
+                                       class="form-check-input">
+
+                                <label for="devolucionesRealizadas"
+                                       class="form-check-label">
+                                    Confirmo que ya realicé físicamente
+                                    todas las devoluciones indicadas
+                                    a los pagadores originales, por
+                                    sus mismos métodos de pago.
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="aviso mb-3">
+                            El sistema registra la devolución en MySQL,
+                            pero no envía transferencias ni devuelve
+                            efectivo automáticamente. No confirmes
+                            antes de entregar el dinero.
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-tarsi btn-main w-100">
+                            Resolver garantía
+                        </button>
+                    </form>
+
+                <% } else { %>
+
+                    <div class="aviso">
+                        La resolución de la garantía requiere
+                        una inspección final y autorización
+                        del administrador.
+                    </div>
+
+                <% } %>
+            </div>
+        </section>
+
+        <!-- CARGOS ADICIONALES -->
+        <% if (garantiaResuelta && cargoAdicional > 0) { %>
+
+            <section id="cargosAdicionales" class="workflow-card full">
+                <div class="workflow-head">
+                    <span class="workflow-icon">💰</span>
+                    <div>
+                        <h2>04 · Cargos adicionales</h2>
+                        <p>Registro y seguimiento de pagos por incidencias</p>
+                    </div>
+                </div>
+
+                <div class="workflow-body">
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <div class="money-box">
+                                <small>Cargo autorizado</small>
+                                <strong>
+                                    $<%= (cargoAdicional / 100).toFixed(2) %>
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="money-box">
+                                <small>Pendiente</small>
+                                <strong>
+                                    $<%= (pendienteMulta / 100).toFixed(2) %>
+                                </strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <% if (
+                        reserva.estado === 'en_curso' &&
+                        pendienteMulta > 0
+                    ) { %>
+
+                        <form action="/eventos/<%= reserva.id %>/multa"
+                              method="POST"
+                              onsubmit="return confirm('¿Confirmas que recibiste este pago adicional?')">
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">
+                                        Importe recibido ($)
+                                    </label>
+
+                                    <input type="number"
+                                           name="monto"
+                                           class="form-control"
+                                           min="0.01"
+                                           max="<%= (pendienteMulta / 100).toFixed(2) %>"
+                                           step="0.01"
+                                           required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">
+                                        Método de pago
+                                    </label>
+
+                                    <select name="metodo_pago"
+                                            class="form-select"
+                                            required>
+                                        <option value="efectivo">
+                                            Efectivo
+                                        </option>
+                                        <option value="tarjeta">
+                                            Tarjeta
+                                        </option>
+                                        <option value="transferencia">
+                                            Transferencia
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">
+                                        Nombre de quien realiza el pago
+                                    </label>
+
+                                    <input type="text"
+                                           name="nombre_pagador"
+                                           class="form-control"
+                                           maxlength="120"
+                                           value="<%= reserva.cliente_nombre %>"
+                                           required>
+                                </div>
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-tarsi btn-main mt-3">
+                                Registrar cargo recibido
+                            </button>
+                        </form>
+
+                    <% } else if (pendienteMulta === 0) { %>
+
+                        <div class="alert alert-success mb-0">
+                            Cargo adicional completamente pagado.
+                        </div>
+
+                    <% } %>
+                </div>
+            </section>
+
+        <% } %>
+
+        <!-- FINALIZACIÓN -->
+        <section id="finalizacionEvento" class="workflow-card full final">
+            <div class="workflow-head">
+                <span class="workflow-icon">✓</span>
+                <div>
+                    <h2>Finalización del evento</h2>
+                    <p>Cierre operativo definitivo</p>
+                </div>
+            </div>
+
+            <div class="workflow-body">
+
+                <% if (reserva.estado === 'finalizada') { %>
+
+                    <div class="alert alert-success mb-0">
+                        El evento ha finalizado correctamente.
+                        Los movimientos y la inspección
+                        quedan conservados en el sistema.
+                    </div>
+
+                <% } else if (puedeFinalizar) { %>
+
+                    <div class="alert alert-success">
+                        El horario terminó, la inspección está registrada,
+                        la garantía está resuelta y no existen
+                        cargos pendientes.
+                    </div>
+
+                    <form action="/admin/eventos/<%= reserva.id %>/finalizar"
+                          method="POST"
+                          onsubmit="return confirm('¿Finalizar definitivamente el evento?')">
+
+                        <button type="submit"
+                                class="btn btn-success btn-main w-100">
+                            Finalizar evento
+                        </button>
+                    </form>
+
+                <% } else { %>
+
+                    <div class="aviso">
+                        La finalización se habilitará cuando termine
+                        el horario del evento, exista una inspección,
+                        se resuelva la garantía y no queden
+                        cargos pendientes.
+                    </div>
+
+                <% } %>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- HISTORIAL -->
+    <section id="historialEvento" class="panel-card mb-4">
+        <div class="panel-header">
+            <div>
+                <h2>Historial de Garantía y Cargos</h2>
+                <p>Registro de movimientos relacionados con este evento.</p>
+            </div>
+
+            <span class="badge bg-light text-dark border">
+                <%= historial.length %> movimientos
+            </span>
+        </div>
+
+        <div class="panel-body">
+
+            <% if (historial.length === 0) { %>
+
+                <div class="alert alert-info mb-0">
+                    No hay movimientos registrados.
+                </div>
+
+            <% } else { %>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Movimiento</th>
+                                <th>Concepto</th>
+                                <th>Importe</th>
+                                <th>Método</th>
+                                <th>Pagador</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <% historial.forEach(pago => { %>
+                                <tr>
+                                    <td>
+                                        <strong><%= pago.movimiento %></strong>
+
+                                        <% if (pago.pago_origen_id) { %>
+                                            <div class="small text-muted">
+                                                Pago original
+                                                #<%= pago.pago_origen_id %>
+                                            </div>
+                                        <% } %>
+                                    </td>
+
+                                    <td class="text-capitalize">
+                                        <%= pago.concepto %>
+                                    </td>
+
+                                    <td class="<%= pago.movimiento === 'devolucion'
+                                        ? 'text-danger'
+                                        : 'text-success' %> fw-bold">
+
+                                        <%= pago.movimiento === 'devolucion'
+                                            ? '−' : '+' %>$<%= Number(pago.monto).toFixed(2) %>
+                                    </td>
+
+                                    <td class="text-capitalize">
+                                        <%= pago.metodo_pago %>
+                                    </td>
+
+                                    <td>
+                                        <%= pago.nombre_pagador %>
+                                    </td>
+
+                                    <td class="small">
+                                        <%= pago.fecha_texto %>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+
+            <% } %>
+        </div>
+    </section>
+
+</main>
+
+<!-- DATOS ORIGINALES DE GARANTÍA -->
+<script type="application/json"
+        id="datosPagosGarantia"><%- JSON.stringify(
+    pagosGarantia.map(pago => ({
+        id: Number(pago.id),
+        monto: Math.round(Number(pago.monto) * 100),
+        metodo: pago.metodo_pago,
+        pagador: pago.nombre_pagador
+    }))
+).replace(/</g, '\\u003c') %></script>
+
+<!-- JAVASCRIPT DE DISTRIBUCIÓN Y VALIDACIONES -->
+<script>
+    const formGarantia =
+        document.getElementById('formResolverGarantia');
+
+    if (formGarantia) {
+        const pagos = JSON.parse(
+            document.getElementById('datosPagosGarantia')
+                .textContent
+        );
+
+        const totalGarantia = Math.round(
+            Number(document.getElementById('montoRetenido').max) * 100
+        );
+
+        const inputRetenido =
+            document.getElementById('montoRetenido');
+
+        const inputCargo =
+            document.getElementById('cargoAdicional');
+
+        const motivo =
+            document.getElementById('motivoRetencion');
+
+        const confirmacion =
+            document.getElementById('devolucionesRealizadas');
+
+        const bloqueConfirmacion =
+            document.getElementById(
+                'bloqueConfirmacionDevolucion'
+            );
+
+        const plan =
+            document.getElementById('planDevoluciones');
+
+        const textoTotal =
+            document.getElementById('totalDevolver');
+
+        function pesos(valor) {
+            return '$' + (valor / 100).toFixed(2);
+        }
+
+        function calcularPlan() {
+            const retenido = Math.round(
+                Number(inputRetenido.value || 0) * 100
+            );
+
+            const cargo = Math.round(
+                Number(inputCargo.value || 0) * 100
+            );
+
+            const valido =
+                Number.isSafeInteger(retenido) &&
+                retenido >= 0 &&
+                retenido <= totalGarantia &&
+                Number.isSafeInteger(cargo) &&
+                cargo >= 0;
+
+            if (!valido) {
+                textoTotal.textContent =
+                    'Importes inválidos';
+
+                plan.replaceChildren();
+                return false;
+            }
+
+            let pendiente =
+                totalGarantia - retenido;
+
+            textoTotal.textContent =
+                pesos(pendiente);
+
+            plan.replaceChildren();
+
+            for (const pago of pagos) {
+                if (pendiente <= 0) break;
+
+                const devolver = Math.min(
+                    pendiente,
+                    pago.monto
+                );
+
+                if (devolver <= 0) continue;
+
+                const fila =
+                    document.createElement('div');
+
+                fila.className =
+                    'border-bottom py-2 small';
+
+                fila.textContent =
+                    `Pago #${pago.id}: devolver ${pesos(devolver)} ` +
+                    `a ${pago.pagador}, por ${pago.metodo}.`;
+
+                plan.appendChild(fila);
+
+                pendiente -= devolver;
+            }
+
+            bloqueConfirmacion.hidden =
+                totalGarantia - retenido === 0;
+
+            confirmacion.required =
+                totalGarantia - retenido > 0;
+
+            if (totalGarantia - retenido === 0) {
+                confirmacion.checked = false;
+
+                plan.textContent =
+                    'No corresponde realizar devolución: ' +
+                    'el depósito se retendrá completamente.';
+            }
+
+            return pendiente === 0;
+        }
+
+        inputRetenido.addEventListener(
+            'input',
+            calcularPlan
+        );
+
+        inputCargo.addEventListener(
+            'input',
+            calcularPlan
+        );
+
+        formGarantia.addEventListener(
+            'submit',
+            event => {
+                if (!calcularPlan()) {
+                    event.preventDefault();
+
+                    alert(
+                        'Revisa los montos de la garantía.'
+                    );
+
+                    return;
+                }
+
+                const retenido = Math.round(
+                    Number(inputRetenido.value || 0) * 100
+                );
+
+                const cargo = Math.round(
+                    Number(inputCargo.value || 0) * 100
+                );
+
+                if (
+                    (retenido > 0 || cargo > 0) &&
+                    !motivo.value.trim()
+                ) {
+                    event.preventDefault();
+
+                    alert(
+                        'Describe el motivo de la retención ' +
+                        'o cargo adicional.'
+                    );
+
+                    return;
+                }
+
+                const confirmar = window.confirm(
+                    '¿Resolver definitivamente la garantía?\n\n' +
+                    'Retención: ' + pesos(retenido) + '\n' +
+                    'Devolución: ' +
+                    pesos(totalGarantia - retenido) + '\n' +
+                    'Cargo adicional: ' + pesos(cargo) + '\n\n' +
+                    'Los movimientos quedarán guardados.'
+                );
+
+                if (!confirmar) {
+                    event.preventDefault();
+                }
+            }
+        );
+
+        calcularPlan();
+    }
+</script>
+
+</body>
+</html>

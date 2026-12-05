@@ -1,0 +1,1409 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snacks & More | Sustituciones e Incidencias</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --navy:#263445;
+    --sidebar:#202c3a;
+    --bg:#f4f6f8;
+    --border:#e5ebf0;
+    --muted:#788494;
+    --green:#398261;
+    --red:#b45353;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--navy);
+    font:14px 'Segoe UI',Arial,sans-serif;
+}
+[hidden]{display:none!important}
+.text-muted,.form-text{color:var(--muted)!important}
+
+/* BARRA LATERAL */
+.navbar-tarsi{
+    position:fixed;
+    inset:0 auto 0 0;
+    width:245px;
+    z-index:100;
+    background:var(--sidebar);
+    padding:27px 18px!important;
+    overflow-y:auto;
+    align-items:stretch;
+}
+.navbar-tarsi .container{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:23px;
+    padding:0;
+}
+.navbar-tarsi .navbar-brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    margin:0;
+    padding-bottom:24px;
+    border-bottom:1px solid #ffffff20;
+    white-space:normal;
+}
+.navbar-tarsi img{
+    width:45px;
+    height:45px;
+    object-fit:contain;
+    border-radius:9px;
+}
+.navbar-tarsi .navbar-brand span{
+    color:white;
+    font-size:15px;
+    font-weight:750;
+    line-height:1.4;
+}
+.side-label{
+    margin-bottom:10px;
+    color:#94a6b8;
+    font-size:10px;
+    font-weight:750;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+.side-menu{display:grid;gap:7px}
+.side-menu a{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:12px;
+    border:1px solid transparent;
+    border-radius:9px;
+    color:#c8d3de;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:650;
+}
+.side-menu a:hover{
+    background:#ffffff10;
+    color:white;
+}
+.side-menu a.active{
+    background:#ffffff17;
+    border-color:#ffffff16;
+    color:white;
+}
+.side-icon{
+    display:grid;
+    place-items:center;
+    flex:0 0 29px;
+    width:29px;
+    height:29px;
+    background:#ffffff12;
+    border-radius:8px;
+    font-size:16px;
+}
+.side-footer{
+    display:grid;
+    gap:12px;
+    margin-top:auto;
+}
+.side-user{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px;
+    background:#ffffff0b;
+    border:1px solid #ffffff15;
+    border-radius:9px;
+}
+.side-avatar{
+    display:grid;
+    place-items:center;
+    flex:0 0 35px;
+    width:35px;
+    height:35px;
+    background:#ffffff18;
+    color:white;
+    border-radius:9px;
+    font-weight:750;
+}
+.side-user strong{
+    display:block;
+    color:white;
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+.side-user small{
+    color:#aebccc;
+    font-size:11px;
+}
+.side-back{
+    display:block;
+    padding:12px;
+    background:#ffffff10;
+    border:1px solid #ffffff25;
+    border-radius:8px;
+    text-align:center;
+    color:white;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:650;
+}
+.side-back:hover{background:#354557;color:white}
+
+/* CONTENIDO */
+main.container{
+    width:calc(100% - 245px);
+    max-width:none;
+    margin-left:245px;
+    padding:32px 30px 55px!important;
+}
+.page-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+}
+.page-heading h1{
+    margin:0 0 7px;
+    font-size:27px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+.page-heading p{
+    margin:0;
+    color:var(--muted);
+    font-size:13px;
+}
+.eyebrow{
+    display:block;
+    margin-bottom:8px;
+    color:#8998a8;
+    font-size:10px;
+    font-weight:750;
+    letter-spacing:1.1px;
+    text-transform:uppercase;
+}
+
+/* BOTONES */
+.btn{
+    border-radius:8px;
+    font-size:12px;
+    font-weight:650;
+}
+.btn-tarsi{
+    background:var(--navy);
+    border:1px solid var(--navy);
+    color:white;
+}
+.btn-tarsi:hover{
+    background:#41546a;
+    border-color:#41546a;
+    color:white;
+}
+.btn-outline-primary{
+    background:white;
+    color:var(--navy);
+    border-color:#dce3e9;
+}
+.btn-outline-primary:hover{
+    background:#edf2f6;
+    color:var(--navy);
+    border-color:#c6d1dc;
+}
+.btn-main{
+    min-height:43px;
+    padding:11px 17px;
+    font-size:13px;
+}
+
+/* INDICADORES */
+.metric-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    height:100%;
+    padding:19px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    box-shadow:0 2px 8px #20304008;
+}
+.metric-card small{
+    display:block;
+    margin-bottom:7px;
+    color:var(--muted);
+    font-size:11px;
+    font-weight:650;
+}
+.metric-card strong{
+    display:block;
+    color:var(--navy);
+    font-size:23px;
+    font-weight:800;
+    line-height:1.15;
+    overflow-wrap:anywhere;
+}
+.metric-icon{
+    display:grid;
+    place-items:center;
+    flex:0 0 43px;
+    width:43px;
+    height:43px;
+    background:#edf2f6;
+    border-radius:10px;
+    font-size:20px;
+}
+
+/* PANELES */
+.panel-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 2px 8px #20304008;
+}
+.panel-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:20px 23px;
+    background:#fafbfd;
+    border-bottom:1px solid var(--border);
+}
+.panel-header h2{
+    margin:0;
+    color:var(--navy);
+    font-size:17px;
+    font-weight:750;
+}
+.panel-header p{
+    margin:5px 0 0;
+    color:var(--muted);
+    font-size:12px;
+}
+.panel-body{padding:23px}
+
+/* INFORMACIÓN DE RENTA */
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:11px;
+}
+.info-item{
+    min-width:0;
+    padding:15px;
+    background:#f9fafc;
+    border:1px solid var(--border);
+    border-radius:9px;
+    overflow-wrap:anywhere;
+}
+.info-item small{
+    display:block;
+    margin-bottom:7px;
+    color:var(--muted);
+    font-size:11px;
+}
+.info-item strong{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+}
+.info-item.wide{grid-column:span 2}
+.nota{
+    margin:15px 0 0;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+}
+
+/* SECCIONES OPERATIVAS */
+.workflow-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+    align-items:start;
+}
+.workflow-column{
+    display:grid;
+    gap:16px;
+    min-width:0;
+}
+.workflow-card{
+    min-width:0;
+    overflow:hidden;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:white;
+    box-shadow:0 2px 8px #20304008;
+}
+.workflow-head{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:19px;
+    background:#fafbfd;
+    border-bottom:1px solid var(--border);
+}
+.workflow-icon{
+    display:grid;
+    place-items:center;
+    flex:0 0 38px;
+    width:38px;
+    height:38px;
+    border-radius:9px;
+    background:#edf2f6;
+    font-size:18px;
+}
+.workflow-head h2{
+    margin:0 0 4px;
+    color:var(--navy);
+    font-size:15px;
+    font-weight:750;
+}
+.workflow-head p{
+    margin:0;
+    color:var(--muted);
+    font-size:11px;
+}
+.workflow-body{padding:20px}
+.workflow-body > p{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+}
+
+/* FORMULARIOS */
+.form-label{
+    color:var(--navy);
+    font-size:12px;
+    font-weight:650;
+    margin-bottom:7px;
+}
+.form-control,.form-select{
+    min-height:43px;
+    padding:11px 12px;
+    background:#fbfcfd;
+    border:1px solid #dce3e9;
+    border-radius:8px;
+    color:var(--navy);
+    font-size:13px;
+}
+.form-control:focus,.form-select:focus{
+    background:white;
+    border-color:#829aaf;
+    box-shadow:0 0 0 3px #829aaf20;
+}
+.form-check-input:checked{
+    background-color:var(--navy);
+    border-color:var(--navy);
+}
+.form-check-label{
+    color:var(--navy);
+    font-size:12px;
+    line-height:1.6;
+}
+.form-text{
+    font-size:11px;
+    line-height:1.6;
+}
+textarea.form-control{resize:vertical}
+.check-item{
+    padding:13px;
+    background:#f8fafb;
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+.aviso{
+    padding:15px;
+    background:#fff9ef;
+    border:1px solid #f0dfc4;
+    border-radius:9px;
+    color:#80602f;
+    font-size:12px;
+    line-height:1.7;
+}
+.alert{
+    border-radius:9px;
+    font-size:12px;
+    line-height:1.7;
+}
+
+/* HISTORIAL */
+.historial-lista{display:grid;gap:11px}
+.historial-item{
+    padding:16px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:#fafbfd;
+}
+.historial-ruta{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-bottom:8px;
+    color:var(--navy);
+    font-size:14px;
+    font-weight:750;
+}
+.historial-ruta span{
+    color:#7b8fa1;
+    font-size:17px;
+}
+.historial-fecha{
+    color:var(--muted);
+    font-size:11px;
+}
+.historial-item p{
+    margin:11px 0 7px;
+    font-size:12px;
+    line-height:1.6;
+}
+.historial-item small{
+    color:var(--muted);
+    line-height:1.6;
+}
+
+/* REEMBOLSOS */
+.resumen-reembolso{
+    margin:15px 0;
+    padding:18px;
+    background:#edf2f6;
+    border:1px solid #dce6ee;
+    border-radius:10px;
+}
+.resumen-reembolso small{
+    display:block;
+    margin-bottom:7px;
+    color:var(--muted);
+    font-size:11px;
+}
+.resumen-reembolso .importe{
+    display:block;
+    color:var(--navy);
+    font-size:26px;
+    font-weight:800;
+}
+.reembolso-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    margin-top:16px;
+}
+.reembolso-dato{
+    padding:13px;
+    border:1px solid #dce6ee;
+    border-radius:8px;
+    background:white;
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+.reembolso-dato small{
+    display:block;
+    margin-bottom:6px;
+}
+.reembolso-dato strong{
+    font-size:15px;
+    font-weight:750;
+}
+.garantia-link{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1450px){
+    .info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1150px){
+    .workflow-grid{grid-template-columns:1fr}
+}
+@media(max-width:991px){
+    .navbar-tarsi{
+        position:relative;
+        width:100%;
+        padding:16px 18px!important;
+    }
+    .navbar-tarsi .container{
+        height:auto;
+        flex-direction:row;
+        align-items:center;
+        justify-content:space-between;
+        flex-wrap:wrap;
+    }
+    .navbar-tarsi .navbar-brand{
+        padding:0;
+        border:0;
+    }
+    .side-menu{display:flex;flex-wrap:wrap}
+    .side-label{display:none}
+    .side-footer{margin:0}
+    main.container{
+        width:100%;
+        margin:0;
+        padding:23px 17px!important;
+    }
+}
+@media(max-width:650px){
+    .page-heading h1{font-size:23px}
+    .side-menu,.side-footer{width:100%}
+    .info-grid{grid-template-columns:1fr}
+    .info-item.wide{grid-column:auto}
+    .reembolso-grid{grid-template-columns:1fr}
+    .panel-header,.panel-body{padding:17px}
+    .workflow-head,.workflow-body{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENÚ LATERAL -->
+<nav class="navbar navbar-tarsi">
+    <div class="container">
+
+        <a href="/" class="navbar-brand">
+            <img src="/img/logo.jpg" alt="Snacks & More">
+            <span>Sustituciones e Incidencias</span>
+        </a>
+
+        <div>
+            <div class="side-label">Control de rentas</div>
+            <div class="side-menu">
+                <a href="#informacionRenta" class="active">
+                    <span class="side-icon">▦</span>
+                    Información de renta
+                </a>
+
+                <a href="#sustitucion">
+                    <span class="side-icon">🔄</span>
+                    Sustituir brincolín
+                </a>
+
+                <a href="#instalacionFallida">
+                    <span class="side-icon">⚠️</span>
+                    Instalación fallida
+                </a>
+
+                <a href="#historialSustituciones">
+                    <span class="side-icon">☷</span>
+                    Historial
+                </a>
+
+                <a href="/caja/brincolines/rentas/<%= renta.id %>/pagos">
+                    <span class="side-icon">💳</span>
+                    Pagos y garantía
+                </a>
+            </div>
+        </div>
+
+        <div class="side-footer">
+            <div class="side-user">
+                <span class="side-avatar">
+                    <%= usuario.nombre.charAt(0).toUpperCase() %>
+                </span>
+                <div>
+                    <strong><%= usuario.nombre %></strong>
+                    <small><%= usuario.rol %></small>
+                </div>
+            </div>
+
+            <a href="/caja/brincolines" class="side-back">
+                Volver a Rentas
+            </a>
+        </div>
+
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- ENCABEZADO -->
+    <header class="page-heading">
+        <div>
+            <span class="eyebrow">Brincolines / Incidencias</span>
+            <h1>Renta #<%= renta.id %></h1>
+            <p>
+                Gestiona sustituciones de unidades e instalaciones
+                fallidas desde un solo lugar.
+            </p>
+        </div>
+
+        <span class="badge fs-6 <%= renta.estado === 'reservada'
+            ? 'bg-warning text-dark'
+            : renta.estado === 'en_uso'
+                ? 'bg-primary'
+                : renta.estado === 'finalizada'
+                    ? 'bg-success'
+                    : 'bg-secondary' %>">
+            <%= renta.estado.replace('_',' ').toUpperCase() %>
+        </span>
+    </header>
+
+    <!-- MENSAJES -->
+    <% if (typeof mensaje !== 'undefined' && mensaje) { %>
+        <div class="alert alert-success mb-4"><%= mensaje %></div>
+    <% } %>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger mb-4"><%= error %></div>
+    <% } %>
+
+    <!-- INDICADORES -->
+    <section class="row g-3 mb-4">
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Renta acordada</small>
+                    <strong>
+                        $<%= Number(renta.precio_acordado).toFixed(2) %>
+                    </strong>
+                </div>
+                <span class="metric-icon">🎈</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Depósito de garantía</small>
+                    <strong>
+                        $<%= Number(renta.deposito_acordado).toFixed(2) %>
+                    </strong>
+                </div>
+                <span class="metric-icon">🛡️</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Sustituciones</small>
+                    <strong><%= historial.length %></strong>
+                </div>
+                <span class="metric-icon">🔄</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Reembolso pendiente</small>
+                    <strong>
+                        $<%= (pendienteReembolso / 100).toFixed(2) %>
+                    </strong>
+                </div>
+                <span class="metric-icon">💰</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- INFORMACIÓN DE LA RENTA -->
+    <section id="informacionRenta" class="panel-card mb-4">
+
+        <div class="panel-header">
+            <div>
+                <h2>Información de la Renta</h2>
+                <p>Datos de cliente, unidad, horario y domicilio contratado.</p>
+            </div>
+
+            <a href="/caja/brincolines/rentas/<%= renta.id %>/pagos"
+               class="btn btn-outline-primary">
+                Pagos y Garantía
+            </a>
+        </div>
+
+        <div class="panel-body">
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <small>Cliente</small>
+                    <strong><%= renta.cliente_nombre %></strong>
+                </div>
+
+                <div class="info-item">
+                    <small>Unidad asignada</small>
+                    <strong>
+                        <%= renta.codigo_actual %>
+                        · <%= renta.brincolin_actual %>
+                    </strong>
+                </div>
+
+                <div class="info-item">
+                    <small>Inicio de la renta</small>
+                    <strong><%= renta.inicio_texto %></strong>
+                </div>
+
+                <div class="info-item">
+                    <small>Finalización programada</small>
+                    <strong><%= renta.fin_texto %></strong>
+                </div>
+
+                <div class="info-item">
+                    <small>Precio de renta</small>
+                    <strong>
+                        $<%= Number(renta.precio_acordado).toFixed(2) %>
+                    </strong>
+                </div>
+
+                <div class="info-item">
+                    <small>Garantía</small>
+                    <strong>
+                        $<%= Number(renta.deposito_acordado).toFixed(2) %>
+                    </strong>
+                </div>
+
+                <div class="info-item wide">
+                    <small>Domicilio de instalación</small>
+                    <strong><%= renta.domicilio %></strong>
+                </div>
+
+            </div>
+
+            <p class="nota">
+                La sustitución conserva el precio, la garantía,
+                el cliente y los pagos de esta renta.
+                No genera cobros ni devoluciones automáticos.
+            </p>
+        </div>
+    </section>
+
+    <!-- OPERACIONES -->
+    <div class="workflow-grid mb-4">
+
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="workflow-column">
+
+            <!-- SUSTITUCIÓN -->
+            <section id="sustitucion" class="workflow-card">
+
+                <div class="workflow-head">
+                    <span class="workflow-icon">🔄</span>
+                    <div>
+                        <h2>01 · Sustituir Brincolín</h2>
+                        <p>Reemplazo de una unidad averiada</p>
+                    </div>
+                </div>
+
+                <div class="workflow-body">
+
+                    <% if (usuario.rol !== 'admin') { %>
+
+                        <div class="alert alert-info mb-0">
+                            Solo Administración puede sustituir
+                            unidades físicas.
+                        </div>
+
+                    <% } else if (
+                        !['reservada','en_uso'].includes(renta.estado)
+                    ) { %>
+
+                        <div class="alert alert-secondary mb-0">
+                            Esta renta ya no admite sustituciones.
+                        </div>
+
+                    <% } else if (candidatos.length === 0) { %>
+
+                        <div class="aviso">
+                            No hay otra unidad operativa compatible
+                            con el espacio, la electricidad y el horario
+                            de esta renta.
+
+                            <div class="mt-2">
+                                Consulta el inventario y las asignaciones
+                                antes de continuar.
+                            </div>
+                        </div>
+
+                    <% } else { %>
+
+                        <form action="/admin/brincolines/rentas/<%= renta.id %>/sustituir"
+                              method="POST"
+                              onsubmit="return confirm('¿Confirmas la sustitución física? La unidad anterior pasará a mantenimiento.')">
+
+                            <div class="mb-3">
+                                <label for="unidadNueva" class="form-label">
+                                    Nueva unidad disponible
+                                </label>
+
+                                <select name="brincolin_nuevo_id"
+                                        id="unidadNueva"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">Seleccionar...</option>
+
+                                    <% candidatos.forEach(b => { %>
+
+                                        <option value="<%= b.id %>">
+                                            <%= b.codigo %>
+                                            · <%= b.nombre %>
+                                            (<%= b.espacio_minimo_largo_m %>
+                                            × <%= b.espacio_minimo_ancho_m %> m)
+                                        </option>
+
+                                    <% }) %>
+                                </select>
+
+                                <div class="form-text mt-2">
+                                    Se comprobará nuevamente la
+                                    disponibilidad antes de guardar.
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="motivoSustitucion" class="form-label">
+                                    Descripción de la avería
+                                </label>
+
+                                <textarea name="motivo"
+                                          id="motivoSustitucion"
+                                          class="form-control"
+                                          rows="3"
+                                          maxlength="500"
+                                          required
+                                          placeholder="Ej. El motor dejó de inflar correctamente"></textarea>
+                            </div>
+
+                            <% if (renta.estado === 'en_uso') { %>
+
+                                <div class="check-item mb-2">
+                                    <div class="form-check">
+                                        <input type="checkbox"
+                                               name="unidad_anterior_recuperada"
+                                               id="anteriorRecuperada"
+                                               value="1"
+                                               class="form-check-input"
+                                               required>
+
+                                        <label for="anteriorRecuperada"
+                                               class="form-check-label">
+                                            La unidad averiada ya fue
+                                            recuperada físicamente.
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="check-item mb-3">
+                                    <div class="form-check">
+                                        <input type="checkbox"
+                                               name="unidad_nueva_entregada"
+                                               id="nuevaEntregada"
+                                               value="1"
+                                               class="form-check-input"
+                                               required>
+
+                                        <label for="nuevaEntregada"
+                                               class="form-check-label">
+                                            La nueva unidad ya fue entregada
+                                            e instalada en el domicilio.
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="aviso mb-3">
+                                    Si la unidad anterior no ha regresado,
+                                    no confirmes la sustitución todavía:
+                                    debe seguir bloqueada en inventario.
+                                </div>
+
+                            <% } %>
+
+                            <button type="submit"
+                                    class="btn btn-tarsi btn-main w-100">
+                                Registrar sustitución
+                            </button>
+
+                        </form>
+
+                    <% } %>
+
+                </div>
+            </section>
+
+            <!-- HISTORIAL -->
+            <section id="historialSustituciones" class="workflow-card">
+
+                <div class="workflow-head">
+                    <span class="workflow-icon">☷</span>
+                    <div>
+                        <h2>Historial de Sustituciones</h2>
+                        <p>Movimientos de unidades registrados</p>
+                    </div>
+                </div>
+
+                <div class="workflow-body">
+
+                    <% if (!historial.length) { %>
+
+                        <div class="alert alert-info mb-0">
+                            Esta renta no ha requerido sustituciones.
+                        </div>
+
+                    <% } else { %>
+
+                        <div class="historial-lista">
+
+                            <% historial.forEach(s => { %>
+
+                                <div class="historial-item">
+
+                                    <div class="historial-ruta">
+                                        <%= s.codigo_anterior %>
+                                        <span>→</span>
+                                        <%= s.codigo_nuevo %>
+                                    </div>
+
+                                    <div class="historial-fecha">
+                                        <%= s.fecha_texto %>
+                                        · <%= s.estado_al_sustituir %>
+                                    </div>
+
+                                    <p><%= s.motivo %></p>
+
+                                    <small>
+                                        Anterior: <%= s.nombre_anterior %>
+                                        · Nueva: <%= s.nombre_nuevo %>
+                                    </small>
+
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+                    <% } %>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- COLUMNA DERECHA -->
+        <div class="workflow-column">
+
+            <!-- INSTALACIÓN FALLIDA -->
+            <section id="instalacionFallida" class="workflow-card">
+
+                <div class="workflow-head">
+                    <span class="workflow-icon">⚠️</span>
+                    <div>
+                        <h2>02 · Instalación Fallida</h2>
+                        <p>Revisión y resolución de incidencias</p>
+                    </div>
+                </div>
+
+                <div class="workflow-body">
+
+                    <% if (!revision) { %>
+
+                        <div class="aviso">
+                            Cuando el brincolín regrese, utiliza
+                            <strong>Registrar devolución e inspección</strong>
+                            en el listado de rentas.
+
+                            <div class="mt-2">
+                                Marca «No pudo instalarse» y describe
+                                el motivo.
+                            </div>
+                        </div>
+
+                    <% } else if (
+                        Number(revision.instalado_correctamente) === 1
+                    ) { %>
+
+                        <div class="alert alert-info mb-0">
+                            La revisión indica que el brincolín sí se
+                            instaló. El reembolso especial por
+                            instalación fallida no corresponde.
+                        </div>
+
+                    <% } else { %>
+
+                        <div class="alert alert-warning">
+                            La inspección documenta que no se pudo
+                            instalar el brincolín.
+                        </div>
+
+                        <% if (revision.descripcion) { %>
+                            <p>
+                                <strong>Observación:</strong>
+                                <%= revision.descripcion %>
+                            </p>
+                        <% } %>
+
+                        <% if (
+                            revision.reembolso_renta_autorizado_en
+                        ) { %>
+
+                            <div class="resumen-reembolso">
+                                <small>Reembolso autorizado</small>
+
+                                <strong class="importe">
+                                    $<%= (autorizado / 100).toFixed(2) %>
+                                </strong>
+
+                                <div class="mt-3 small">
+                                    <strong>Causa:</strong>
+                                    <%= revision.causa_no_instalacion %>
+                                </div>
+
+                                <div class="mt-2 small">
+                                    <strong>Motivo:</strong>
+                                    <%= revision.motivo_reembolso_renta %>
+                                </div>
+
+                                <div class="reembolso-grid">
+                                    <div class="reembolso-dato">
+                                        <small>Ya devuelto</small>
+                                        <strong>
+                                            $<%= (devuelto / 100).toFixed(2) %>
+                                        </strong>
+                                    </div>
+
+                                    <div class="reembolso-dato">
+                                        <small>Pendiente de devolver</small>
+                                        <strong>
+                                            $<%= (pendienteReembolso / 100).toFixed(2) %>
+                                        </strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                        <% } else if (
+                            usuario.rol === 'admin' &&
+                            renta.estado === 'finalizada'
+                        ) { %>
+
+                            <p class="nota mb-3">
+                                La devolución puede ser de $0.00,
+                                parcial o total, según la causa
+                                documentada y las condiciones contratadas.
+                                Autorizar no devuelve dinero automáticamente.
+                            </p>
+
+                            <form action="/admin/brincolines/rentas/<%= renta.id %>/reembolso/autorizar"
+                                  method="POST"
+                                  onsubmit="return confirm('¿Guardar la decisión económica de esta instalación? No se realizará ninguna transferencia automática.')">
+
+                                <div class="mb-3">
+                                    <label for="causaNoInstalacion"
+                                           class="form-label">
+                                        Causa de instalación fallida
+                                    </label>
+
+                                    <select name="causa_no_instalacion"
+                                            id="causaNoInstalacion"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="">Seleccionar...</option>
+                                        <option value="espacio_insuficiente">
+                                            Espacio insuficiente
+                                        </option>
+                                        <option value="sin_electricidad">
+                                            No había electricidad
+                                        </option>
+                                        <option value="falla_equipo">
+                                            Falla del equipo
+                                        </option>
+                                        <option value="clima">
+                                            Condiciones climáticas
+                                        </option>
+                                        <option value="otra">
+                                            Otra causa
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="montoAutorizado"
+                                           class="form-label">
+                                        Reembolso de renta autorizado ($)
+                                    </label>
+
+                                    <input type="number"
+                                           name="monto_autorizado"
+                                           id="montoAutorizado"
+                                           class="form-control"
+                                           min="0"
+                                           max="<%= Number(renta.precio_acordado).toFixed(2) %>"
+                                           step="0.01"
+                                           value="0.00"
+                                           required>
+
+                                    <div class="form-text mt-2">
+                                        Máximo:
+                                        $<%= Number(renta.precio_acordado).toFixed(2) %>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="motivoReembolso"
+                                           class="form-label">
+                                        Justificación de la decisión
+                                    </label>
+
+                                    <textarea name="motivo_reembolso_renta"
+                                              id="motivoReembolso"
+                                              class="form-control"
+                                              rows="3"
+                                              maxlength="500"
+                                              required></textarea>
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-tarsi btn-main w-100">
+                                    Guardar resolución económica
+                                </button>
+
+                            </form>
+
+                        <% } else { %>
+
+                            <div class="aviso">
+                                El administrador podrá autorizar el
+                                reembolso cuando la renta esté finalizada
+                                y se haya recibido la unidad.
+                            </div>
+
+                        <% } %>
+
+                    <% } %>
+
+                </div>
+            </section>
+
+            <!-- REEMBOLSO REALIZADO -->
+            <% if (
+                usuario.rol === 'admin' &&
+                renta.estado === 'finalizada' &&
+                pendienteReembolso > 0
+            ) { %>
+
+                <section id="registrarReembolso" class="workflow-card">
+
+                    <div class="workflow-head">
+                        <span class="workflow-icon">💰</span>
+                        <div>
+                            <h2>03 · Registrar Reembolso</h2>
+                            <p>Devolución efectuada al pagador original</p>
+                        </div>
+                    </div>
+
+                    <div class="workflow-body">
+
+                        <p class="nota mb-3">
+                            Selecciona el pago original para preservar
+                            su pagador y método. Puedes devolver por partes,
+                            sin superar lo autorizado.
+                        </p>
+
+                        <form action="/admin/brincolines/rentas/<%= renta.id %>/reembolso/registrar"
+                              method="POST"
+                              id="formReembolso"
+                              data-pendiente="<%= pendienteReembolso %>">
+
+                            <div class="mb-3">
+                                <label for="pagoOrigen" class="form-label">
+                                    Pago original
+                                </label>
+
+                                <select name="pago_origen_id"
+                                        id="pagoOrigen"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">Seleccionar...</option>
+
+                                    <% pagosReembolsables.forEach(p => { %>
+
+                                        <option value="<%= p.id %>"
+                                                data-saldo="<%= p.saldo_centavos %>">
+                                            Pago #<%= p.id %>
+                                            · <%= p.nombre_pagador %>
+                                            · <%= p.metodo_pago %>
+                                            · saldo $<%= (p.saldo_centavos / 100).toFixed(2) %>
+                                        </option>
+
+                                    <% }) %>
+                                </select>
+
+                                <div class="form-text mt-2"
+                                     id="limiteReembolso">
+                                    Selecciona un pago.
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="importeReembolso"
+                                       class="form-label">
+                                    Importe realmente devuelto ($)
+                                </label>
+
+                                <input type="number"
+                                       name="monto"
+                                       id="importeReembolso"
+                                       class="form-control"
+                                       min="0.01"
+                                       step="0.01"
+                                       required>
+                            </div>
+
+                            <div class="check-item mb-3">
+                                <div class="form-check">
+                                    <input type="checkbox"
+                                           name="devolucion_realizada"
+                                           id="reembolsoRealizado"
+                                           value="1"
+                                           class="form-check-input"
+                                           required>
+
+                                    <label for="reembolsoRealizado"
+                                           class="form-check-label">
+                                        Confirmo que el dinero ya fue
+                                        devuelto al pagador original
+                                        por el mismo método.
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="aviso mb-3">
+                                Este botón solo registra el reembolso
+                                en MySQL; no realiza transferencias
+                                ni devuelve efectivo.
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-main w-100 fw-bold">
+                                Registrar devolución realizada
+                            </button>
+
+                        </form>
+
+                    </div>
+                </section>
+
+            <% } %>
+
+            <!-- GARANTÍA -->
+            <section class="workflow-card">
+
+                <div class="workflow-head">
+                    <span class="workflow-icon">🛡️</span>
+                    <div>
+                        <h2>Garantía y Daños</h2>
+                        <p>Depósitos, retenciones y cargos adicionales</p>
+                    </div>
+                </div>
+
+                <div class="workflow-body">
+                    <p>
+                        La devolución de la garantía, las retenciones
+                        por daños y los cargos adicionales se administran
+                        en el módulo de pagos existente.
+                    </p>
+
+                    <p>
+                        Una instalación fallida no devuelve
+                        automáticamente el depósito.
+                    </p>
+
+                    <a href="/caja/brincolines/rentas/<%= renta.id %>/pagos"
+                       class="btn btn-outline-primary btn-main w-100">
+                        Ir a Pagos y Garantía
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+</main>
+
+<!-- JAVASCRIPT ORIGINAL DEL REEMBOLSO -->
+<script>
+    const formReembolso =
+        document.getElementById('formReembolso');
+
+    if (formReembolso) {
+        const select =
+            document.getElementById('pagoOrigen');
+
+        const monto =
+            document.getElementById('importeReembolso');
+
+        const aviso =
+            document.getElementById('limiteReembolso');
+
+        const maximoGlobal = Number(
+            formReembolso.dataset.pendiente || 0
+        );
+
+        function actualizarLimite() {
+            const saldoOrigen = Number(
+                select.selectedOptions[0]?.dataset.saldo || 0
+            );
+
+            const maximo = Math.min(
+                saldoOrigen,
+                maximoGlobal
+            );
+
+            monto.value = '';
+
+            if (maximo > 0) {
+                monto.max = (maximo / 100).toFixed(2);
+
+                aviso.textContent =
+                    'Máximo permitido para este pago: $' +
+                    (maximo / 100).toFixed(2);
+            } else {
+                monto.removeAttribute('max');
+
+                aviso.textContent =
+                    'Selecciona un pago original.';
+            }
+        }
+
+        select.addEventListener(
+            'change',
+            actualizarLimite
+        );
+
+        formReembolso.addEventListener(
+            'submit',
+            event => {
+                if (!window.confirm(
+                    '¿Confirmas que el dinero YA fue devuelto ' +
+                    'al pagador original?'
+                )) {
+                    event.preventDefault();
+                }
+            }
+        );
+
+        actualizarLimite();
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

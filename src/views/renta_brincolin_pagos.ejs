@@ -1,0 +1,925 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snacks & More | Pagos de Brincolines</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root{
+    --navy:#263445;
+    --sidebar:#202c3a;
+    --bg:#f4f6f8;
+    --border:#e5ebf0;
+    --gray:#788494;
+}
+body{margin:0;background:var(--bg);color:var(--navy);font:14px 'Segoe UI',Arial,sans-serif}
+a{text-decoration:none}
+.navbar-tarsi{
+    position:fixed;inset:0 auto 0 0;width:245px;
+    padding:26px 18px!important;background:var(--sidebar);
+    display:flex;flex-direction:column;gap:25px;overflow-y:auto;z-index:100
+}
+.navbar-tarsi .container{
+    display:flex;flex-direction:column;align-items:stretch;
+    gap:24px;padding:0;height:100%
+}
+.navbar-brand{
+    display:flex;align-items:center;gap:11px;margin:0;
+    padding-bottom:23px;border-bottom:1px solid #ffffff20;
+    white-space:normal
+}
+.navbar-brand img{width:45px;height:45px;object-fit:contain;border-radius:9px}
+.navbar-brand strong{color:white;font-size:15px;line-height:1.4}
+.menu-label{
+    display:block;margin-bottom:10px;color:#94a6b8;
+    font-size:10px;font-weight:700;letter-spacing:1px
+}
+.menu-links{display:grid;gap:7px}
+.menu-links a{
+    display:flex;align-items:center;gap:11px;padding:12px;
+    color:#c8d3de;border-radius:9px;font-size:12px;font-weight:650
+}
+.menu-links a:hover,.menu-links a.active{background:#ffffff16;color:white}
+.menu-links span{
+    display:grid;place-items:center;width:29px;height:29px;
+    background:#ffffff12;border-radius:8px;font-size:15px
+}
+.side-bottom{margin-top:auto;display:grid;gap:10px}
+.side-bottom a{
+    padding:12px;text-align:center;border:1px solid #ffffff25;
+    border-radius:8px;background:#ffffff10;color:white;font-size:12px;font-weight:650
+}
+.side-bottom a:hover{background:#354557}
+main.container{
+    width:calc(100% - 245px);max-width:none;
+    margin-left:245px;padding:30px!important
+}
+.eyebrow{
+    display:block;margin-bottom:7px;color:#8796a5;
+    font-size:10px;font-weight:750;letter-spacing:1px
+}
+.page-title{font-size:27px;font-weight:800;letter-spacing:-.5px;color:var(--navy)}
+.nota,.text-muted,.form-text{color:var(--gray)!important;font-size:12px}
+.card,.saldo-card{
+    background:white;border:1px solid var(--border)!important;
+    border-radius:12px;box-shadow:0 2px 9px #20304008!important
+}
+.card-body{padding:22px!important}
+.seccion-titulo{
+    margin-bottom:17px;color:var(--navy);font-size:16px;font-weight:750
+}
+.resumen{
+    background:#f8fafc;border:1px solid var(--border);
+    border-radius:9px;padding:18px
+}
+.resumen strong{display:block;margin-bottom:5px;font-size:12px;color:var(--navy)}
+.resumen .col-md-6,.resumen .col-12{overflow-wrap:anywhere;font-size:13px}
+.saldo-card{height:100%;padding:20px}
+.saldo-card .seccion-titulo{padding-bottom:14px;border-bottom:1px solid var(--border)}
+.saldo-fila{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin:11px 0;color:#647489;font-size:12px
+}
+.saldo-fila strong{color:var(--navy);font-weight:750}
+.saldo-card hr{border-color:var(--border);opacity:1;margin:16px 0}
+.importe{font-size:27px;font-weight:800;letter-spacing:-.5px;color:var(--navy)}
+.form-label{color:var(--navy);font-size:12px;font-weight:700}
+.form-control,.form-select{
+    min-height:43px;padding:10px 12px;background:#fbfcfd;
+    border:1px solid #dce3e9;border-radius:8px;color:var(--navy);font-size:13px
+}
+.form-control:focus,.form-select:focus{
+    border-color:#829aaf;box-shadow:0 0 0 3px #829aaf20
+}
+.form-check-input:checked{background-color:var(--navy);border-color:var(--navy)}
+.form-check-label{font-size:12px;line-height:1.6}
+.btn{border-radius:8px;font-size:12px;font-weight:650}
+.btn-tarsi{background:var(--navy);border:1px solid var(--navy);color:white}
+.btn-tarsi:hover{background:#41546a;border-color:#41546a;color:white}
+.btn-outline-warning,.btn-outline-secondary{
+    color:var(--navy);background:white;border-color:#dce3e9
+}
+.btn-outline-warning:hover,.btn-outline-secondary:hover{
+    color:var(--navy);background:#edf2f6;border-color:#c6d1dc
+}
+.aviso{
+    padding:14px;border:1px solid #f0dfc4;background:#fff9ef;
+    border-radius:9px;color:#80602f;font-size:12px;line-height:1.6
+}
+.alert{border-radius:9px;font-size:12px}
+.table{font-size:12px}
+.table thead th{
+    padding:13px;color:#647489;background:#f8fafc;
+    border-bottom:1px solid var(--border);white-space:nowrap
+}
+.table tbody td{padding:13px;border-color:var(--border);vertical-align:middle}
+.badge{font-size:11px!important;padding:9px 12px;border-radius:7px}
+@media(max-width:991px){
+    .navbar-tarsi{position:relative;width:100%;padding:17px!important}
+    .navbar-tarsi .container{height:auto;gap:14px}
+    .navbar-brand{padding-bottom:14px}
+    .menu-links{display:flex;flex-wrap:wrap}
+    .side-bottom{margin:0}
+    main.container{width:100%;margin:0;padding:20px!important}
+}
+@media(max-width:576px){
+    .page-title{font-size:23px}
+    .card-body,.saldo-card{padding:17px!important}
+    .resumen{padding:14px}
+    .importe{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVEGACIÓN -->
+<nav class="navbar navbar-tarsi">
+    <div class="container">
+
+        <a href="/" class="navbar-brand">
+            <img src="/img/logo.jpg" alt="Snacks & More">
+            <strong>Snacks & More<br><small style="color:#aebdcc;font-weight:400">Pagos de Brincolines</small></strong>
+        </a>
+
+        <div>
+            <span class="menu-label">GESTIÓN DE RENTA</span>
+            <div class="menu-links">
+                <a href="#informacion" class="active">
+                    <span>▦</span> Información
+                </a>
+                <a href="#saldos">
+                    <span>💳</span> Saldos y pagos
+                </a>
+                <a href="#operaciones">
+                    <span>📋</span> Operaciones
+                </a>
+                <a href="#historial">
+                    <span>☷</span> Historial
+                </a>
+                <a href="/caja/brincolines/rentas/<%= renta.id %>/incidencias">
+                    <span>⚠️</span> Incidencias
+                </a>
+            </div>
+        </div>
+
+        <div class="side-bottom">
+            <a href="/caja/brincolines">Volver a Rentas</a>
+        </div>
+
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <span class="eyebrow">BRINCOLINES / PAGOS Y GARANTÍAS</span>
+            <h1 class="page-title mb-1">Renta #<%= renta.id %></h1>
+            <p class="text-muted mb-0">
+                <%= renta.brincolin_codigo %> · <%= renta.brincolin_nombre %>
+            </p>
+        </div>
+
+        <span class="badge <%= renta.estado === 'reservada'
+            ? 'bg-warning text-dark'
+            : renta.estado === 'en_uso'
+                ? 'bg-primary'
+                : renta.estado === 'finalizada'
+                    ? 'bg-success'
+                    : 'bg-secondary' %>">
+            <%= renta.estado.replace('_', ' ').toUpperCase() %>
+        </span>
+    </div>
+
+    <!-- MENSAJES -->
+    <% if (mensaje) { %>
+        <div class="alert alert-success"><%= mensaje %></div>
+    <% } %>
+
+    <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <!-- INFORMACIÓN -->
+    <section id="informacion" class="card mb-4">
+        <div class="card-body">
+            <h5 class="seccion-titulo">Información de la Renta</h5>
+
+            <div class="resumen">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <strong>Cliente</strong>
+                        <%= renta.cliente_nombre %>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Teléfono</strong>
+                        <%= renta.cliente_telefono %>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Inicio</strong>
+                        <%= renta.inicio_texto %>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Fin</strong>
+                        <%= renta.fin_texto %>
+                    </div>
+
+                    <div class="col-12">
+                        <strong>Domicilio</strong>
+                        <%= renta.domicilio %>
+                    </div>
+
+                    <% if (renta.observaciones) { %>
+                        <div class="col-12">
+                            <strong>Observaciones</strong>
+                            <%= renta.observaciones %>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SALDOS -->
+    <section id="saldos" class="row g-3 mb-4">
+
+        <!-- RENTA -->
+        <div class="col-md-4">
+            <div class="saldo-card">
+                <h6 class="seccion-titulo">🏠 Renta</h6>
+
+                <div class="saldo-fila">
+                    <span>Contratado</span>
+                    <strong>$<%= (requeridos.renta / 100).toFixed(2) %></strong>
+                </div>
+
+                <div class="saldo-fila">
+                    <span>Cobrado</span>
+                    <strong>$<%= (cobrados.renta / 100).toFixed(2) %></strong>
+                </div>
+
+                <div class="saldo-fila">
+                    <span>Devuelto</span>
+                    <strong>$<%= (devueltos.renta / 100).toFixed(2) %></strong>
+                </div>
+
+                <hr>
+
+                <% if (renta.estado === 'reservada') { %>
+                    <div class="nota mb-1">Saldo pendiente de cobro</div>
+                    <div class="importe">
+                        $<%= (pendientes.renta / 100).toFixed(2) %>
+                    </div>
+                <% } else { %>
+                    <div class="nota mb-1">Importe neto conservado</div>
+                    <div class="importe">
+                        $<%= (neto.renta / 100).toFixed(2) %>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+
+        <!-- GARANTÍA -->
+        <div class="col-md-4">
+            <div class="saldo-card">
+                <h6 class="seccion-titulo">🛡️ Garantía</h6>
+
+                <div class="saldo-fila">
+                    <span>Requerida</span>
+                    <strong>$<%= (requeridos.garantia / 100).toFixed(2) %></strong>
+                </div>
+
+                <div class="saldo-fila">
+                    <span>Cobrada</span>
+                    <strong>$<%= (cobrados.garantia / 100).toFixed(2) %></strong>
+                </div>
+
+                <div class="saldo-fila">
+                    <span>Devuelta</span>
+                    <strong>$<%= (devueltos.garantia / 100).toFixed(2) %></strong>
+                </div>
+
+                <hr>
+
+                <% if (renta.estado === 'reservada') { %>
+                    <div class="nota mb-1">Pendiente de cobro</div>
+                    <div class="importe">
+                        $<%= (pendientes.garantia / 100).toFixed(2) %>
+                    </div>
+                <% } else { %>
+                    <div class="nota mb-1">Saldo neto de garantía</div>
+                    <div class="importe">
+                        $<%= (neto.garantia / 100).toFixed(2) %>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+
+        <!-- DAÑOS -->
+        <div class="col-md-4">
+            <div class="saldo-card">
+                <h6 class="seccion-titulo">🔧 Cargos por Daños</h6>
+
+                <div class="saldo-fila">
+                    <span>Autorizado</span>
+                    <strong>$<%= (requeridos.danos / 100).toFixed(2) %></strong>
+                </div>
+
+                <div class="saldo-fila">
+                    <span>Recibido</span>
+                    <strong>$<%= (neto.danos / 100).toFixed(2) %></strong>
+                </div>
+
+                <hr>
+
+                <div class="nota mb-1">Pendiente</div>
+                <div class="importe">
+                    $<%= (pendientes.danos / 100).toFixed(2) %>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- OPERACIONES E HISTORIAL -->
+    <div class="row g-4">
+
+        <div id="operaciones" class="col-lg-5">
+
+            <!-- REGISTRAR COBRO -->
+            <section class="card mb-4">
+                <div class="card-body">
+                    <h5 class="seccion-titulo">Registrar Cobro</h5>
+
+                    <%
+                        const cobrarInicial =
+                            renta.estado === 'reservada';
+
+                        const cobrarDanos =
+                            renta.estado === 'finalizada' &&
+                            revision &&
+                            revision.resuelto_en &&
+                            pendientes.danos > 0;
+                    %>
+
+                    <% if (!cobrarInicial && !cobrarDanos) { %>
+
+                        <div class="alert alert-info mb-0">
+                            No hay cobros habilitados para el estado actual.
+                        </div>
+
+                    <% } else { %>
+
+                        <form action="/caja/brincolines/rentas/<%= renta.id %>/pagos"
+                              method="POST"
+                              id="formCobro">
+
+                            <div class="mb-3">
+                                <label for="conceptoCobro" class="form-label">
+                                    Concepto
+                                </label>
+
+                                <select name="concepto"
+                                        id="conceptoCobro"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">Seleccionar...</option>
+
+                                    <% if (cobrarInicial && pendientes.renta > 0) { %>
+                                        <option value="renta"
+                                                data-max="<%= pendientes.renta %>">
+                                            Renta
+                                        </option>
+                                    <% } %>
+
+                                    <% if (cobrarInicial && pendientes.garantia > 0) { %>
+                                        <option value="garantia"
+                                                data-max="<%= pendientes.garantia %>">
+                                            Depósito de garantía
+                                        </option>
+                                    <% } %>
+
+                                    <% if (cobrarDanos) { %>
+                                        <option value="danos"
+                                                data-max="<%= pendientes.danos %>">
+                                            Cargo adicional por daños
+                                        </option>
+                                    <% } %>
+                                </select>
+
+                                <div id="limiteCobro" class="form-text">
+                                    Selecciona un concepto.
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="importeCobro" class="form-label">
+                                    Importe recibido ($)
+                                </label>
+
+                                <input type="number"
+                                       name="monto"
+                                       id="importeCobro"
+                                       class="form-control"
+                                       min="0.01"
+                                       step="0.01"
+                                       required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Método de pago</label>
+
+                                <select name="metodo_pago"
+                                        class="form-select"
+                                        required>
+                                    <option value="efectivo">Efectivo</option>
+                                    <option value="tarjeta">Tarjeta</option>
+                                    <option value="transferencia">Transferencia</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Nombre de quien paga</label>
+
+                                <input type="text"
+                                       name="nombre_pagador"
+                                       class="form-control"
+                                       maxlength="120"
+                                       value="<%= renta.cliente_nombre %>"
+                                       required>
+                            </div>
+
+                            <div class="aviso mb-3">
+                                Registra el cobro solo después de recibir el dinero.
+                            </div>
+
+                            <button type="submit" class="btn btn-tarsi w-100 py-2">
+                                Registrar pago
+                            </button>
+                        </form>
+
+                    <% } %>
+                </div>
+            </section>
+
+            <!-- ENTREGA -->
+            <% if (renta.estado === 'reservada') { %>
+                <section class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="seccion-titulo">🚚 Entrega del Brincolín</h5>
+
+                        <% if (puedeEntregar) { %>
+                            <div class="alert alert-success">
+                                La renta y la garantía están completamente pagadas.
+                            </div>
+
+                            <form action="/caja/brincolines/rentas/<%= renta.id %>/entregar"
+                                  method="POST"
+                                  onsubmit="return confirm('¿Confirmas la entrega física de la unidad?')">
+
+                                <button type="submit" class="btn btn-success w-100">
+                                    Registrar entrega
+                                </button>
+                            </form>
+                        <% } else { %>
+                            <div class="alert alert-warning mb-0">
+                                Antes de entregar deben cubrirse tanto la renta
+                                como el depósito de garantía.
+                            </div>
+                        <% } %>
+                    </div>
+                </section>
+            <% } %>
+
+            <!-- INSPECCIÓN -->
+            <% if (revision) { %>
+                <section class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="seccion-titulo">📋 Inspección de Devolución</h5>
+
+                        <p class="mb-2">
+                            Instalación:
+                            <strong>
+                                <%= Number(revision.instalado_correctamente) === 1
+                                    ? 'Se realizó'
+                                    : 'No se pudo realizar' %>
+                            </strong>
+                        </p>
+
+                        <p class="mb-2">
+                            Estado físico:
+                            <strong>
+                                <%= Number(revision.danos_detectados) === 1
+                                    ? 'Se detectaron daños'
+                                    : 'Sin daños reportados' %>
+                            </strong>
+                        </p>
+
+                        <% if (revision.descripcion) { %>
+                            <p class="mb-0"><%= revision.descripcion %></p>
+                        <% } %>
+
+                        <% if (Number(revision.instalado_correctamente) === 0) { %>
+                            <a href="/caja/brincolines/rentas/<%= renta.id %>/incidencias"
+                               class="btn btn-outline-warning btn-sm mt-3">
+                                Resolver instalación fallida
+                            </a>
+                        <% } %>
+                    </div>
+                </section>
+            <% } %>
+
+            <!-- RESOLVER GARANTÍA -->
+            <% if (
+                usuario.rol === 'admin' &&
+                renta.estado === 'finalizada' &&
+                revision &&
+                !revision.resuelto_en
+            ) { %>
+
+                <section class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="seccion-titulo">Resolver Garantía</h5>
+
+                        <form action="/admin/brincolines/rentas/<%= renta.id %>/garantia"
+                              method="POST"
+                              onsubmit="return confirm('¿Autorizar estos importes de retención y cargos? Esta decisión quedará registrada.')">
+
+                            <div class="mb-3">
+                                <label class="form-label">Importe a retener ($)</label>
+
+                                <input type="number"
+                                       name="monto_retenido"
+                                       class="form-control"
+                                       min="0"
+                                       max="<%= (requeridos.garantia / 100).toFixed(2) %>"
+                                       step="0.01"
+                                       value="0.00"
+                                       required>
+
+                                <div class="form-text">
+                                    Máximo:
+                                    $<%= (requeridos.garantia / 100).toFixed(2) %>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Cargo adicional por daños ($)
+                                </label>
+
+                                <input type="number"
+                                       name="cargo_adicional"
+                                       class="form-control"
+                                       min="0"
+                                       step="0.01"
+                                       value="0.00"
+                                       required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Motivo de la resolución</label>
+
+                                <textarea name="motivo_resolucion"
+                                          class="form-control"
+                                          maxlength="500"
+                                          rows="3"
+                                          placeholder="Describe los daños o motivo de la devolución"></textarea>
+                            </div>
+
+                            <div class="aviso mb-3">
+                                Solo podrás retener dinero o aplicar cargos
+                                si la inspección registró daños.
+                            </div>
+
+                            <button type="submit" class="btn btn-tarsi w-100 py-2">
+                                Guardar resolución
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+            <% } %>
+
+            <!-- GARANTÍA RESUELTA -->
+            <% if (revision?.resuelto_en) { %>
+                <section class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="seccion-titulo">Garantía Resuelta</h5>
+
+                        <div class="saldo-fila">
+                            <span>Retención autorizada</span>
+                            <strong>
+                                $<%= Number(revision.monto_retenido).toFixed(2) %>
+                            </strong>
+                        </div>
+
+                        <div class="saldo-fila">
+                            <span>Por devolver en total</span>
+                            <strong>
+                                $<%= ((
+                                    requeridos.garantia -
+                                    Math.round(Number(revision.monto_retenido) * 100)
+                                ) / 100).toFixed(2) %>
+                            </strong>
+                        </div>
+
+                        <div class="saldo-fila">
+                            <span>Pendiente de devolver</span>
+                            <strong>
+                                $<%= (Math.max(
+                                    0,
+                                    neto.garantia -
+                                    Math.round(Number(revision.monto_retenido) * 100)
+                                ) / 100).toFixed(2) %>
+                            </strong>
+                        </div>
+
+                        <div class="saldo-fila">
+                            <span>Cargo adicional</span>
+                            <strong>
+                                $<%= Number(revision.cargo_adicional).toFixed(2) %>
+                            </strong>
+                        </div>
+
+                        <% if (revision.motivo_resolucion) { %>
+                            <p class="nota mt-3 mb-0">
+                                <%= revision.motivo_resolucion %>
+                            </p>
+                        <% } %>
+                    </div>
+                </section>
+            <% } %>
+
+            <!-- REGISTRAR DEVOLUCIONES -->
+            <% if (
+                usuario.rol === 'admin' &&
+                (
+                    renta.estado === 'cancelada' ||
+                    (
+                        renta.estado === 'finalizada' &&
+                        revision?.resuelto_en
+                    )
+                )
+            ) { %>
+
+                <section class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="seccion-titulo">Registrar Devolución de Dinero</h5>
+
+                        <p class="nota">
+                            Selecciona el cobro original. El sistema conservará
+                            automáticamente su método de pago y pagador.
+                        </p>
+
+                        <%
+                            const pagosReembolsables =
+                                originales.filter(pago =>
+                                    renta.estado === 'cancelada' ||
+                                    pago.concepto === 'garantia'
+                                );
+                        %>
+
+                        <% if (!pagosReembolsables.length) { %>
+
+                            <div class="alert alert-info mb-0">
+                                No hay pagos originales con saldo susceptible
+                                de devolución.
+                            </div>
+
+                        <% } else { %>
+
+                            <form action="/admin/brincolines/rentas/<%= renta.id %>/devolucion"
+                                  method="POST"
+                                  id="formDevolucion">
+
+                                <div class="mb-3">
+                                    <label for="pagoOriginal" class="form-label">
+                                        Cobro original
+                                    </label>
+
+                                    <select name="pago_origen_id"
+                                            id="pagoOriginal"
+                                            class="form-select"
+                                            required>
+                                        <option value="">Seleccionar...</option>
+
+                                        <% pagosReembolsables.forEach(p => { %>
+                                            <option value="<%= p.id %>"
+                                                    data-saldo="<%= p.saldo %>">
+                                                #<%= p.id %>
+                                                · <%= p.concepto %>
+                                                · <%= p.metodo_pago %>
+                                                · <%= p.nombre_pagador %>
+                                            </option>
+                                        <% }) %>
+                                    </select>
+
+                                    <div id="limiteDevolucion" class="form-text">
+                                        Selecciona un pago.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="importeDevolucion" class="form-label">
+                                        Importe devuelto ($)
+                                    </label>
+
+                                    <input type="number"
+                                           id="importeDevolucion"
+                                           name="monto"
+                                           class="form-control"
+                                           min="0.01"
+                                           step="0.01"
+                                           required>
+                                </div>
+
+                                <div class="form-check mb-3">
+                                    <input type="checkbox"
+                                           name="devolucion_realizada"
+                                           id="devolucionRealizada"
+                                           value="1"
+                                           class="form-check-input"
+                                           required>
+
+                                    <label for="devolucionRealizada"
+                                           class="form-check-label">
+                                        Confirmo que ya devolví el dinero al pagador
+                                        original por el mismo método de pago.
+                                    </label>
+                                </div>
+
+                                <div class="aviso mb-3">
+                                    Este formulario no transfiere dinero ni procesa
+                                    reembolsos bancarios. Solo documenta una
+                                    devolución realizada.
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-outline-danger w-100 py-2">
+                                    Registrar devolución efectuada
+                                </button>
+                            </form>
+
+                        <% } %>
+                    </div>
+                </section>
+
+            <% } %>
+
+        </div>
+
+        <!-- HISTORIAL -->
+        <div id="historial" class="col-lg-7">
+            <section class="card">
+                <div class="card-body">
+                    <h5 class="seccion-titulo">Historial de Movimientos</h5>
+
+                    <% if (!pagos.length) { %>
+
+                        <div class="alert alert-info mb-0">
+                            Todavía no hay pagos registrados.
+                        </div>
+
+                    <% } else { %>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Folio</th>
+                                        <th>Concepto</th>
+                                        <th>Importe</th>
+                                        <th>Método</th>
+                                        <th>Pagador</th>
+                                        <th>Fecha</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <% pagos.forEach(p => { %>
+                                        <tr>
+                                            <td>
+                                                #<%= p.id %>
+
+                                                <% if (p.pago_origen_id) { %>
+                                                    <div class="nota">
+                                                        Origen: #<%= p.pago_origen_id %>
+                                                    </div>
+                                                <% } %>
+                                            </td>
+
+                                            <td class="text-capitalize">
+                                                <%= p.concepto %>
+                                                <div class="nota">
+                                                    <%= p.movimiento %>
+                                                </div>
+                                            </td>
+
+                                            <td class="<%= p.movimiento === 'devolucion'
+                                                ? 'text-danger'
+                                                : 'text-success' %> fw-bold">
+                                                <%= p.movimiento === 'devolucion'
+                                                    ? '−' : '+' %>$<%= Number(p.monto).toFixed(2) %>
+                                            </td>
+
+                                            <td class="text-capitalize">
+                                                <%= p.metodo_pago %>
+                                            </td>
+
+                                            <td><%= p.nombre_pagador %></td>
+                                            <td><%= p.fecha_texto %></td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    <% } %>
+                </div>
+            </section>
+        </div>
+
+    </div>
+</main>
+
+<!-- JAVASCRIPT ORIGINAL -->
+<script>
+    const $ = id => document.getElementById(id);
+
+    // LIMITAR COBROS AL SALDO PENDIENTE
+    const conceptoCobro = $('conceptoCobro');
+    const importeCobro = $('importeCobro');
+
+    if (conceptoCobro && importeCobro) {
+        conceptoCobro.addEventListener('change', () => {
+            const limite = Number(
+                conceptoCobro.selectedOptions[0]?.dataset.max || 0
+            );
+
+            importeCobro.value = '';
+
+            if (limite > 0) {
+                importeCobro.max = (limite / 100).toFixed(2);
+                $('limiteCobro').textContent =
+                    'Máximo pendiente: $' + (limite / 100).toFixed(2);
+            } else {
+                importeCobro.removeAttribute('max');
+                $('limiteCobro').textContent =
+                    'Selecciona un concepto.';
+            }
+        });
+
+        $('formCobro').addEventListener('submit', event => {
+            if (!confirm('¿Confirmas que ya recibiste este pago?')) {
+                event.preventDefault();
+            }
+        });
+    }
+
+    // DEVOLUCIONES CONTRA PAGOS ORIGINALES
+    const pagoOriginal = $('pagoOriginal');
+    const importeDevolucion = $('importeDevolucion');
+
+    if (pagoOriginal && importeDevolucion) {
+        pagoOriginal.addEventListener('change', () => {
+            const saldo = Number(
+                pagoOriginal.selectedOptions[0]?.dataset.saldo || 0
+            );
+
+            importeDevolucion.value = '';
+
+            if (saldo > 0) {
+                importeDevolucion.max = (saldo / 100).toFixed(2);
+                $('limiteDevolucion').textContent =
+                    'Saldo del pago original: $' + (saldo / 100).toFixed(2);
+            } else {
+                importeDevolucion.removeAttribute('max');
+                $('limiteDevolucion').textContent =
+                    'Selecciona un pago.';
+            }
+        });
+
+        $('formDevolucion').addEventListener('submit', event => {
+            if (!confirm(
+                '¿Confirmas que la devolución ' +
+                'ya fue realizada por el método original?'
+            )) {
+                event.preventDefault();
+            }
+        });
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

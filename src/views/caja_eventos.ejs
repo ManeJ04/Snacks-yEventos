@@ -1,0 +1,1383 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snacks & More | Reservaciones de Eventos</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --navy:#263445;
+    --sidebar:#202c3a;
+    --bg:#f4f6f8;
+    --border:#e5ebf0;
+    --muted:#788494;
+    --green:#398261;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--navy);
+    font:14px 'Segoe UI',Arial,sans-serif;
+}
+.text-muted,.form-text { color:var(--muted)!important; }
+[hidden] { display:none!important; }
+
+/* BARRA LATERAL */
+.navbar-tarsi {
+    position:fixed;
+    inset:0 auto 0 0;
+    width:245px;
+    z-index:100;
+    background:var(--sidebar);
+    padding:27px 18px!important;
+    overflow-y:auto;
+    align-items:stretch;
+}
+.navbar-tarsi .container {
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:23px;
+    padding:0;
+}
+.navbar-tarsi .navbar-brand {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding-bottom:24px;
+    margin:0;
+    border-bottom:1px solid #ffffff20;
+    white-space:normal;
+}
+.navbar-tarsi img {
+    width:45px;
+    height:45px;
+    object-fit:contain;
+    border-radius:9px;
+}
+.navbar-tarsi .navbar-brand span {
+    color:white;
+    font-size:15px;
+    font-weight:700;
+    line-height:1.4;
+}
+.side-label {
+    margin-bottom:10px;
+    color:#94a6b8;
+    font-size:10px;
+    font-weight:750;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+.side-menu { display:grid;gap:7px; }
+.side-menu a {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:12px;
+    color:#c8d3de;
+    border:1px solid transparent;
+    border-radius:9px;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:650;
+}
+.side-menu a:hover {
+    background:#ffffff10;
+    color:white;
+}
+.side-menu a.active {
+    background:#ffffff17;
+    border-color:#ffffff16;
+    color:white;
+}
+.side-icon {
+    display:grid;
+    place-items:center;
+    flex:0 0 29px;
+    width:29px;
+    height:29px;
+    background:#ffffff12;
+    border-radius:8px;
+    font-size:16px;
+}
+.side-footer {
+    display:grid;
+    gap:12px;
+    margin-top:auto;
+}
+.side-user {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px;
+    color:#d6e0e9;
+    background:#ffffff0b;
+    border:1px solid #ffffff15;
+    border-radius:9px;
+}
+.side-avatar {
+    display:grid;
+    place-items:center;
+    flex:0 0 35px;
+    width:35px;
+    height:35px;
+    background:#ffffff18;
+    border-radius:9px;
+    color:white;
+    font-weight:750;
+}
+.side-user strong {
+    display:block;
+    color:white;
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+.side-user small {
+    color:#aebccc;
+    font-size:11px;
+}
+.side-back {
+    display:block;
+    padding:12px;
+    color:white;
+    background:#ffffff10;
+    border:1px solid #ffffff25;
+    border-radius:8px;
+    text-align:center;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:650;
+}
+.side-back:hover { background:#354557;color:white; }
+
+/* CONTENIDO */
+main.container {
+    width:calc(100% - 245px);
+    max-width:none;
+    margin-left:245px;
+    padding:32px 30px 55px!important;
+}
+.page-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+}
+.page-heading h1 {
+    margin:0 0 7px;
+    font-size:27px;
+    font-weight:780;
+    letter-spacing:-.5px;
+}
+.page-heading p {
+    margin:0;
+    color:var(--muted);
+    font-size:13px;
+}
+.eyebrow {
+    display:block;
+    margin-bottom:8px;
+    color:#8998a8;
+    font-size:10px;
+    font-weight:750;
+    letter-spacing:1.1px;
+    text-transform:uppercase;
+}
+
+/* BOTONES */
+.btn {
+    border-radius:8px;
+    font-size:12px;
+    font-weight:650;
+}
+.btn-tarsi {
+    background:var(--navy);
+    border:1px solid var(--navy);
+    color:white;
+}
+.btn-tarsi:hover {
+    background:#41546a;
+    border-color:#41546a;
+    color:white;
+}
+.btn-outline-primary {
+    background:white;
+    border-color:#dce3e9;
+    color:var(--navy);
+}
+.btn-outline-primary:hover {
+    background:#edf2f6;
+    border-color:#c6d1dc;
+    color:var(--navy);
+}
+.btn-main {
+    min-height:43px;
+    padding:11px 17px;
+    font-size:13px;
+}
+
+/* INDICADORES */
+.metric-card {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    height:100%;
+    padding:19px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    box-shadow:0 2px 8px #20304008;
+}
+.metric-card small {
+    display:block;
+    margin-bottom:7px;
+    color:var(--muted);
+    font-size:11px;
+    font-weight:650;
+}
+.metric-card strong {
+    display:block;
+    color:var(--navy);
+    font-size:27px;
+    font-weight:800;
+    line-height:1;
+}
+.metric-icon {
+    display:grid;
+    place-items:center;
+    flex:0 0 43px;
+    width:43px;
+    height:43px;
+    background:#edf2f6;
+    border-radius:10px;
+    font-size:20px;
+}
+
+/* PANELES */
+.panel-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:0 2px 8px #20304008;
+    overflow:hidden;
+}
+.panel-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:20px 23px;
+    background:#fafbfd;
+    border-bottom:1px solid var(--border);
+}
+.panel-header h2 {
+    margin:0;
+    font-size:18px;
+    font-weight:750;
+}
+.panel-header p {
+    margin:5px 0 0;
+    color:var(--muted);
+    font-size:12px;
+}
+.panel-body { padding:23px; }
+
+/* DISPONIBILIDAD */
+.consulta-panel {
+    display:grid;
+    grid-template-columns:280px minmax(0,1fr);
+    gap:20px;
+    align-items:start;
+}
+.consulta-form {
+    padding:17px;
+    background:#f8fafb;
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+.consulta-resultados {
+    min-height:130px;
+    padding:17px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:#fbfcfd;
+    font-size:12px;
+    line-height:1.6;
+}
+.ocupacion-item {
+    margin-bottom:9px;
+    padding:12px;
+    background:#fff8ee;
+    border:1px solid #f0dec1;
+    border-radius:8px;
+    color:#80602f;
+    font-size:12px;
+}
+.ocupacion-libre {
+    padding:13px;
+    background:#edf7f0;
+    border:1px solid #d3e7da;
+    border-radius:8px;
+    color:#397a57;
+    font-size:12px;
+}
+
+/* FORMULARIO */
+.form-section {
+    height:100%;
+    padding:19px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:white;
+}
+.form-section h3 {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 17px;
+    font-size:14px;
+    font-weight:750;
+}
+.step-num {
+    display:grid;
+    place-items:center;
+    flex:0 0 29px;
+    width:29px;
+    height:29px;
+    background:#eaf0f5;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:800;
+}
+.form-label {
+    margin-bottom:7px;
+    font-size:12px;
+    font-weight:650;
+    color:var(--navy);
+}
+.campo-requerido::after {
+    content:" *";
+    color:#b45353;
+}
+.form-control,.form-select {
+    min-height:43px;
+    padding:11px 12px;
+    background:#fbfcfd;
+    border:1px solid #dce3e9;
+    border-radius:8px;
+    color:var(--navy);
+    font-size:13px;
+}
+.form-control:focus,.form-select:focus {
+    background:white;
+    border-color:#829aaf;
+    box-shadow:0 0 0 3px #829aaf20;
+}
+.form-check-input:checked {
+    background-color:var(--navy);
+    border-color:var(--navy);
+}
+.form-check-label { font-size:12px; }
+.form-text { font-size:11px;line-height:1.6; }
+textarea.form-control { resize:vertical; }
+.conditions-box {
+    padding:17px;
+    background:#f8fafb;
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+.resumen-precio {
+    padding:20px;
+    background:#edf2f6;
+    border:1px solid #dce6ee;
+    border-radius:10px;
+}
+.resumen-precio h3 {
+    margin:0 0 17px;
+    font-size:15px;
+    font-weight:750;
+}
+.resumen-precio .linea {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin:11px 0;
+    font-size:12px;
+}
+.resumen-precio .total {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding-top:16px;
+    border-top:1px solid #cfdae5;
+    font-size:13px;
+    font-weight:750;
+}
+#precioTotalTexto {
+    color:var(--navy);
+    font-size:25px;
+    font-weight:800;
+}
+.action-bar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    padding:18px;
+    background:#f7f9fb;
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+.action-bar small {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.6;
+}
+
+/* CATÁLOGO DE RESERVACIONES */
+.reservaciones-lista { display:grid;gap:13px; }
+.reserva-card {
+    display:grid;
+    grid-template-columns:minmax(0,1.4fr) minmax(160px,1fr) 170px;
+    align-items:center;
+    gap:17px;
+    padding:19px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:white;
+}
+.reserva-card:hover {
+    border-color:#b8c8d7;
+    background:#fcfdfe;
+}
+.reserva-card h3 {
+    margin:0 0 7px;
+    font-size:15px;
+    font-weight:750;
+}
+.reserva-info {
+    display:grid;
+    gap:5px;
+    color:var(--muted);
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+.reserva-info strong { color:var(--navy); }
+.reserva-fecha {
+    display:grid;
+    gap:7px;
+    font-size:12px;
+}
+.reserva-fecha small {
+    color:var(--muted);
+    font-size:10px;
+}
+.reserva-actions {
+    display:grid;
+    gap:8px;
+}
+.reserva-actions .btn { padding:10px; }
+.badge {
+    padding:7px 10px;
+    border-radius:6px;
+    font-size:10px;
+    font-weight:650;
+}
+.alert { border-radius:9px;font-size:12px; }
+
+/* RESPONSIVE */
+@media(max-width:1250px) {
+    .reserva-card {
+        grid-template-columns:1fr 170px;
+    }
+    .reserva-fecha { grid-column:1; }
+    .reserva-actions { grid-column:2;grid-row:1 / span 2; }
+}
+@media(max-width:991px) {
+    .navbar-tarsi {
+        position:relative;
+        width:100%;
+        padding:16px 18px!important;
+    }
+    .navbar-tarsi .container {
+        height:auto;
+        flex-direction:row;
+        align-items:center;
+        flex-wrap:wrap;
+    }
+    .navbar-tarsi .navbar-brand {
+        padding:0;
+        border:0;
+    }
+    .side-menu { display:flex;flex-wrap:wrap; }
+    .side-label { display:none; }
+    .side-footer { margin:0; }
+    main.container {
+        width:100%;
+        margin:0;
+        padding:24px 17px!important;
+    }
+}
+@media(max-width:650px) {
+    .page-heading h1 { font-size:23px; }
+    .side-menu,.side-footer { width:100%; }
+    .consulta-panel { grid-template-columns:1fr; }
+    .panel-header,.panel-body { padding:17px; }
+    .reserva-card { grid-template-columns:1fr; }
+    .reserva-fecha,.reserva-actions {
+        grid-column:auto;
+        grid-row:auto;
+    }
+    .reserva-actions { grid-template-columns:1fr 1fr; }
+    .action-bar .btn { width:100%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BARRA LATERAL -->
+<nav class="navbar navbar-tarsi">
+    <div class="container">
+        <a href="/" class="navbar-brand">
+            <img src="/img/logo.jpg" alt="Snacks & More">
+            <span>Reservaciones de Eventos</span>
+        </a>
+
+        <div>
+            <div class="side-label">Gestión de eventos</div>
+            <div class="side-menu">
+                <a href="#reservacionesRegistradas" class="active">
+                    <span class="side-icon">▦</span>
+                    Reservaciones
+                </a>
+                <a href="#nuevaReservacion">
+                    <span class="side-icon">＋</span>
+                    Nueva reservación
+                </a>
+                <a href="#panelDisponibilidad">
+                    <span class="side-icon">📅</span>
+                    Disponibilidad
+                </a>
+                <% if (usuario.rol === 'admin') { %>
+                    <a href="/admin/salones">
+                        <span class="side-icon">🏠</span>
+                        Administración de salones
+                    </a>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="side-footer">
+            <div class="side-user">
+                <div class="side-avatar">
+                    <%= usuario.nombre.charAt(0).toUpperCase() %>
+                </div>
+                <div>
+                    <strong><%= usuario.nombre %></strong>
+                    <small><%= usuario.rol %></small>
+                </div>
+            </div>
+            <a href="/" class="side-back">Volver al panel</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- ENCABEZADO -->
+    <header class="page-heading">
+        <div>
+            <span class="eyebrow">Operaciones / Eventos</span>
+            <h1>Gestión de Reservaciones</h1>
+            <p>Registra eventos, consulta disponibilidad y administra pagos y seguimiento.</p>
+        </div>
+        <a href="#nuevaReservacion" class="btn btn-tarsi btn-main">
+            + Nueva Reservación
+        </a>
+    </header>
+
+    <!-- MENSAJES -->
+    <% if (typeof mensaje !== 'undefined' && mensaje) { %>
+        <div class="alert alert-success mb-4"><%= mensaje %></div>
+    <% } %>
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger mb-4"><%= error %></div>
+    <% } %>
+
+    <!-- INDICADORES -->
+    <section class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Total de reservaciones</small>
+                    <strong><%= reservaciones.length %></strong>
+                </div>
+                <span class="metric-icon">📋</span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Pendientes</small>
+                    <strong>
+                        <%= reservaciones.filter(r => r.estado === 'pendiente').length %>
+                    </strong>
+                </div>
+                <span class="metric-icon">📅</span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Confirmadas</small>
+                    <strong>
+                        <%= reservaciones.filter(r => r.estado === 'confirmada').length %>
+                    </strong>
+                </div>
+                <span class="metric-icon">✓</span>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>En curso</small>
+                    <strong>
+                        <%= reservaciones.filter(r => r.estado === 'en_curso').length %>
+                    </strong>
+                </div>
+                <span class="metric-icon">⚙</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONSULTA DE DISPONIBILIDAD -->
+    <section id="panelDisponibilidad" class="panel-card mb-4">
+        <div class="panel-header">
+            <div>
+                <h2>Consultar disponibilidad</h2>
+                <p>Selecciona un salón en el formulario y consulta los horarios ocupados.</p>
+            </div>
+            <span class="badge bg-light text-dark border">
+                Consulta de horarios
+            </span>
+        </div>
+
+        <div class="panel-body">
+            <div class="consulta-panel">
+                <div class="consulta-form">
+                    <label for="fechaConsulta" class="form-label">
+                        Fecha a consultar
+                    </label>
+                    <input type="date"
+                           id="fechaConsulta"
+                           class="form-control mb-3">
+
+                    <button type="button"
+                            id="consultarDisponibilidad"
+                            class="btn btn-tarsi btn-main w-100">
+                        Consultar Horarios
+                    </button>
+                </div>
+
+                <div id="resultadoDisponibilidad"
+                     role="status"
+                     class="consulta-resultados">
+                    <p class="text-muted mb-0">
+                        Selecciona un salón en «Nueva reservación» y una fecha
+                        para consultar sus horarios.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA RESERVACIÓN -->
+    <section id="nuevaReservacion" class="panel-card mb-4">
+        <div class="panel-header">
+            <div>
+                <h2>Registrar Nueva Reservación</h2>
+                <p>Completa el salón, horario, cliente, responsable y condiciones del evento.</p>
+            </div>
+            <span class="badge bg-light text-dark border">Nuevo registro</span>
+        </div>
+
+        <div class="panel-body">
+            <form action="/caja/eventos/reservar"
+                  method="POST"
+                  id="formReservacion">
+
+                <div class="row g-3">
+
+                    <!-- SALÓN Y PAQUETE -->
+                    <div class="col-lg-6">
+                        <div class="form-section">
+                            <h3><span class="step-num">01</span> Salón y paquete</h3>
+
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <label for="salonId" class="form-label campo-requerido">
+                                        Salón
+                                    </label>
+                                    <select name="salon_id"
+                                            id="salonId"
+                                            class="form-select"
+                                            required>
+                                        <option value="">Seleccionar...</option>
+                                        <% salones.forEach(salon => { %>
+                                            <option value="<%= salon.id %>"
+                                                    data-capacidad="<%= salon.capacidad_maxima %>"
+                                                    data-precio="<%= salon.precio_renta %>"
+                                                    data-brincolines="<%= salon.brincolines_incluidos %>">
+                                                <%= salon.nombre %> (<%= salon.tamano %>)
+                                            </option>
+                                        <% }) %>
+                                    </select>
+                                    <div id="infoSalon" class="form-text mt-2">
+                                        Selecciona un salón.
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label for="paqueteId" class="form-label campo-requerido">
+                                        Paquete
+                                    </label>
+                                    <select name="paquete_id"
+                                            id="paqueteId"
+                                            class="form-select"
+                                            required>
+                                        <option value="">Seleccionar...</option>
+                                        <% paquetes.forEach(paquete => { %>
+                                            <option value="<%= paquete.id %>"
+                                                    data-alimentos="<%= paquete.con_alimentos %>"
+                                                    data-loza="<%= paquete.incluye_loza %>">
+                                                <%= paquete.nombre %>
+                                            </option>
+                                        <% }) %>
+                                    </select>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label for="cantidadPersonas" class="form-label campo-requerido">
+                                        Número de asistentes
+                                    </label>
+                                    <input type="number"
+                                           name="cantidad_personas"
+                                           id="cantidadPersonas"
+                                           class="form-control"
+                                           min="1"
+                                           step="1"
+                                           required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FECHA Y HORARIO -->
+                    <div class="col-lg-6">
+                        <div class="form-section">
+                            <h3><span class="step-num">02</span> Fecha y horario</h3>
+
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <label for="inicio" class="form-label campo-requerido">
+                                        Inicio del evento
+                                    </label>
+                                    <input type="datetime-local"
+                                           name="inicio"
+                                           id="inicio"
+                                           class="form-control"
+                                           required>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label for="fin" class="form-label campo-requerido">
+                                        Final del evento
+                                    </label>
+                                    <input type="datetime-local"
+                                           name="fin"
+                                           id="fin"
+                                           class="form-control"
+                                           required>
+                                </div>
+                            </div>
+
+                            <p class="form-text mt-3 mb-0">
+                                No se permiten reservaciones del mismo salón
+                                con horarios cruzados.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CLIENTE -->
+                    <div class="col-lg-6">
+                        <div class="form-section">
+                            <h3><span class="step-num">03</span> Datos del cliente</h3>
+
+                            <div class="row g-3">
+                                <div class="col-sm-7">
+                                    <label for="clienteNombre" class="form-label campo-requerido">
+                                        Nombre completo
+                                    </label>
+                                    <input type="text"
+                                           name="cliente_nombre"
+                                           id="clienteNombre"
+                                           class="form-control"
+                                           maxlength="120"
+                                           required>
+                                </div>
+
+                                <div class="col-sm-5">
+                                    <label for="clienteTelefono" class="form-label campo-requerido">
+                                        Teléfono
+                                    </label>
+                                    <input type="tel"
+                                           name="cliente_telefono"
+                                           id="clienteTelefono"
+                                           class="form-control"
+                                           maxlength="25"
+                                           required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ADULTO RESPONSABLE -->
+                    <div class="col-lg-6">
+                        <div class="form-section">
+                            <h3><span class="step-num">04</span> Adulto responsable</h3>
+
+                            <p class="small text-muted">
+                                Debe tener al menos 18 años y estar presente
+                                al abrir el salón.
+                            </p>
+
+                            <div class="row g-3">
+                                <div class="col-sm-7">
+                                    <label for="responsableNombre" class="form-label campo-requerido">
+                                        Nombre completo
+                                    </label>
+                                    <input type="text"
+                                           name="responsable_nombre"
+                                           id="responsableNombre"
+                                           class="form-control"
+                                           maxlength="120"
+                                           required>
+                                </div>
+
+                                <div class="col-sm-5">
+                                    <label for="responsableTelefono" class="form-label campo-requerido">
+                                        Teléfono
+                                    </label>
+                                    <input type="tel"
+                                           name="responsable_telefono"
+                                           id="responsableTelefono"
+                                           class="form-control"
+                                           maxlength="25"
+                                           required>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label for="fechaNacimiento" class="form-label campo-requerido">
+                                        Fecha de nacimiento
+                                    </label>
+                                    <input type="date"
+                                           name="responsable_fecha_nacimiento"
+                                           id="fechaNacimiento"
+                                           class="form-control"
+                                           required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ALIMENTOS -->
+                    <div class="col-lg-6" id="seccionAlimentos" hidden>
+                        <div class="form-section">
+                            <h3><span class="step-num">05</span> Servicio de alimentos</h3>
+
+                            <p class="small text-muted">
+                                Estos datos son necesarios cuando
+                                el paquete incluye alimentos.
+                            </p>
+
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <label for="precioAlimentos" class="form-label campo-requerido">
+                                        Precio de alimentos ($)
+                                    </label>
+                                    <input type="number"
+                                           name="precio_alimentos"
+                                           id="precioAlimentos"
+                                           class="form-control"
+                                           min="0.01"
+                                           step="0.01"
+                                           placeholder="Ej. 1500.00"
+                                           disabled>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label for="horaAlimentos" class="form-label campo-requerido">
+                                        Hora de entrega
+                                    </label>
+                                    <input type="datetime-local"
+                                           name="hora_entrega_alimentos"
+                                           id="horaAlimentos"
+                                           class="form-control"
+                                           disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONDICIONES -->
+                    <div class="col-lg-6">
+                        <div class="form-section">
+                            <h3><span class="step-num">06</span> Reglamento y condiciones</h3>
+
+                            <div class="conditions-box">
+                                <p class="small text-muted mb-3">
+                                    No se permiten proveedores externos.
+                                    Debe respetarse la capacidad máxima del salón.
+                                    La devolución de la garantía depende
+                                    de la inspección final.
+                                </p>
+
+                                <div class="form-check">
+                                    <input type="checkbox"
+                                           name="reglamento_aceptado"
+                                           id="reglamento"
+                                           value="1"
+                                           class="form-check-input"
+                                           required>
+                                    <label for="reglamento" class="form-check-label">
+                                        El cliente acepta el reglamento
+                                        y las condiciones de contratación.
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <label for="observaciones" class="form-label">
+                                    Observaciones
+                                </label>
+                                <textarea name="observaciones"
+                                          id="observaciones"
+                                          class="form-control"
+                                          rows="3"
+                                          maxlength="2000"
+                                          placeholder="Indicaciones adicionales"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRESUPUESTO -->
+                    <div class="col-12">
+                        <div class="resumen-precio">
+                            <h3>Resumen del presupuesto</h3>
+
+                            <div class="linea">
+                                <span>Renta del salón</span>
+                                <strong id="precioRentaTexto">$0.00</strong>
+                            </div>
+
+                            <div class="linea">
+                                <span>Alimentos</span>
+                                <strong id="precioAlimentosTexto">$0.00</strong>
+                            </div>
+
+                            <div class="total">
+                                <strong>Total acordado</strong>
+                                <strong id="precioTotalTexto">$0.00</strong>
+                            </div>
+
+                            <p class="small text-muted mt-3 mb-0">
+                                La reservación quedará pendiente.
+                                Los pagos, depósitos y confirmación
+                                se gestionan por separado.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- GUARDAR -->
+                    <div class="col-12">
+                        <div class="action-bar">
+                            <div>
+                                <strong class="d-block mb-1">
+                                    Nueva reservación
+                                </strong>
+                                <small>
+                                    Revisa los datos antes de registrar el evento.
+                                </small>
+                            </div>
+
+                            <button type="submit"
+                                    id="guardarReservacion"
+                                    class="btn btn-tarsi btn-main fw-bold"
+                                    <%= salones.length === 0 || paquetes.length === 0 ? 'disabled' : '' %>>
+                                Registrar Reservación
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- RESERVACIONES REGISTRADAS -->
+    <section id="reservacionesRegistradas" class="panel-card">
+        <div class="panel-header">
+            <div>
+                <h2>Reservaciones Registradas</h2>
+                <p>Consulta eventos, pagos y seguimiento de cada reservación.</p>
+            </div>
+
+            <span class="badge bg-light text-dark border">
+                <%= reservaciones.length %> reservaciones
+            </span>
+        </div>
+
+        <div class="panel-body">
+            <% if (reservaciones.length === 0) { %>
+                <div class="alert alert-info mb-0">
+                    Todavía no hay reservaciones.
+                </div>
+            <% } else { %>
+                <div class="reservaciones-lista">
+                    <% reservaciones.forEach(r => { %>
+                        <article class="reserva-card">
+
+                            <div>
+                                <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
+                                    <h3 class="mb-0">
+                                        Reservación #<%= r.id %>
+                                    </h3>
+
+                                    <span class="badge <%= r.estado === 'cancelada'
+                                        ? 'bg-danger'
+                                        : r.estado === 'pendiente'
+                                            ? 'bg-warning text-dark'
+                                            : r.estado === 'confirmada'
+                                                ? 'bg-success'
+                                                : r.estado === 'en_curso'
+                                                    ? 'bg-primary'
+                                                    : 'bg-secondary' %>">
+                                        <%= r.estado %>
+                                    </span>
+                                </div>
+
+                                <div class="reserva-info">
+                                    <span><strong>Salón:</strong> <%= r.salon_nombre %></span>
+                                    <span><strong>Cliente:</strong> <%= r.cliente_nombre %></span>
+                                    <span><strong>Asistentes:</strong> <%= r.cantidad_personas %> personas</span>
+                                </div>
+                            </div>
+
+                            <div class="reserva-fecha">
+                                <small>INICIO DEL EVENTO</small>
+                                <strong><%= r.inicio_texto %></strong>
+                            </div>
+
+                            <div class="reserva-actions">
+                                <a href="/caja/eventos/<%= r.id %>/pagos"
+                                   class="btn btn-outline-primary">
+                                    Pagos
+                                </a>
+                                <a href="/eventos/<%= r.id %>/control"
+                                   class="btn btn-tarsi">
+                                    Control
+                                </a>
+                            </div>
+
+                        </article>
+                    <% }) %>
+                </div>
+
+                <p class="small text-muted mt-3 mb-0">
+                    Mostrando hasta 100 reservaciones recientes.
+                </p>
+            <% } %>
+        </div>
+    </section>
+
+</main>
+
+<!-- JAVASCRIPT DE RESERVACIONES -->
+<script>
+    const $ = id => document.getElementById(id);
+
+    const salon = $('salonId');
+    const paquete = $('paqueteId');
+    const personas = $('cantidadPersonas');
+
+    const inicio = $('inicio');
+    const fin = $('fin');
+
+    const seccionAlimentos = $('seccionAlimentos');
+    const precioAlimentos = $('precioAlimentos');
+    const horaAlimentos = $('horaAlimentos');
+
+    function moneda(valor) {
+        return '$' + Number(valor || 0).toFixed(2);
+    }
+
+    function opcionSalon() {
+        return salon.selectedOptions[0];
+    }
+
+    function tieneAlimentos() {
+        return paquete.selectedOptions[0]
+            ?.dataset.alimentos === '1';
+    }
+
+    // INFORMACIÓN DEL SALÓN
+    function actualizarSalon() {
+        const opcion = opcionSalon();
+
+        const capacidad = Number(
+            opcion?.dataset.capacidad || 0
+        );
+
+        const brincolines = Number(
+            opcion?.dataset.brincolines || 0
+        );
+
+        $('infoSalon').textContent = capacidad
+            ? `Capacidad: ${capacidad} personas · ` +
+              `${brincolines} brincolín(es) incluido(s)`
+            : 'Selecciona un salón.';
+
+        personas.max = capacidad || '';
+
+        actualizarPrecios();
+    }
+
+    // PAQUETE CON O SIN ALIMENTOS
+    function actualizarPaquete() {
+        const conAlimentos = tieneAlimentos();
+
+        seccionAlimentos.hidden = !conAlimentos;
+
+        precioAlimentos.disabled = !conAlimentos;
+        horaAlimentos.disabled = !conAlimentos;
+
+        precioAlimentos.required = conAlimentos;
+        horaAlimentos.required = conAlimentos;
+
+        if (!conAlimentos) {
+            precioAlimentos.value = '';
+            horaAlimentos.value = '';
+        }
+
+        actualizarPrecios();
+    }
+
+    // PRESUPUESTO
+    function actualizarPrecios() {
+        const precioSalon = Number(
+            opcionSalon()?.dataset.precio || 0
+        );
+
+        const alimentos = tieneAlimentos()
+            ? Number(precioAlimentos.value || 0)
+            : 0;
+
+        $('precioRentaTexto').textContent =
+            moneda(precioSalon);
+
+        $('precioAlimentosTexto').textContent =
+            moneda(alimentos);
+
+        $('precioTotalTexto').textContent =
+            moneda(precioSalon + alimentos);
+    }
+
+    // CONSULTAR DISPONIBILIDAD
+    async function consultarDisponibilidad() {
+        const salonId = salon.value;
+        const fecha = $('fechaConsulta').value;
+        const resultado = $('resultadoDisponibilidad');
+
+        if (!salonId || !fecha) {
+            resultado.textContent =
+                'Selecciona primero un salón y una fecha.';
+            return;
+        }
+
+        resultado.textContent =
+            'Consultando reservaciones...';
+
+        try {
+            const parametros = new URLSearchParams({
+                salon_id: salonId,
+                fecha
+            });
+
+            const respuesta = await fetch(
+                '/caja/eventos/disponibilidad?' +
+                parametros.toString(),
+                { cache: 'no-store' }
+            );
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok || !datos.ok) {
+                throw new Error(
+                    datos.error ||
+                    'No se pudo consultar la disponibilidad.'
+                );
+            }
+
+            resultado.replaceChildren();
+
+            if (!datos.ocupaciones.length) {
+                const libre = document.createElement('div');
+                libre.className = 'ocupacion-libre';
+                libre.textContent =
+                    '✅ No hay reservaciones en esta fecha.';
+                resultado.appendChild(libre);
+                return;
+            }
+
+            const titulo = document.createElement('p');
+            titulo.className = 'fw-semibold';
+            titulo.textContent = 'Horarios con reservación:';
+            resultado.appendChild(titulo);
+
+            for (const ocupacion of datos.ocupaciones) {
+                const elemento = document.createElement('div');
+                elemento.className = 'ocupacion-item';
+                elemento.textContent =
+                    `Reservación #${ocupacion.id} · ` +
+                    `${ocupacion.inicio} a ${ocupacion.fin} · ` +
+                    `${ocupacion.estado}`;
+
+                resultado.appendChild(elemento);
+            }
+
+        } catch (error) {
+            resultado.textContent = 'Error: ' + error.message;
+        }
+    }
+
+    // VALIDACIONES
+    $('formReservacion').addEventListener('submit', event => {
+        const asistentes = Number(personas.value);
+        const capacidad = Number(
+            opcionSalon()?.dataset.capacidad || 0
+        );
+
+        if (
+            !capacidad ||
+            !Number.isInteger(asistentes) ||
+            asistentes < 1 ||
+            asistentes > capacidad
+        ) {
+            event.preventDefault();
+            alert(
+                'La cantidad de personas supera ' +
+                'la capacidad o no es válida.'
+            );
+            return;
+        }
+
+        if (
+            !inicio.value ||
+            !fin.value ||
+            fin.value <= inicio.value
+        ) {
+            event.preventDefault();
+            alert(
+                'La fecha final debe ser posterior a la inicial.'
+            );
+            return;
+        }
+
+        if (tieneAlimentos()) {
+            if (
+                !precioAlimentos.value ||
+                Number(precioAlimentos.value) <= 0
+            ) {
+                event.preventDefault();
+                alert(
+                    'Ingresa un precio válido para los alimentos.'
+                );
+                return;
+            }
+
+            if (
+                !horaAlimentos.value ||
+                horaAlimentos.value < inicio.value ||
+                horaAlimentos.value > fin.value
+            ) {
+                event.preventDefault();
+                alert(
+                    'La hora de entrega de alimentos ' +
+                    'debe estar dentro del evento.'
+                );
+                return;
+            }
+        }
+
+        const aceptar = window.confirm(
+            '¿Registrar esta reservación como PENDIENTE?\n\n' +
+            'No se cobrará todavía la renta, ' +
+            'los alimentos ni el depósito.'
+        );
+
+        if (!aceptar) {
+            event.preventDefault();
+        }
+    });
+
+    // EVENTOS
+    salon.addEventListener('change', () => {
+        actualizarSalon();
+        consultarDisponibilidad();
+    });
+
+    paquete.addEventListener(
+        'change',
+        actualizarPaquete
+    );
+
+    precioAlimentos.addEventListener(
+        'input',
+        actualizarPrecios
+    );
+
+    $('consultarDisponibilidad').addEventListener(
+        'click',
+        consultarDisponibilidad
+    );
+
+    // FECHA ACTUAL
+    const hoy = new Date();
+    const anio = hoy.getFullYear();
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoy.getDate()).padStart(2, '0');
+
+    $('fechaConsulta').value =
+        `${anio}-${mes}-${dia}`;
+
+    actualizarSalon();
+    actualizarPaquete();
+</script>
+
+</body>
+</html>

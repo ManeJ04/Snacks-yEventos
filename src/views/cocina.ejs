@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Snacks & More |
+        <%= usuario.rol === 'admin' ? 'Supervisión' : 'Cocina' %>
+    </title>
+
+    <link rel="stylesheet" href="/css/cocina.css">
+</head>
+
+<body data-rol="<%= usuario.rol %>">
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <div class="marca">
+            <div class="marca-icono">
+                <%= usuario.rol === 'admin' ? '📋' : '👨‍🍳' %>
+            </div>
+
+            <div>
+                <h1>Snacks & More</h1>
+
+                <p>
+                    <%= usuario.rol === 'admin'
+                        ? 'Supervisión de Órdenes'
+                        : 'Panel de Cocina y Comandas' %>
+                </p>
+            </div>
+        </div>
+
+        <div class="encabezado-derecha">
+            <span class="usuario">
+                <%= usuario.nombre %>
+                <%= usuario.apellido %>
+            </span>
+
+            <a href="/" class="btn-regresar">
+                Volver al panel
+            </a>
+        </div>
+    </header>
+
+    <!-- RESUMEN -->
+    <main class="contenedor-cocina">
+
+        <div class="bienvenida">
+            <div>
+                <% if (usuario.rol === 'admin') { %>
+                    <h2>Supervisión de Órdenes</h2>
+
+                    <p>
+                        Consulta el estado de los pedidos pagados.
+                        Solo puedes cancelar órdenes que todavía
+                        no han comenzado a prepararse.
+                        No puedes cocinar ni entregar.
+                    </p>
+                <% } else { %>
+                    <h2>Órdenes en cocina</h2>
+
+                    <p>
+                        Los pedidos pagados aparecen automáticamente.
+                        Atiende primero los más antiguos.
+                        Una vez listos, el repartidor se encargará
+                        de entregarlos.
+                    </p>
+                <% } %>
+            </div>
+
+            <button type="button"
+                    id="actualizarComandas"
+                    class="btn-actualizar">
+                ↻ Actualizar
+            </button>
+        </div>
+
+        <!-- INDICADORES -->
+        <div class="indicadores">
+
+            <div class="indicador indicador-pendiente">
+                <span>⏳ Pendientes</span>
+                <strong id="resumenPendientes">0</strong>
+            </div>
+
+            <div class="indicador indicador-preparando">
+                <span>🔥 Preparando</span>
+                <strong id="resumenPreparando">0</strong>
+            </div>
+
+            <div class="indicador indicador-listo">
+                <span>✅ Listos</span>
+                <strong id="resumenListos">0</strong>
+            </div>
+
+        </div>
+
+        <!-- ESTADO DE CONEXIÓN -->
+        <div class="barra-estado">
+            <span id="estadoConexion" role="status">
+                Conectando con MySQL...
+            </span>
+
+            <span>
+                Actualización automática cada 5 segundos
+            </span>
+        </div>
+
+        <p id="mensajeCocina"
+           class="mensaje-cocina"
+           role="alert"
+           hidden></p>
+
+        <!-- TABLERO DE COMANDAS -->
+        <div class="tablero">
+
+            <!-- PENDIENTES -->
+            <section class="columna columna-pendientes">
+                <div class="columna-titulo">
+                    <div>
+                        <h3>⏳ Pendientes</h3>
+                        <p>Por comenzar</p>
+                    </div>
+
+                    <span id="cantidadPendientes">0</span>
+                </div>
+
+                <div id="columnaPendientes"
+                     class="lista-comandas">
+                    <p class="sin-comandas">
+                        Cargando...
+                    </p>
+                </div>
+            </section>
+
+            <!-- PREPARANDO -->
+            <section class="columna columna-preparando">
+                <div class="columna-titulo">
+                    <div>
+                        <h3>🔥 Preparando</h3>
+                        <p>En proceso</p>
+                    </div>
+
+                    <span id="cantidadPreparando">0</span>
+                </div>
+
+                <div id="columnaPreparando"
+                     class="lista-comandas">
+                    <p class="sin-comandas">
+                        Cargando...
+                    </p>
+                </div>
+            </section>
+
+            <!-- LISTOS -->
+            <section class="columna columna-listos">
+                <div class="columna-titulo">
+                    <div>
+                        <h3>✅ Listos</h3>
+
+                        <p>
+                            Esperando al repartidor
+                        </p>
+                    </div>
+
+                    <span id="cantidadListos">0</span>
+                </div>
+
+                <div id="columnaListos"
+                     class="lista-comandas">
+                    <p class="sin-comandas">
+                        Cargando...
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="/js/cocina.js"></script>
+</body>
+</html>

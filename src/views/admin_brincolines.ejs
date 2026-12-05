@@ -1,0 +1,1462 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Snacks & More | Inventario de Brincolines</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #263445;
+            --sidebar: #202c3a;
+            --bg: #f4f6f8;
+            --border: #e7ebef;
+            --muted: #788494;
+            --green: #398261;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--navy);
+            font: 14px 'Segoe UI', Arial, sans-serif;
+        }
+
+        /* NAVEGACIÓN */
+        .navbar-tarsi {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 245px;
+            padding: 28px 18px !important;
+            background: var(--sidebar);
+            z-index: 100;
+            overflow-y: auto;
+            align-items: stretch;
+        }
+
+        .navbar-tarsi .container {
+            height: 100%;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 24px;
+        }
+
+        .navbar-tarsi .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            padding: 0 0 23px;
+            border-bottom: 1px solid #ffffff20;
+            white-space: normal;
+        }
+
+        .navbar-tarsi img {
+            width: 45px;
+            height: 45px;
+            margin: 0 !important;
+            object-fit: contain;
+            border-radius: 9px;
+        }
+
+        .navbar-tarsi .titulo {
+            color: white !important;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .menu-lateral {
+            display: grid;
+            gap: 8px;
+        }
+
+        .menu-lateral a {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px;
+            color: #c8d2dc;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .menu-lateral a:hover,
+        .menu-lateral a.activo {
+            background: #ffffff15;
+            color: white;
+        }
+
+        .menu-lateral .seccion {
+            color: #91a2b4;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 4px 0;
+        }
+
+        .perfil-lateral {
+            margin-top: auto;
+            padding: 13px;
+            background: #ffffff0a;
+            border-radius: 9px;
+            color: #dce4ec;
+            font-size: 12px;
+        }
+
+        .perfil-lateral strong {
+            display: block;
+            color: white;
+            overflow-wrap: anywhere;
+        }
+
+        .btn-regresar {
+            display: block;
+            text-align: center;
+            padding: 11px;
+            background: #ffffff10;
+            border: 1px solid #ffffff25;
+            border-radius: 8px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-regresar:hover {
+            background: #354557;
+            color: white;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        main.container {
+            width: calc(100% - 245px);
+            max-width: none;
+            margin-left: 245px;
+            padding: 34px 30px 55px !important;
+        }
+
+        .titulo { color: var(--navy); }
+        .text-muted { color: var(--muted) !important; }
+
+        .encabezado-vista {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .encabezado-vista h2 {
+            font-size: 27px;
+            font-weight: 750;
+            letter-spacing: -.5px;
+            margin: 0 0 7px;
+        }
+
+        .encabezado-vista p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* BOTONES */
+        .btn {
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .btn-tarsi {
+            background: var(--navy);
+            border: 1px solid var(--navy);
+            color: white;
+        }
+
+        .btn-tarsi:hover {
+            background: #41546a;
+            border-color: #41546a;
+            color: white;
+        }
+
+        .btn-outline-primary {
+            border-color: #dce3e9;
+            color: var(--navy);
+            background: white;
+        }
+
+        .btn-outline-primary:hover {
+            background: #e9eef3;
+            color: var(--navy);
+            border-color: #c9d4df;
+        }
+
+        .btn-accion {
+            padding: 12px 17px;
+            min-height: 44px;
+            font-size: 13px;
+        }
+
+        /* INDICADORES */
+        .resumen-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            height: 100%;
+            padding: 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: 0 2px 8px #20304008;
+        }
+
+        .resumen-item span {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .resumen-item strong {
+            display: block;
+            color: var(--navy);
+            font-size: 29px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .resumen-icono {
+            display: grid;
+            place-items: center;
+            width: 45px;
+            height: 45px;
+            flex: 0 0 45px;
+            background: #edf2f6;
+            border-radius: 10px;
+            font-size: 23px;
+        }
+
+        .resumen-item.resumen-verde {
+            border-left: 3px solid var(--green);
+        }
+
+        .resumen-item.resumen-aviso {
+            border-left: 3px solid #c59c63;
+        }
+
+        /* ESTRUCTURA DE TARJETAS */
+        .card-tarsi {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: 0 2px 8px #20304008;
+            overflow: hidden;
+        }
+
+        .card-cabecera {
+            padding: 20px 22px;
+            background: #fafbfd;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-cabecera h4 {
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .card-cabecera p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 5px 0 0;
+        }
+
+        .card-tarsi .card-body {
+            padding: 23px !important;
+        }
+
+        /* FORMULARIO */
+        .form-label {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 650;
+            margin-bottom: 7px;
+        }
+
+        .form-control,
+        .form-select {
+            background: #fbfcfd;
+            border: 1px solid #dce3e9;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: var(--navy);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: white;
+            border-color: #829aaf;
+            box-shadow: 0 0 0 3px #829aaf20;
+        }
+
+        .separador-formulario {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 23px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .paso {
+            display: grid;
+            place-items: center;
+            width: 27px;
+            height: 27px;
+            background: #eaf0f5;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .texto-ayuda {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .nota-inventario {
+            background: #f0f5f9;
+            border: 1px solid #d8e5ef;
+            border-radius: 9px;
+            padding: 15px 17px;
+            color: #526b81;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* CATÁLOGO */
+        .catalogo-encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .catalogo-encabezado h4 {
+            color: var(--navy);
+            font-size: 19px;
+            font-weight: 750;
+            margin: 0;
+        }
+
+        .brincolin-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: 0 2px 8px #20304008;
+            overflow: hidden;
+        }
+
+        .brincolin-cabecera {
+            padding: 18px 20px;
+            background: #fafbfd;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brincolin-icono {
+            display: grid;
+            place-items: center;
+            width: 47px;
+            height: 47px;
+            background: #eaf0f5;
+            border-radius: 10px;
+            font-size: 25px;
+        }
+
+        .codigo-brincolin {
+            color: #56748f;
+            font-weight: 750;
+            font-size: 12px;
+            letter-spacing: .4px;
+        }
+
+        .brincolin-card h5 {
+            margin: 0 0 5px;
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .brincolin-cuerpo {
+            flex: 1;
+            padding: 19px 20px;
+        }
+
+        .detalle {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        .detalle span:first-child {
+            color: var(--muted);
+        }
+
+        .detalle strong {
+            color: var(--navy);
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .precio-destacado {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin: 17px 0;
+        }
+
+        .precio-caja {
+            padding: 13px;
+            background: #f7f9fb;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .precio-caja span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 6px;
+        }
+
+        .precio-caja strong {
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 750;
+        }
+
+        .brincolin-acciones {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background: #fcfdfe;
+        }
+
+        /* EDICIÓN DESPLEGABLE */
+        .detalle-edicion {
+            margin: 0;
+        }
+
+        .detalle-edicion summary {
+            display: block;
+            list-style: none;
+            padding: 12px 15px;
+            background: var(--navy);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 650;
+            text-align: center;
+        }
+
+        .detalle-edicion summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .detalle-edicion summary:hover {
+            background: #41546a;
+        }
+
+        .detalle-edicion[open] summary {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .contenido-edicion {
+            padding: 17px;
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            background: white;
+        }
+
+        .contenido-edicion .separador-formulario {
+            margin: 18px 0 12px;
+        }
+
+        .badge {
+            border-radius: 6px;
+            padding: 7px 9px;
+            font-size: 10px;
+            font-weight: 650;
+        }
+
+        .alert {
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .sin-inventario {
+            padding: 55px 22px;
+            text-align: center;
+            background: white;
+            border: 1px dashed #cbd5df;
+            border-radius: 11px;
+            color: var(--muted);
+        }
+
+        .sin-inventario .brincolin-icono {
+            margin: 0 auto;
+            width: 70px;
+            height: 70px;
+            font-size: 35px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1199px) {
+            .precio-destacado {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .navbar-tarsi {
+                position: relative;
+                width: 100%;
+                padding: 16px 18px !important;
+            }
+
+            .navbar-tarsi .container {
+                height: auto;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+            .navbar-tarsi .navbar-brand {
+                border: none;
+                padding: 0;
+            }
+
+            .menu-lateral {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .perfil-lateral {
+                margin: 0;
+            }
+
+            main.container {
+                width: 100%;
+                margin-left: 0;
+                padding: 24px 17px !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar-tarsi .container {
+                align-items: flex-start;
+            }
+
+            .menu-lateral,
+            .perfil-lateral,
+            .btn-regresar {
+                width: 100%;
+            }
+
+            .encabezado-vista h2 {
+                font-size: 23px;
+            }
+
+            .card-tarsi .card-body,
+            .card-cabecera,
+            .brincolin-cuerpo,
+            .brincolin-cabecera,
+            .brincolin-acciones {
+                padding: 16px !important;
+            }
+
+            .detalle {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .detalle strong {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BARRA LATERAL -->
+    <nav class="navbar navbar-expand-lg navbar-tarsi">
+        <div class="container">
+
+            <a href="/" class="navbar-brand d-flex align-items-center">
+                <img src="/img/logo.jpg"
+                     alt="Snacks & More"
+                     height="55"
+                     class="me-3">
+
+                <span class="fw-bold titulo">
+                    Inventario de Brincolines
+                </span>
+            </a>
+
+            <div class="menu-lateral">
+                <div class="seccion w-100">Administración</div>
+
+                <a href="#catalogoBrincolines" class="activo">
+                    📦 Inventario
+                </a>
+
+                <a href="#nuevoBrincolin">
+                    ➕ Registrar brincolín
+                </a>
+
+                <a href="/admin/brincolines/asignaciones">
+                    🎈 Asignación a eventos
+                </a>
+            </div>
+
+            <div class="perfil-lateral">
+                <strong>
+                    <%= usuario.nombre %>
+                    <%= usuario.apellido %>
+                </strong>
+                Administrador de inventario
+            </div>
+
+            <a href="/" class="btn-regresar">
+                Volver al Panel
+            </a>
+
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- ENCABEZADO -->
+        <div class="encabezado-vista">
+            <div>
+                <h2>Administración de Brincolines</h2>
+                <p>
+                    Controla cada unidad física, sus características,
+                    precios, disponibilidad y estado operativo.
+                </p>
+            </div>
+
+            <a href="#nuevoBrincolin"
+               class="btn btn-tarsi btn-accion">
+                + Nuevo brincolín
+            </a>
+        </div>
+
+        <!-- MENSAJES -->
+        <% if (mensaje) { %>
+            <div class="alert alert-success">
+                <%= mensaje %>
+            </div>
+        <% } %>
+
+        <% if (error) { %>
+            <div class="alert alert-danger">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <!-- INDICADORES DEL INVENTARIO -->
+        <section class="row g-3 mb-4">
+
+            <div class="col-6 col-xl-3">
+                <div class="resumen-item">
+                    <div>
+                        <span>Inventario total</span>
+                        <strong><%= resumen.total %></strong>
+                    </div>
+                    <div class="resumen-icono">🎈</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+                <div class="resumen-item">
+                    <div>
+                        <span>Unidades activas</span>
+                        <strong><%= resumen.activos %></strong>
+                    </div>
+                    <div class="resumen-icono">✅</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+                <div class="resumen-item resumen-verde">
+                    <div>
+                        <span>Disponibles ahora</span>
+                        <strong><%= resumen.disponibles_ahora %></strong>
+                    </div>
+                    <div class="resumen-icono">🟢</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+                <div class="resumen-item resumen-aviso">
+                    <div>
+                        <span>En mantenimiento</span>
+                        <strong><%= resumen.mantenimiento %></strong>
+                    </div>
+                    <div class="resumen-icono">🛠️</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- NOTA -->
+        <div class="nota-inventario mb-4">
+            <strong>Inventario individual:</strong>
+            cada brincolín debe registrarse con un código único.
+            Esto permite reservar unidades físicas independientemente
+            y evita duplicar su uso.
+        </div>
+
+        <!-- CATÁLOGO -->
+        <section id="catalogoBrincolines" class="mb-4">
+
+            <div class="catalogo-encabezado">
+                <h4>Brincolines registrados</h4>
+
+                <span class="badge text-bg-light border">
+                    <%= brincolines.length %> unidades
+                </span>
+            </div>
+
+            <% if (brincolines.length === 0) { %>
+
+                <div class="sin-inventario">
+                    <div class="brincolin-icono">🎈</div>
+
+                    <h5 class="titulo fw-bold mt-3">
+                        No hay brincolines registrados
+                    </h5>
+
+                    <p>
+                        Utiliza el formulario para registrar
+                        tu primera unidad.
+                    </p>
+
+                    <a href="#nuevoBrincolin"
+                       class="btn btn-tarsi mt-2">
+                        Registrar primer brincolín
+                    </a>
+                </div>
+
+            <% } else { %>
+
+                <div class="row g-3">
+
+                    <% brincolines.forEach(b => { %>
+
+                        <%
+                            const activo = Number(b.activo) === 1;
+                            const enUso = Number(b.ocupaciones_en_uso) > 0;
+                            const reservadoAhora = Number(b.reservas_actuales) > 0;
+                            const disponibleAhora =
+                                activo &&
+                                b.estado_fisico === 'operativo' &&
+                                !enUso &&
+                                !reservadoAhora;
+                        %>
+
+                        <div class="col-md-6 col-xxl-4">
+                            <article class="brincolin-card">
+
+                                <!-- CABECERA DE UNIDAD -->
+                                <div class="brincolin-cabecera">
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                        <div class="brincolin-icono">🎈</div>
+
+                                        <div class="text-end">
+
+                                            <% if (!activo) { %>
+                                                <span class="badge bg-secondary">
+                                                    Inactivo
+                                                </span>
+
+                                            <% } else if (b.estado_fisico === 'mantenimiento') { %>
+                                                <span class="badge bg-warning text-dark">
+                                                    Mantenimiento
+                                                </span>
+
+                                            <% } else if (b.estado_fisico === 'fuera_servicio') { %>
+                                                <span class="badge bg-danger">
+                                                    Fuera de servicio
+                                                </span>
+
+                                            <% } else if (enUso) { %>
+                                                <span class="badge bg-danger">
+                                                    En uso
+                                                </span>
+
+                                            <% } else if (reservadoAhora) { %>
+                                                <span class="badge bg-warning text-dark">
+                                                    Reservado ahora
+                                                </span>
+
+                                            <% } else if (disponibleAhora) { %>
+                                                <span class="badge bg-success">
+                                                    Disponible ahora
+                                                </span>
+                                            <% } %>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="codigo-brincolin mb-2">
+                                        <%= b.codigo %>
+                                    </div>
+
+                                    <h5><%= b.nombre %></h5>
+
+                                    <p class="small text-muted text-capitalize mb-0">
+                                        Brincolín <%= b.tipo %>
+                                    </p>
+                                </div>
+
+                                <!-- DATOS -->
+                                <div class="brincolin-cuerpo">
+
+                                    <div class="detalle">
+                                        <span>Dimensiones</span>
+                                        <strong>
+                                            <%= b.largo_m %> ×
+                                            <%= b.ancho_m %> ×
+                                            <%= b.alto_m %> m
+                                        </strong>
+                                    </div>
+
+                                    <div class="detalle">
+                                        <span>Espacio mínimo</span>
+                                        <strong>
+                                            <%= b.espacio_minimo_largo_m %> ×
+                                            <%= b.espacio_minimo_ancho_m %> m
+                                        </strong>
+                                    </div>
+
+                                    <div class="detalle">
+                                        <span>Electricidad</span>
+                                        <strong>
+                                            <%= Number(b.requiere_electricidad) === 1
+                                                ? 'Requerida'
+                                                : 'No requerida' %>
+                                        </strong>
+                                    </div>
+
+                                    <div class="detalle">
+                                        <span>Reservas vigentes/futuras</span>
+                                        <strong>
+                                            <%= b.reservas_vigentes %>
+                                        </strong>
+                                    </div>
+
+                                    <div class="precio-destacado">
+                                        <div class="precio-caja">
+                                            <span>Precio de renta</span>
+                                            <strong>
+                                                $<%= Number(b.precio_renta).toFixed(2) %>
+                                            </strong>
+                                        </div>
+
+                                        <div class="precio-caja">
+                                            <span>Garantía</span>
+                                            <strong>
+                                                $<%= Number(b.deposito_garantia).toFixed(2) %>
+                                            </strong>
+                                        </div>
+                                    </div>
+
+                                    <% if (b.descripcion) { %>
+                                        <p class="small text-muted mb-3">
+                                            <%= b.descripcion %>
+                                        </p>
+                                    <% } %>
+
+                                    <p class="texto-ayuda mb-0">
+                                        La disponibilidad mostrada corresponde
+                                        al momento actual. Para fechas futuras
+                                        debe consultarse el calendario.
+                                    </p>
+
+                                </div>
+
+                                <!-- ACCIONES -->
+                                <div class="brincolin-acciones">
+
+                                    <details class="detalle-edicion">
+                                        <summary>
+                                            ✏️ Editar información
+                                        </summary>
+
+                                        <div class="contenido-edicion">
+                                            <form action="/admin/brincolines/<%= b.id %>/editar"
+                                                  method="POST">
+
+                                                <div class="mb-2">
+                                                    <label class="form-label small">
+                                                        Código
+                                                    </label>
+
+                                                    <input type="text"
+                                                           name="codigo"
+                                                           class="form-control"
+                                                           value="<%= b.codigo %>"
+                                                           minlength="2"
+                                                           maxlength="30"
+                                                           pattern="[A-Za-z0-9_-]+"
+                                                           required>
+                                                </div>
+
+                                                <div class="mb-2">
+                                                    <label class="form-label small">
+                                                        Nombre
+                                                    </label>
+
+                                                    <input type="text"
+                                                           name="nombre"
+                                                           class="form-control"
+                                                           value="<%= b.nombre %>"
+                                                           maxlength="120"
+                                                           required>
+                                                </div>
+
+                                                <div class="mb-2">
+                                                    <label class="form-label small">
+                                                        Tamaño
+                                                    </label>
+
+                                                    <select name="tipo"
+                                                            class="form-select"
+                                                            required>
+
+                                                        <option value="chico"
+                                                            <%= b.tipo === 'chico' ? 'selected' : '' %>>
+                                                            Chico
+                                                        </option>
+
+                                                        <option value="mediano"
+                                                            <%= b.tipo === 'mediano' ? 'selected' : '' %>>
+                                                            Mediano
+                                                        </option>
+
+                                                        <option value="grande"
+                                                            <%= b.tipo === 'grande' ? 'selected' : '' %>>
+                                                            Grande
+                                                        </option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="separador-formulario">
+                                                    Dimensiones
+                                                </div>
+
+                                                <div class="row g-2">
+                                                    <div class="col-4">
+                                                        <label class="form-label small">
+                                                            Largo
+                                                        </label>
+
+                                                        <input type="number"
+                                                               name="largo_m"
+                                                               class="form-control"
+                                                               value="<%= b.largo_m %>"
+                                                               min="0.01"
+                                                               max="9999.99"
+                                                               step="0.01"
+                                                               required>
+                                                    </div>
+
+                                                    <div class="col-4">
+                                                        <label class="form-label small">
+                                                            Ancho
+                                                        </label>
+
+                                                        <input type="number"
+                                                               name="ancho_m"
+                                                               class="form-control"
+                                                               value="<%= b.ancho_m %>"
+                                                               min="0.01"
+                                                               max="9999.99"
+                                                               step="0.01"
+                                                               required>
+                                                    </div>
+
+                                                    <div class="col-4">
+                                                        <label class="form-label small">
+                                                            Alto
+                                                        </label>
+
+                                                        <input type="number"
+                                                               name="alto_m"
+                                                               class="form-control"
+                                                               value="<%= b.alto_m %>"
+                                                               min="0.01"
+                                                               max="9999.99"
+                                                               step="0.01"
+                                                               required>
+                                                    </div>
+                                                </div>
+
+                                                <div class="separador-formulario">
+                                                    Espacio de instalación
+                                                </div>
+
+                                                <div class="row g-2">
+                                                    <div class="col-6">
+                                                        <label class="form-label small">
+                                                            Largo libre
+                                                        </label>
+
+                                                        <input type="number"
+                                                               name="espacio_minimo_largo_m"
+                                                               class="form-control"
+                                                               value="<%= b.espacio_minimo_largo_m %>"
+                                                               min="0.01"
+                                                               max="9999.99"
+                                                               step="0.01"
+                                                               required>
+                                                    </div>
+
+                                                    <div class="col-6">
+                                                        <label class="form-label small">
+                                                            Ancho libre
+                                                        </label>
+
+                                                        <input type="number"
+                                                               name="espacio_minimo_ancho_m"
+                                                               class="form-control"
+                                                               value="<%= b.espacio_minimo_ancho_m %>"
+                                                               min="0.01"
+                                                               max="9999.99"
+                                                               step="0.01"
+                                                               required>
+                                                    </div>
+                                                </div>
+
+                                                <div class="mb-2 mt-3">
+                                                    <label class="form-label small">
+                                                        Electricidad
+                                                    </label>
+
+                                                    <select name="requiere_electricidad"
+                                                            class="form-select">
+                                                        <option value="1"
+                                                            <%= Number(b.requiere_electricidad) === 1 ? 'selected' : '' %>>
+                                                            Requerida
+                                                        </option>
+
+                                                        <option value="0"
+                                                            <%= Number(b.requiere_electricidad) === 0 ? 'selected' : '' %>>
+                                                            No requerida
+                                                        </option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="row g-2">
+                                                    <div class="col-6">
+                                                        <label class="form-label small">
+                                                            Precio de renta
+                                                        </label>
+
+                                                        <input type="number"
+                                                               name="precio_renta"
+                                                               class="form-control"
+                                                               value="<%= b.precio_renta %>"
+                                                               min="0"
+                                                               max="99999999.99"
+                                                               step="0.01"
+                                                               required>
+                                                    </div>
+
+                                                    <div class="col-6">
+                                                        <label class="form-label small">
+                                                            Depósito
+                                                        </label>
+
+                                                        <input type="number"
+                                                               name="deposito_garantia"
+                                                               class="form-control"
+                                                               value="<%= b.deposito_garantia %>"
+                                                               min="0"
+                                                               max="99999999.99"
+                                                               step="0.01"
+                                                               required>
+                                                    </div>
+                                                </div>
+
+                                                <div class="mb-2 mt-3">
+                                                    <label class="form-label small">
+                                                        Estado físico
+                                                    </label>
+
+                                                    <select name="estado_fisico"
+                                                            class="form-select">
+                                                        <option value="operativo"
+                                                            <%= b.estado_fisico === 'operativo' ? 'selected' : '' %>>
+                                                            Operativo
+                                                        </option>
+
+                                                        <option value="mantenimiento"
+                                                            <%= b.estado_fisico === 'mantenimiento' ? 'selected' : '' %>>
+                                                            Mantenimiento
+                                                        </option>
+
+                                                        <option value="fuera_servicio"
+                                                            <%= b.estado_fisico === 'fuera_servicio' ? 'selected' : '' %>>
+                                                            Fuera de servicio
+                                                        </option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label class="form-label small">
+                                                        Descripción
+                                                    </label>
+
+                                                    <textarea name="descripcion"
+                                                              class="form-control"
+                                                              maxlength="500"
+                                                              rows="3"><%= b.descripcion || '' %></textarea>
+                                                </div>
+
+                                                <button type="submit"
+                                                        class="btn btn-tarsi w-100 btn-accion">
+                                                    Guardar Cambios
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </details>
+
+                                    <!-- ACTIVAR / DESACTIVAR -->
+                                    <form action="/admin/brincolines/<%= b.id %>/estado"
+                                          method="POST"
+                                          class="mt-2"
+                                          onsubmit="return confirm('¿Cambiar el estado de esta unidad? El historial no se eliminará.')">
+
+                                        <button type="submit"
+                                                class="btn btn-accion w-100 <%= activo
+                                                    ? 'btn-outline-danger'
+                                                    : 'btn-outline-success' %>">
+
+                                            <%= activo
+                                                ? 'Desactivar Brincolín'
+                                                : 'Activar Brincolín' %>
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </article>
+                        </div>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+        <!-- REGISTRO -->
+        <section id="nuevoBrincolin" class="card-tarsi">
+
+            <div class="card-cabecera">
+                <h4>➕ Registrar nuevo brincolín</h4>
+                <p>
+                    Completa los datos de identificación,
+                    medidas, instalación y precios.
+                </p>
+            </div>
+
+            <div class="card-body">
+
+                <form action="/admin/brincolines/nuevo"
+                      method="POST">
+
+                    <div class="row g-4">
+
+                        <div class="col-lg-6">
+
+                            <div class="separador-formulario mt-0">
+                                <span class="paso">01</span>
+                                Identificación
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">
+                                        Código de inventario
+                                    </label>
+
+                                    <input type="text"
+                                           name="codigo"
+                                           class="form-control"
+                                           placeholder="BRI-001"
+                                           minlength="2"
+                                           maxlength="30"
+                                           pattern="[A-Za-z0-9_-]+"
+                                           required>
+
+                                    <div class="texto-ayuda mt-1">
+                                        Debe ser único.
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">
+                                        Nombre
+                                    </label>
+
+                                    <input type="text"
+                                           name="nombre"
+                                           class="form-control"
+                                           placeholder="Castillo inflable azul"
+                                           maxlength="120"
+                                           required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">
+                                        Tipo o tamaño
+                                    </label>
+
+                                    <select name="tipo"
+                                            class="form-select"
+                                            required>
+                                        <option value="">Seleccionar...</option>
+                                        <option value="chico">Chico</option>
+                                        <option value="mediano">Mediano</option>
+                                        <option value="grande">Grande</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="separador-formulario">
+                                <span class="paso">02</span>
+                                Medidas del brincolín
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-4">
+                                    <label class="form-label">
+                                        Largo (m)
+                                    </label>
+
+                                    <input type="number"
+                                           name="largo_m"
+                                           class="form-control"
+                                           min="0.01"
+                                           max="9999.99"
+                                           step="0.01"
+                                           placeholder="5.00"
+                                           required>
+                                </div>
+
+                                <div class="col-4">
+                                    <label class="form-label">
+                                        Ancho (m)
+                                    </label>
+
+                                    <input type="number"
+                                           name="ancho_m"
+                                           class="form-control"
+                                           min="0.01"
+                                           max="9999.99"
+                                           step="0.01"
+                                           placeholder="4.00"
+                                           required>
+                                </div>
+
+                                <div class="col-4">
+                                    <label class="form-label">
+                                        Alto (m)
+                                    </label>
+
+                                    <input type="number"
+                                           name="alto_m"
+                                           class="form-control"
+                                           min="0.01"
+                                           max="9999.99"
+                                           step="0.01"
+                                           placeholder="3.00"
+                                           required>
+                                </div>
+                            </div>
+
+                            <div class="separador-formulario">
+                                <span class="paso">03</span>
+                                Espacio de instalación
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <label class="form-label">
+                                        Largo libre (m)
+                                    </label>
+
+                                    <input type="number"
+                                           name="espacio_minimo_largo_m"
+                                           class="form-control"
+                                           min="0.01"
+                                           max="9999.99"
+                                           step="0.01"
+                                           required>
+                                </div>
+
+                                <div class="col-6">
+                                    <label class="form-label">
+                                        Ancho libre (m)
+                                    </label>
+
+                                    <input type="number"
+                                           name="espacio_minimo_ancho_m"
+                                           class="form-control"
+                                           min="0.01"
+                                           max="9999.99"
+                                           step="0.01"
+                                           required>
+                                </div>
+                            </div>
+
+                            <p class="texto-ayuda mt-2">
+                                Registra el espacio total necesario,
+                                incluyendo el margen de seguridad.
+                            </p>
+
+                        </div>
+
+                        <div class="col-lg-6">
+
+                            <div class="separador-formulario mt-0">
+                                <span class="paso">04</span>
+                                Requisitos y precios
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    ¿Necesita conexión eléctrica?
+                                </label>
+
+                                <select name="requiere_electricidad"
+                                        class="form-select"
+                                        required>
+                                    <option value="1">Sí</option>
+                                    <option value="0">No</option>
+                                </select>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <label class="form-label">
+                                        Precio de renta ($)
+                                    </label>
+
+                                    <input type="number"
+                                           name="precio_renta"
+                                           class="form-control"
+                                           min="0"
+                                           max="99999999.99"
+                                           step="0.01"
+                                           required>
+                                </div>
+
+                                <div class="col-6">
+                                    <label class="form-label">
+                                        Depósito ($)
+                                    </label>
+
+                                    <input type="number"
+                                           name="deposito_garantia"
+                                           class="form-control"
+                                           min="0"
+                                           max="99999999.99"
+                                           step="0.01"
+                                           required>
+                                </div>
+                            </div>
+
+                            <div class="separador-formulario">
+                                <span class="paso">05</span>
+                                Estado y descripción
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Estado físico
+                                </label>
+
+                                <select name="estado_fisico"
+                                        class="form-select"
+                                        required>
+                                    <option value="operativo">Operativo</option>
+                                    <option value="mantenimiento">Mantenimiento</option>
+                                    <option value="fuera_servicio">Fuera de servicio</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Descripción
+                                </label>
+
+                                <textarea name="descripcion"
+                                          class="form-control"
+                                          maxlength="500"
+                                          rows="4"
+                                          placeholder="Colores, temática, características, etc."></textarea>
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-tarsi btn-accion w-100 mt-2">
+                                Registrar Brincolín
+                            </button>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

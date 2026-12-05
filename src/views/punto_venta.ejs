@@ -1,0 +1,433 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Snacks & More | Punto de Venta</title>
+    <link rel="stylesheet" href="/css/punto_venta.css">
+</head>
+
+<body>
+
+    <!-- BARRA LATERAL -->
+    <header class="encabezado">
+
+        <div class="marca">
+            <img src="/img/logo.jpg"
+                 alt="Snacks & More"
+                 onerror="this.style.display='none'">
+
+            <div>
+                <h1>Snacks & More</h1>
+                <p>Punto de Venta</p>
+            </div>
+        </div>
+
+        <nav class="menu-pos" aria-label="Navegación">
+            <span class="menu-etiqueta">OPERACIONES DE CAJA</span>
+
+            <a href="#catalogo" class="menu-enlace activo">
+                <span class="menu-icono">▦</span>
+                Catálogo de productos
+            </a>
+
+            <a href="#seccionProductos" class="menu-enlace">
+                <span class="menu-icono">🍔</span>
+                Productos
+            </a>
+
+            <a href="#ordenActual" class="menu-enlace">
+                <span class="menu-icono">🛒</span>
+                Orden actual
+            </a>
+        </nav>
+
+        <div class="usuario">
+            <div class="usuario-perfil">
+                <span class="usuario-avatar">
+                    <%= usuario.nombre.charAt(0).toUpperCase() %>
+                </span>
+
+                <div>
+                    <strong>
+                        <%= usuario.nombre %>
+                        <%= usuario.apellido %>
+                    </strong>
+                    <small>Personal de caja</small>
+                </div>
+            </div>
+
+            <a href="/">Volver al panel</a>
+        </div>
+
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="pos-layout">
+
+        <!-- CATÁLOGO -->
+        <main class="zona-productos" id="catalogo">
+
+            <div class="titulo-seccion">
+                <span class="etiqueta-pagina">
+                    CAJA / CATÁLOGO
+                </span>
+
+                <h2>¿Qué vamos a ordenar?</h2>
+                <p>
+                    Selecciona una categoría y comienza
+                    a agregar productos a tu orden.
+                </p>
+            </div>
+
+            <!-- CATEGORÍAS -->
+            <section class="categorias">
+
+                <button type="button"
+                        class="categoria-card"
+                        data-categoria="comida">
+
+                    <div class="categoria-foto">
+                        <img src="/img/categorias/comida.jpg"
+                             alt="Comida"
+                             onerror="this.remove()">
+                        <span>🍔</span>
+                    </div>
+
+                    <strong>Comida</strong>
+                    <small>Hamburguesas, pizzas y más</small>
+                </button>
+
+                <button type="button"
+                        class="categoria-card"
+                        data-categoria="snack">
+
+                    <div class="categoria-foto">
+                        <img src="/img/categorias/snacks.jpg"
+                             alt="Snacks"
+                             onerror="this.remove()">
+                        <span>🍟</span>
+                    </div>
+
+                    <strong>Snacks</strong>
+                    <small>Papas, boneless y alitas</small>
+                </button>
+
+                <button type="button"
+                        class="categoria-card"
+                        data-categoria="bebida">
+
+                    <div class="categoria-foto">
+                        <img src="/img/categorias/bebidas.jpg"
+                             alt="Bebidas"
+                             onerror="this.remove()">
+                        <span>🥤</span>
+                    </div>
+
+                    <strong>Bebidas</strong>
+                    <small>Refrescos, malteadas y más</small>
+                </button>
+
+            </section>
+
+            <!-- PRODUCTOS -->
+            <section id="seccionProductos" hidden>
+
+                <div class="titulo-catalogo">
+                    <div>
+                        <span class="etiqueta-pagina">
+                            PRODUCTOS DISPONIBLES
+                        </span>
+
+                        <h2 id="tituloCategoria">Productos</h2>
+                        <p>
+                            Selecciona un producto para personalizarlo.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            id="volverCategorias"
+                            class="btn-secundario">
+                        ← Ver categorías
+                    </button>
+                </div>
+
+                <div id="listaProductos"
+                     class="productos-grid"></div>
+
+            </section>
+
+        </main>
+
+        <!-- ORDEN ACTUAL -->
+        <aside class="carrito" id="ordenActual">
+
+            <div class="carrito-encabezado">
+                <div>
+                    <span class="carrito-etiqueta">PUNTO DE VENTA</span>
+                    <h2>🛒 Orden actual</h2>
+                    <p>Personaliza y revisa el pedido antes de cobrar.</p>
+                </div>
+            </div>
+
+            <!-- CLIENTE Y SERVICIO -->
+            <div class="datos-cliente">
+
+                <label for="nombreCliente">
+                    Nombre del cliente
+                </label>
+
+                <input type="text"
+                       id="nombreCliente"
+                       maxlength="100"
+                       placeholder="Ej. Juan Pérez"
+                       autocomplete="off">
+
+                <label for="tipoServicio">
+                    Tipo de servicio
+                </label>
+
+                <select id="tipoServicio">
+                    <option value="comer_aqui">
+                        🍽️ Comer aquí
+                    </option>
+                    <option value="para_llevar">
+                        🛍️ Para llevar
+                    </option>
+                </select>
+
+                <div id="contenedorMesa">
+                    <label for="mesaId">
+                        Número de mesa
+                    </label>
+
+                    <select id="mesaId">
+                        <option value="">Selecciona una mesa</option>
+
+                        <% mesas.forEach(mesa => { %>
+                            <option value="<%= mesa.id %>">
+                                Mesa <%= mesa.numero %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- PRODUCTOS DEL CARRITO -->
+            <div class="titulo-lista-carrito">
+                <strong>Productos seleccionados</strong>
+                <span>Pedido</span>
+            </div>
+
+            <div id="listaCarrito" class="lista-carrito">
+                <p class="carrito-vacio">
+                    Todavía no agregas productos.
+                </p>
+            </div>
+
+            <!-- TOTAL Y COBRO -->
+            <div class="carrito-pie">
+
+                <div class="total-fila">
+                    <span>Productos</span>
+                    <strong id="totalArticulos">0</strong>
+                </div>
+
+                <div class="total-fila total-principal">
+                    <span>Total a cobrar</span>
+                    <strong id="totalOrden">$0.00</strong>
+                </div>
+
+                <div class="datos-cobro">
+
+                    <label for="metodoPago">
+                        Método de pago
+                    </label>
+
+                    <select id="metodoPago">
+                        <option value="efectivo">
+                            💵 Efectivo
+                        </option>
+                        <option value="tarjeta">
+                            💳 Tarjeta
+                        </option>
+                        <option value="transferencia">
+                            🏦 Transferencia
+                        </option>
+                    </select>
+
+                    <div id="contenedorEfectivo">
+
+                        <label for="efectivoRecibido">
+                            Efectivo recibido ($)
+                        </label>
+
+                        <input type="number"
+                               id="efectivoRecibido"
+                               min="0"
+                               step="0.01"
+                               placeholder="Ej. 300.00"
+                               inputmode="decimal">
+
+                        <div class="total-fila cambio-fila">
+                            <span>Cambio a entregar</span>
+                            <strong id="cambioEstimado">$0.00</strong>
+                        </div>
+
+                    </div>
+
+                    <p id="avisoPagoManual" class="aviso-pago">
+                        Confirma que el pago haya sido recibido
+                        antes de registrar la venta.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="revisarOrden"
+                        class="btn-principal">
+                    Revisar y cobrar
+                </button>
+
+                <p id="mensajePedido"
+                   class="mensaje-pedido"
+                   role="status"
+                   aria-live="polite">
+                    Verifica los productos y el método
+                    de pago antes de confirmar.
+                </p>
+
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- PERSONALIZADOR ORIGINAL -->
+    <dialog id="modalPersonalizar" class="modal-personalizar">
+
+        <div class="modal-cabecera">
+            <div>
+                <span class="etiqueta-pagina">
+                    PERSONALIZACIÓN
+                </span>
+
+                <h2 id="modalTitulo">
+                    Personalizar producto
+                </h2>
+
+                <p id="modalPrecioBase"></p>
+            </div>
+
+            <button type="button"
+                    id="cerrarModal"
+                    class="btn-cerrar"
+                    aria-label="Cerrar">
+                ✕
+            </button>
+        </div>
+
+        <!-- INGREDIENTES BASE -->
+        <section class="modal-seccion">
+            <h3>Ingredientes incluidos</h3>
+
+            <p class="ayuda">
+                Los ingredientes obligatorios no se pueden quitar.
+                Retirar ingredientes opcionales no reduce el precio.
+            </p>
+
+            <div id="ingredientesBase"></div>
+        </section>
+
+        <!-- SABORES -->
+        <section class="modal-seccion"
+                 id="seccionSabores"
+                 hidden>
+
+            <h3 id="tituloSabores">
+                Elegir sabor
+            </h3>
+
+            <p class="ayuda" id="ayudaSabores"></p>
+
+            <div id="listaSabores"></div>
+        </section>
+
+        <!-- EXTRAS -->
+        <section class="modal-seccion">
+            <h3>Agregar ingredientes extra</h3>
+
+            <p class="ayuda">
+                Selecciona porciones adicionales.
+                Los límites dependen de cada ingrediente.
+            </p>
+
+            <div id="ingredientesExtras"></div>
+        </section>
+
+        <!-- ADEREZOS -->
+        <section class="modal-seccion"
+                 id="seccionAderezos"
+                 hidden>
+
+            <h3>Aderezos</h3>
+
+            <p class="ayuda">
+                Puedes elegir varios aderezos distintos,
+                pero solo una porción de cada uno.
+                Tienen costo adicional.
+            </p>
+
+            <div id="listaAderezos"></div>
+        </section>
+
+        <!-- CANTIDAD -->
+        <div class="modal-cantidad">
+            <strong>Cantidad de productos</strong>
+
+            <div class="control-cantidad">
+                <button type="button"
+                        id="menosProducto"
+                        aria-label="Disminuir cantidad">
+                    −
+                </button>
+
+                <span id="cantidadProducto">1</span>
+
+                <button type="button"
+                        id="masProducto"
+                        aria-label="Aumentar cantidad">
+                    +
+                </button>
+            </div>
+        </div>
+
+        <!-- SUBTOTAL -->
+        <div class="modal-pie">
+            <div>
+                <small>Subtotal</small>
+                <strong id="subtotalPersonalizado">$0.00</strong>
+            </div>
+
+            <button type="button"
+                    id="agregarAlCarrito"
+                    class="btn-principal">
+                Agregar al pedido
+            </button>
+        </div>
+
+    </dialog>
+
+    <!-- DATOS ORIGINALES DESDE MYSQL -->
+    <script type="application/json"
+            id="datosCatalogo"><%- JSON.stringify({
+        productos,
+        ingredientes
+    }).replace(/</g, '\\u003c') %></script>
+
+    <!-- JAVASCRIPT ORIGINAL -->
+    <script src="/js/punto_venta.js"></script>
+
+</body>
+</html>

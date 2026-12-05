@@ -1,0 +1,959 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snacks & More | Pagos de Evento</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root {
+    --navy:#263445;--sidebar:#202c3a;--bg:#f4f6f8;
+    --border:#e5ebf0;--muted:#788494;--green:#398261;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--navy);font:14px 'Segoe UI',Arial,sans-serif}
+.text-muted,.form-text{color:var(--muted)!important}
+
+/* MENÚ LATERAL */
+.navbar-tarsi{
+    position:fixed;inset:0 auto 0 0;width:245px;z-index:100;
+    background:var(--sidebar);padding:27px 18px!important;
+    overflow-y:auto;align-items:stretch
+}
+.navbar-tarsi .container{
+    height:100%;display:flex;flex-direction:column;
+    align-items:stretch;gap:23px;padding:0
+}
+.navbar-brand{
+    display:flex;align-items:center;gap:11px;margin:0;
+    padding-bottom:24px;border-bottom:1px solid #ffffff20;
+    white-space:normal
+}
+.navbar-brand img{width:45px;height:45px;object-fit:contain;border-radius:9px}
+.navbar-brand span{color:white;font-size:15px;font-weight:700;line-height:1.4}
+.side-label{
+    margin-bottom:10px;color:#94a6b8;font-size:10px;
+    font-weight:750;letter-spacing:1px;text-transform:uppercase
+}
+.side-menu{display:grid;gap:7px}
+.side-menu a{
+    display:flex;align-items:center;gap:11px;padding:12px;
+    color:#c8d3de;border:1px solid transparent;border-radius:9px;
+    text-decoration:none;font-size:12px;font-weight:650
+}
+.side-menu a:hover{background:#ffffff10;color:white}
+.side-menu a.active{background:#ffffff17;border-color:#ffffff16;color:white}
+.side-icon{
+    display:grid;place-items:center;flex:0 0 29px;
+    width:29px;height:29px;background:#ffffff12;
+    border-radius:8px;font-size:16px
+}
+.side-footer{display:grid;gap:12px;margin-top:auto}
+.side-user{
+    display:flex;align-items:center;gap:10px;padding:13px;
+    border:1px solid #ffffff15;border-radius:9px;background:#ffffff0b
+}
+.side-avatar{
+    display:grid;place-items:center;flex:0 0 35px;width:35px;
+    height:35px;border-radius:9px;background:#ffffff18;
+    color:white;font-weight:750
+}
+.side-user strong{display:block;color:white;font-size:12px;overflow-wrap:anywhere}
+.side-user small{color:#aebccc;font-size:11px}
+.side-back{
+    display:block;padding:12px;background:#ffffff10;
+    border:1px solid #ffffff25;border-radius:8px;color:white;
+    text-decoration:none;text-align:center;font-size:12px;font-weight:650
+}
+.side-back:hover{background:#354557;color:white}
+
+/* CONTENIDO */
+main.container{
+    width:calc(100% - 245px);max-width:none;margin-left:245px;
+    padding:32px 30px 55px!important
+}
+.page-heading{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:15px;margin-bottom:25px
+}
+.page-heading h1{
+    margin:0 0 7px;font-size:27px;font-weight:780;letter-spacing:-.5px
+}
+.page-heading p{margin:0;color:var(--muted);font-size:13px}
+.eyebrow{
+    display:block;margin-bottom:8px;color:#8998a8;font-size:10px;
+    font-weight:750;letter-spacing:1.1px;text-transform:uppercase
+}
+
+/* INDICADORES */
+.metric-card{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;height:100%;padding:19px;background:white;
+    border:1px solid var(--border);border-radius:11px;
+    box-shadow:0 2px 8px #20304008
+}
+.metric-card small{
+    display:block;margin-bottom:7px;color:var(--muted);
+    font-size:11px;font-weight:650
+}
+.metric-card strong{
+    display:block;color:var(--navy);font-size:23px;
+    font-weight:800;line-height:1.15;overflow-wrap:anywhere
+}
+.metric-icon{
+    display:grid;place-items:center;flex:0 0 43px;
+    width:43px;height:43px;border-radius:10px;
+    background:#edf2f6;font-size:20px
+}
+
+/* PANELES */
+.panel-card{
+    background:white;border:1px solid var(--border);
+    border-radius:12px;overflow:hidden;
+    box-shadow:0 2px 8px #20304008
+}
+.panel-header{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:12px;padding:20px 23px;
+    background:#fafbfd;border-bottom:1px solid var(--border)
+}
+.panel-header h2{margin:0;color:var(--navy);font-size:17px;font-weight:750}
+.panel-header p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.panel-body{padding:23px}
+.event-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px
+}
+.event-dato{
+    min-width:0;padding:15px;background:#f9fafc;
+    border:1px solid var(--border);border-radius:9px;overflow-wrap:anywhere
+}
+.event-dato small{
+    display:block;margin-bottom:7px;color:var(--muted);font-size:11px
+}
+.event-dato strong{font-size:13px;font-weight:700}
+.event-total{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:15px;padding:20px;margin-top:17px;
+    background:var(--navy);border-radius:10px;color:white
+}
+.event-total small{display:block;color:#cbd6e2;margin-top:5px;font-size:11px}
+.event-total strong{font-size:26px;font-weight:800}
+
+/* SALDOS */
+.saldos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.saldo-card{
+    height:100%;padding:20px;border:1px solid var(--border);
+    border-radius:11px;background:white
+}
+.saldo-head{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px
+}
+.saldo-icon{
+    display:grid;place-items:center;width:38px;height:38px;
+    background:#edf2f6;border-radius:9px;font-size:18px
+}
+.saldo-head h3{margin:0;font-size:15px;font-weight:750}
+.fila-saldo{
+    display:flex;justify-content:space-between;gap:10px;
+    margin:11px 0;color:#657487;font-size:12px
+}
+.fila-saldo strong{color:var(--navy)}
+.saldo-card hr{border-color:var(--border);opacity:1;margin:17px 0}
+.importe{font-size:23px;font-weight:800;color:var(--navy)}
+.saldo-card p{margin:13px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+
+/* FORMULARIOS */
+.form-label{
+    margin-bottom:7px;color:var(--navy);font-size:12px;font-weight:650
+}
+.form-control,.form-select{
+    min-height:43px;padding:11px 12px;background:#fbfcfd;
+    border:1px solid #dce3e9;border-radius:8px;
+    color:var(--navy);font-size:13px
+}
+.form-control:focus,.form-select:focus{
+    background:white;border-color:#829aaf;box-shadow:0 0 0 3px #829aaf20
+}
+.form-text{font-size:11px}
+.btn{border-radius:8px;font-size:12px;font-weight:650}
+.btn-tarsi{background:var(--navy);border:1px solid var(--navy);color:white}
+.btn-tarsi:hover{background:#41546a;border-color:#41546a;color:white}
+.btn-outline-primary{background:white;border-color:#dce3e9;color:var(--navy)}
+.btn-outline-primary:hover{
+    background:#edf2f6;border-color:#c6d1dc;color:var(--navy)
+}
+.btn-success{background:var(--green);border-color:var(--green)}
+.btn-success:hover{background:#306d52;border-color:#306d52}
+.btn-main{min-height:43px;padding:11px 17px;font-size:13px}
+.aviso{
+    padding:15px;background:#fff9ef;border:1px solid #f0dfc4;
+    border-radius:9px;color:#80602f;font-size:12px;line-height:1.7
+}
+.mensaje-correcto{
+    padding:15px;background:#edf7f0;border:1px solid #d3e7da;
+    border-radius:9px;color:#397a57;font-size:12px;line-height:1.7
+}
+.alert{border-radius:9px;font-size:12px;line-height:1.6}
+.operaciones-grid{
+    display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+    gap:16px;align-items:start
+}
+.operaciones-grid .panel-card{height:100%}
+.tabla-pagos{margin:0;font-size:12px}
+.tabla-pagos thead th{
+    background:#f7f9fb;color:#64748b;
+    font-weight:650;white-space:nowrap
+}
+.tabla-pagos th,.tabla-pagos td{
+    padding:13px 11px;border-color:var(--border);vertical-align:middle
+}
+.badge{padding:7px 10px;border-radius:6px;font-size:10px;font-weight:650}
+
+/* RESPONSIVE */
+@media(max-width:1250px){
+    .operaciones-grid{grid-template-columns:1fr}
+}
+@media(max-width:1100px){
+    .saldos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .saldo-card:last-child{grid-column:1/-1}
+}
+@media(max-width:991px){
+    .navbar-tarsi{position:relative;width:100%;padding:16px 18px!important}
+    .navbar-tarsi .container{
+        height:auto;flex-direction:row;align-items:center;flex-wrap:wrap
+    }
+    .navbar-brand{padding:0;border:0}
+    .side-menu{display:flex;flex-wrap:wrap}
+    .side-label{display:none}
+    .side-footer{margin:0}
+    main.container{width:100%;margin:0;padding:23px 17px!important}
+}
+@media(max-width:650px){
+    .page-heading h1{font-size:23px}
+    .side-menu,.side-footer{width:100%}
+    .event-grid,.saldos-grid{grid-template-columns:1fr}
+    .saldo-card:last-child{grid-column:auto}
+    .panel-header,.panel-body{padding:17px}
+    .event-total strong{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<!-- BARRA LATERAL -->
+<nav class="navbar navbar-tarsi">
+    <div class="container">
+        <a href="/" class="navbar-brand">
+            <img src="/img/logo.jpg" alt="Snacks & More">
+            <span>Pagos de Eventos</span>
+        </a>
+
+        <div>
+            <p class="side-label">Gestión financiera</p>
+            <div class="side-menu">
+                <a href="#informacionReserva" class="active">
+                    <span class="side-icon">▦</span> Información general
+                </a>
+                <a href="#saldosReserva">
+                    <span class="side-icon">💰</span> Estado de pagos
+                </a>
+                <% if (
+                    usuario.rol === 'admin' &&
+                    reserva.estado === 'pendiente' &&
+                    pagado.garantia === 0
+                ) { %>
+                    <a href="#configurarGarantia">
+                        <span class="side-icon">🛡️</span> Configurar garantía
+                    </a>
+                <% } %>
+                <a href="#operacionesReserva">
+                    <span class="side-icon">💳</span> Registrar pagos
+                </a>
+                <a href="#historialPagos">
+                    <span class="side-icon">☷</span> Historial
+                </a>
+                <a href="/eventos/<%= reserva.id %>/control">
+                    <span class="side-icon">⚙</span> Control del evento
+                </a>
+            </div>
+        </div>
+
+        <div class="side-footer">
+            <div class="side-user">
+                <div class="side-avatar">
+                    <%= usuario.nombre.charAt(0).toUpperCase() %>
+                </div>
+                <div>
+                    <strong><%= usuario.nombre %></strong>
+                    <small><%= usuario.rol %></small>
+                </div>
+            </div>
+            <a href="/caja/eventos" class="side-back">
+                Volver a Reservaciones
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- ENCABEZADO -->
+    <header class="page-heading">
+        <div>
+            <span class="eyebrow">Eventos / Administración financiera</span>
+            <h1>Pagos de Reservación #<%= reserva.id %></h1>
+            <p>Gestiona cobros, abonos, garantía y confirmación del evento.</p>
+        </div>
+
+        <span class="badge fs-6 <%= reserva.estado === 'confirmada'
+            ? 'bg-success'
+            : reserva.estado === 'pendiente'
+                ? 'bg-warning text-dark'
+                : reserva.estado === 'cancelada'
+                    ? 'bg-danger'
+                    : 'bg-secondary' %>">
+            <%= reserva.estado.toUpperCase() %>
+        </span>
+    </header>
+
+    <!-- MENSAJES -->
+    <% if (typeof mensaje !== 'undefined' && mensaje) { %>
+        <div class="alert alert-success mb-4"><%= mensaje %></div>
+    <% } %>
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger mb-4"><%= error %></div>
+    <% } %>
+
+    <!-- CUATRO INDICADORES -->
+    <section class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Total del evento</small>
+                    <strong>$<%= Number(reserva.precio_total).toFixed(2) %></strong>
+                </div>
+                <span class="metric-icon">🏠</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Renta pendiente</small>
+                    <strong>$<%= (pendientes.renta / 100).toFixed(2) %></strong>
+                </div>
+                <span class="metric-icon">📅</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Alimentos pendientes</small>
+                    <strong>$<%= (pendientes.alimentos / 100).toFixed(2) %></strong>
+                </div>
+                <span class="metric-icon">🍔</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Garantía pendiente</small>
+                    <strong>$<%= (pendientes.garantia / 100).toFixed(2) %></strong>
+                </div>
+                <span class="metric-icon">🛡️</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFORMACIÓN -->
+    <section id="informacionReserva" class="panel-card mb-4">
+        <div class="panel-header">
+            <div>
+                <h2>Información de la Reservación</h2>
+                <p>Datos generales del evento contratado.</p>
+            </div>
+            <a href="/eventos/<%= reserva.id %>/control"
+               class="btn btn-outline-primary">
+                Control del evento
+            </a>
+        </div>
+
+        <div class="panel-body">
+            <div class="event-grid">
+                <div class="event-dato">
+                    <small>Cliente</small>
+                    <strong><%= reserva.cliente_nombre %></strong>
+                </div>
+                <div class="event-dato">
+                    <small>Salón</small>
+                    <strong><%= reserva.salon_nombre %></strong>
+                </div>
+                <div class="event-dato">
+                    <small>Paquete</small>
+                    <strong><%= reserva.paquete_nombre %></strong>
+                </div>
+                <div class="event-dato">
+                    <small>Adulto responsable</small>
+                    <strong><%= reserva.responsable_nombre %></strong>
+                </div>
+                <div class="event-dato">
+                    <small>Inicio del evento</small>
+                    <strong><%= reserva.inicio_texto %></strong>
+                </div>
+                <div class="event-dato">
+                    <small>Finalización</small>
+                    <strong><%= reserva.fin_texto %></strong>
+                </div>
+            </div>
+
+            <div class="event-total">
+                <div>
+                    <span>Total de renta y alimentos</span>
+                    <small>La garantía se administra por separado.</small>
+                </div>
+                <strong>$<%= Number(reserva.precio_total).toFixed(2) %></strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESTADO FINANCIERO -->
+    <section id="saldosReserva" class="mb-4">
+        <div class="mb-3">
+            <h2 class="fs-5 fw-bold mb-1">Estado Financiero</h2>
+            <p class="text-muted small mb-0">Desglose de los importes requeridos, pagados y pendientes.</p>
+        </div>
+
+        <div class="saldos-grid">
+
+            <div class="saldo-card">
+                <div class="saldo-head">
+                    <span class="saldo-icon">🏠</span>
+                    <h3>Renta del salón</h3>
+                </div>
+                <div class="fila-saldo">
+                    <span>Requerido</span>
+                    <strong>$<%= (requeridos.renta / 100).toFixed(2) %></strong>
+                </div>
+                <div class="fila-saldo">
+                    <span>Pagado</span>
+                    <strong>$<%= (pagado.renta / 100).toFixed(2) %></strong>
+                </div>
+                <hr>
+                <div class="fila-saldo align-items-center">
+                    <strong>Pendiente</strong>
+                    <span class="importe">
+                        $<%= (pendientes.renta / 100).toFixed(2) %>
+                    </span>
+                </div>
+            </div>
+
+            <div class="saldo-card">
+                <div class="saldo-head">
+                    <span class="saldo-icon">🍔</span>
+                    <h3>Alimentos</h3>
+                </div>
+                <div class="fila-saldo">
+                    <span>Requerido</span>
+                    <strong>$<%= (requeridos.alimentos / 100).toFixed(2) %></strong>
+                </div>
+                <div class="fila-saldo">
+                    <span>Pagado</span>
+                    <strong>$<%= (pagado.alimentos / 100).toFixed(2) %></strong>
+                </div>
+                <hr>
+                <div class="fila-saldo align-items-center">
+                    <strong>Pendiente</strong>
+                    <span class="importe">
+                        $<%= (pendientes.alimentos / 100).toFixed(2) %>
+                    </span>
+                </div>
+                <p>
+                    <%= Number(reserva.con_alimentos) === 1
+                        ? 'El pago debe completarse antes de confirmar.'
+                        : 'El paquete no incluye alimentos.' %>
+                </p>
+            </div>
+
+            <div class="saldo-card">
+                <div class="saldo-head">
+                    <span class="saldo-icon">🛡️</span>
+                    <h3>Depósito de garantía</h3>
+                </div>
+                <div class="fila-saldo">
+                    <span>Requerido</span>
+                    <strong>$<%= (requeridos.garantia / 100).toFixed(2) %></strong>
+                </div>
+                <div class="fila-saldo">
+                    <span>Recibido</span>
+                    <strong>$<%= (pagado.garantia / 100).toFixed(2) %></strong>
+                </div>
+                <hr>
+                <div class="fila-saldo align-items-center">
+                    <strong>Pendiente</strong>
+                    <span class="importe">
+                        $<%= (pendientes.garantia / 100).toFixed(2) %>
+                    </span>
+                </div>
+                <p>Estado: <%= deposito.estado %></p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONFIGURAR GARANTÍA -->
+    <% if (
+        usuario.rol === 'admin' &&
+        reserva.estado === 'pendiente' &&
+        pagado.garantia === 0
+    ) { %>
+
+        <section id="configurarGarantia" class="panel-card mb-4">
+            <div class="panel-header">
+                <div>
+                    <h2>Configurar Depósito de Garantía</h2>
+                    <p>Establece el importe requerido antes del cobro.</p>
+                </div>
+                <span class="badge bg-light text-dark border">
+                    Solo administrador
+                </span>
+            </div>
+
+            <div class="panel-body">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-5">
+                        <div class="aviso">
+                            Establece cuánto dinero debe dejar
+                            el cliente como garantía.
+
+                            <div class="mt-2">
+                                Una vez guardado, el depósito podrá
+                                cobrarse desde el formulario de pagos.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <form action="/admin/eventos/<%= reserva.id %>/garantia"
+                              method="POST"
+                              onsubmit="return confirm('¿Guardar el monto requerido para la garantía?')">
+
+                            <label for="montoGarantia" class="form-label">
+                                Depósito requerido ($)
+                            </label>
+
+                            <input type="number"
+                                   id="montoGarantia"
+                                   name="monto_requerido"
+                                   class="form-control mb-3"
+                                   min="0.01"
+                                   step="0.01"
+                                   value="<%= deposito.monto_requerido %>"
+                                   required>
+
+                            <button type="submit" class="btn btn-tarsi btn-main w-100">
+                                Guardar Garantía
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <% } %>
+
+    <!-- OPERACIONES -->
+    <section id="operacionesReserva" class="mb-4">
+        <h2 class="fs-5 fw-bold mb-3">Operaciones de la Reservación</h2>
+
+        <div class="operaciones-grid">
+
+            <!-- REGISTRO DE PAGOS -->
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div>
+                        <h2>Registrar Pago o Abono</h2>
+                        <p>Registra el dinero recibido por cada concepto.</p>
+                    </div>
+                    <span class="badge bg-light text-dark border">
+                        Cobros
+                    </span>
+                </div>
+
+                <div class="panel-body">
+
+                    <% if (reserva.estado !== 'pendiente') { %>
+
+                        <div class="alert alert-info mb-0">
+                            Esta reservación ya no está pendiente.
+                            No se permiten nuevos pagos desde este formulario.
+                        </div>
+
+                    <% } else { %>
+
+                        <p class="small text-muted mb-4">
+                            Puedes registrar abonos parciales.
+                            El sistema evita cobrar más del saldo pendiente.
+                        </p>
+
+                        <form action="/caja/eventos/<%= reserva.id %>/pagos"
+                              method="POST"
+                              id="formPago">
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="conceptoPago" class="form-label">
+                                        Concepto
+                                    </label>
+
+                                    <select name="concepto"
+                                            id="conceptoPago"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="">Seleccionar...</option>
+
+                                        <% if (pendientes.renta > 0) { %>
+                                            <option value="renta"
+                                                    data-pendiente="<%= pendientes.renta %>">
+                                                Renta del salón
+                                            </option>
+                                        <% } %>
+
+                                        <% if (pendientes.alimentos > 0) { %>
+                                            <option value="alimentos"
+                                                    data-pendiente="<%= pendientes.alimentos %>">
+                                                Alimentos
+                                            </option>
+                                        <% } %>
+
+                                        <% if (
+                                            requeridos.garantia > 0 &&
+                                            pendientes.garantia > 0
+                                        ) { %>
+                                            <option value="garantia"
+                                                    data-pendiente="<%= pendientes.garantia %>">
+                                                Depósito de garantía
+                                            </option>
+                                        <% } %>
+                                    </select>
+
+                                    <div id="saldoConcepto" class="form-text mt-2">
+                                        Selecciona un concepto.
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="montoPago" class="form-label">
+                                        Importe recibido ($)
+                                    </label>
+                                    <input type="number"
+                                           id="montoPago"
+                                           name="monto"
+                                           class="form-control"
+                                           min="0.01"
+                                           step="0.01"
+                                           placeholder="Ej. 500.00"
+                                           required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="metodoPago" class="form-label">
+                                        Método de pago
+                                    </label>
+
+                                    <select name="metodo_pago"
+                                            id="metodoPago"
+                                            class="form-select"
+                                            required>
+                                        <option value="efectivo">Efectivo</option>
+                                        <option value="tarjeta">Tarjeta</option>
+                                        <option value="transferencia">Transferencia</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="nombrePagador" class="form-label">
+                                        Nombre de quien realizó el pago
+                                    </label>
+                                    <input type="text"
+                                           id="nombrePagador"
+                                           name="nombre_pagador"
+                                           class="form-control"
+                                           maxlength="120"
+                                           value="<%= reserva.cliente_nombre %>"
+                                           required>
+                                </div>
+                            </div>
+
+                            <div class="aviso mt-4 mb-3">
+                                Registra el movimiento únicamente cuando
+                                el dinero ya haya sido recibido.
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-tarsi btn-main w-100"
+                                    <%= pendientes.renta === 0 &&
+                                        pendientes.alimentos === 0 &&
+                                        pendientes.garantia === 0
+                                            ? 'disabled' : '' %>>
+                                Registrar Pago
+                            </button>
+                        </form>
+
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- CONFIRMACIÓN -->
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div>
+                        <h2>Confirmación de Reservación</h2>
+                        <p>Verifica los pagos antes de confirmar el evento.</p>
+                    </div>
+                    <span class="badge bg-light text-dark border">
+                        Validación
+                    </span>
+                </div>
+
+                <div class="panel-body">
+
+                    <% if (reserva.estado === 'confirmada') { %>
+
+                        <div class="mensaje-correcto">
+                            La reservación ya está confirmada.
+                            Los pagos requeridos quedaron cubiertos.
+                        </div>
+
+                    <% } else if (reserva.estado !== 'pendiente') { %>
+
+                        <div class="aviso">
+                            Esta reservación tiene estado
+                            <strong><%= reserva.estado %></strong>.
+                            No puede confirmarse aquí.
+                        </div>
+
+                    <% } else { %>
+
+                        <% if (puedeConfirmar) { %>
+
+                            <div class="mensaje-correcto mb-3">
+                                Todos los importes requeridos están cubiertos.
+                            </div>
+
+                        <% } else { %>
+
+                            <div class="aviso mb-3">
+                                Para confirmar deben estar pagados
+                                la renta, los alimentos contratados
+                                y el depósito de garantía.
+
+                                <% if (requeridos.garantia === 0) { %>
+                                    <div class="mt-2">
+                                        Primero configura la garantía.
+                                    </div>
+                                <% } %>
+                            </div>
+
+                        <% } %>
+
+                        <form action="/caja/eventos/<%= reserva.id %>/confirmar"
+                              method="POST"
+                              onsubmit="return confirm('¿Confirmar esta reservación? Se verificará nuevamente el pago completo en MySQL.')">
+
+                            <button type="submit"
+                                    class="btn btn-success btn-main w-100"
+                                    <%= puedeConfirmar ? '' : 'disabled' %>>
+                                Confirmar Reservación
+                            </button>
+                        </form>
+
+                    <% } %>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section id="historialPagos" class="panel-card mb-4">
+        <div class="panel-header">
+            <div>
+                <h2>Historial de Pagos</h2>
+                <p>Cobros, devoluciones y movimientos registrados.</p>
+            </div>
+            <span class="badge bg-light text-dark border">
+                <%= pagos.length %> movimientos
+            </span>
+        </div>
+
+        <div class="panel-body">
+
+            <% if (pagos.length === 0) { %>
+
+                <div class="alert alert-info mb-0">
+                    Todavía no se ha registrado ningún pago.
+                </div>
+
+            <% } else { %>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle tabla-pagos">
+                        <thead>
+                            <tr>
+                                <th>Folio</th>
+                                <th>Concepto</th>
+                                <th>Importe</th>
+                                <th>Método</th>
+                                <th>Pagador / Fecha</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <% pagos.forEach(pago => { %>
+                                <tr>
+                                    <td>
+                                        <strong>#<%= pago.id %></strong>
+                                    </td>
+
+                                    <td>
+                                        <strong class="text-capitalize">
+                                            <%= pago.concepto %>
+                                        </strong>
+                                        <div class="small text-muted mt-1">
+                                            <%= pago.movimiento %>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <strong class="<%= pago.movimiento === 'devolucion'
+                                            ? 'text-danger'
+                                            : 'text-success' %>">
+                                            <%= pago.movimiento === 'devolucion'
+                                                ? '−'
+                                                : '+' %>$<%= Number(pago.monto).toFixed(2) %>
+                                        </strong>
+                                    </td>
+
+                                    <td class="text-capitalize">
+                                        <%= pago.metodo_pago %>
+                                    </td>
+
+                                    <td>
+                                        <div><%= pago.nombre_pagador %></div>
+                                        <div class="small text-muted">
+                                            <%= pago.fecha_texto %>
+                                        </div>
+                                        <div class="small text-muted">
+                                            Registró:
+                                            <%= pago.empleado_nombre || 'Usuario anterior' %>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+
+            <% } %>
+        </div>
+    </section>
+
+</main>
+
+<!-- JAVASCRIPT ORIGINAL DE PAGOS -->
+<script>
+    const formPago =
+        document.getElementById('formPago');
+
+    if (formPago) {
+        const concepto =
+            document.getElementById('conceptoPago');
+
+        const monto =
+            document.getElementById('montoPago');
+
+        const saldo =
+            document.getElementById('saldoConcepto');
+
+        function actualizarLimite() {
+            const opcion = concepto.selectedOptions[0];
+
+            const centavos =
+                Number(opcion?.dataset.pendiente || 0);
+
+            const maximo = centavos / 100;
+
+            if (maximo > 0) {
+                monto.max = maximo.toFixed(2);
+
+                saldo.textContent =
+                    'Saldo máximo disponible: $' +
+                    maximo.toFixed(2);
+            } else {
+                monto.removeAttribute('max');
+
+                saldo.textContent =
+                    'Selecciona un concepto.';
+            }
+
+            monto.value = '';
+        }
+
+        concepto.addEventListener(
+            'change',
+            actualizarLimite
+        );
+
+        formPago.addEventListener(
+            'submit',
+            event => {
+                const centavosPendientes = Number(
+                    concepto.selectedOptions[0]
+                        ?.dataset.pendiente || 0
+                );
+
+                const cantidad = Math.round(
+                    Number(monto.value) * 100
+                );
+
+                if (
+                    !concepto.value ||
+                    !Number.isSafeInteger(cantidad) ||
+                    cantidad <= 0 ||
+                    cantidad > centavosPendientes
+                ) {
+                    event.preventDefault();
+
+                    alert(
+                        'El importe debe ser mayor que cero ' +
+                        'y no superar el saldo pendiente.'
+                    );
+
+                    return;
+                }
+
+                const confirmar = window.confirm(
+                    '¿Registrar este pago como recibido?\n\n' +
+                    'Importe: $' +
+                    (cantidad / 100).toFixed(2) +
+                    '\nConcepto: ' + concepto.value +
+                    '\n\nEl movimiento quedará guardado en MySQL.'
+                );
+
+                if (!confirmar) {
+                    event.preventDefault();
+                }
+            }
+        );
+
+        actualizarLimite();
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1294 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Snacks & More | Gestión de Mesas</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        :root {
+            --navy: #263445;
+            --sidebar: #202c3a;
+            --bg: #f4f6f8;
+            --white: #ffffff;
+            --border: #e6ebf0;
+            --muted: #788494;
+            --green: #398261;
+            --red: #b45353;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--navy);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        /* ===============================
+           BARRA LATERAL
+        =============================== */
+
+        .navbar-tarsi {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 245px;
+            z-index: 100;
+            display: block;
+            padding: 28px 18px !important;
+            margin: 0 !important;
+            background: var(--sidebar);
+            overflow-y: auto;
+        }
+
+        .navbar-tarsi .container {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 24px;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+        }
+
+        .navbar-tarsi .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+            padding: 0 0 24px;
+            border-bottom: 1px solid #ffffff20;
+            white-space: normal;
+        }
+
+        .navbar-tarsi img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            border-radius: 9px;
+        }
+
+        .brand-text {
+            color: white;
+            font-size: 15px;
+            font-weight: 750;
+            line-height: 1.4;
+        }
+
+        .sidebar-section-title {
+            color: #91a3b5;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin: 0 0 12px;
+        }
+
+        .sidebar-menu {
+            display: grid;
+            gap: 8px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            color: #c8d3de;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 650;
+            transition: background .2s;
+        }
+
+        .sidebar-link:hover {
+            background: #ffffff10;
+            color: white;
+        }
+
+        .sidebar-link.active {
+            background: #ffffff17;
+            border-color: #ffffff16;
+            color: white;
+        }
+
+        .sidebar-icon {
+            display: grid;
+            place-items: center;
+            width: 29px;
+            height: 29px;
+            flex: 0 0 29px;
+            border-radius: 8px;
+            background: #ffffff12;
+            font-size: 17px;
+        }
+
+        .sidebar-footer {
+            display: grid;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 13px;
+            border: 1px solid #ffffff15;
+            border-radius: 10px;
+            background: #ffffff08;
+        }
+
+        .sidebar-avatar {
+            display: grid;
+            place-items: center;
+            width: 37px;
+            height: 37px;
+            flex: 0 0 37px;
+            background: #ffffff18;
+            border-radius: 9px;
+            color: white;
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        .sidebar-user strong {
+            display: block;
+            color: white;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .sidebar-user small {
+            color: #aebccc;
+            font-size: 11px;
+        }
+
+        .sidebar-back {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ffffff25;
+            border-radius: 8px;
+            background: #ffffff0b;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .sidebar-back:hover {
+            background: #354557;
+            color: white;
+        }
+
+        /* ===============================
+           CONTENIDO PRINCIPAL
+        =============================== */
+
+        .contenido-mesas {
+            width: calc(100% - 245px);
+            margin-left: 245px;
+            padding: 34px 30px 60px;
+        }
+
+        .page-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .eyebrow {
+            display: block;
+            margin-bottom: 8px;
+            color: #8795a4;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .page-top h1 {
+            margin: 0 0 8px;
+            color: var(--navy);
+            font-size: 28px;
+            font-weight: 780;
+            letter-spacing: -.6px;
+        }
+
+        .page-top p {
+            max-width: 630px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        /* ===============================
+           BOTONES
+        =============================== */
+
+        .btn {
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .btn-tarsi-navy {
+            background: var(--navy);
+            color: white;
+            border: 1px solid var(--navy);
+        }
+
+        .btn-tarsi-navy:hover {
+            background: #41546a;
+            border-color: #41546a;
+            color: white;
+        }
+
+        .btn-main {
+            min-height: 44px;
+            padding: 11px 18px;
+            font-size: 13px;
+        }
+
+        .btn-outline-secondary {
+            background: white;
+            border-color: #dce3e9;
+            color: var(--navy);
+        }
+
+        .btn-outline-secondary:hover {
+            background: #e9eef3;
+            border-color: #c9d4df;
+            color: var(--navy);
+        }
+
+        /* ===============================
+           RESUMEN GENERAL
+        =============================== */
+
+        .dashboard-summary {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .summary-primary {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            min-height: 155px;
+            padding: 26px;
+            border-radius: 12px;
+            background: var(--navy);
+            color: white;
+        }
+
+        .summary-primary::after {
+            content: '';
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            right: -55px;
+            top: -85px;
+            border: 30px solid #ffffff09;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .summary-primary small {
+            display: block;
+            color: #c3cfdb;
+            font-size: 12px;
+            font-weight: 650;
+            margin-bottom: 10px;
+        }
+
+        .summary-primary strong {
+            display: block;
+            font-size: 46px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .summary-primary p {
+            margin: 12px 0 0;
+            color: #cfdae5;
+            font-size: 11px;
+        }
+
+        .summary-icon {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            place-items: center;
+            flex: 0 0 75px;
+            width: 75px;
+            height: 75px;
+            background: #ffffff13;
+            border: 1px solid #ffffff20;
+            border-radius: 17px;
+        }
+
+        .summary-secondary {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 13px;
+            min-height: 155px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+        }
+
+        .summary-secondary .status-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background: #56a47b;
+            border-radius: 50%;
+        }
+
+        .summary-secondary h3 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 750;
+            color: var(--navy);
+        }
+
+        .summary-secondary p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* ===============================
+           TARJETAS DE CONTENIDO
+        =============================== */
+
+        .panel-card {
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #20304008;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 22px 24px;
+            background: #fafbfd;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 750;
+        }
+
+        .panel-header p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .panel-body {
+            padding: 24px;
+        }
+
+        /* ===============================
+           REGISTRO DE NUEVA MESA
+        =============================== */
+
+        .registro-panel {
+            margin-bottom: 25px;
+        }
+
+        .registro-form {
+            display: grid;
+            grid-template-columns: minmax(200px, 1fr) auto;
+            gap: 16px;
+            align-items: end;
+            max-width: 710px;
+        }
+
+        .form-label {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 650;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            background: #fbfcfd;
+            border: 1px solid #dce3e9;
+            border-radius: 9px;
+            padding: 12px 14px;
+            font-size: 13px;
+            color: var(--navy);
+            min-height: 45px;
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: #829aaf;
+            box-shadow: 0 0 0 3px #829aaf20;
+        }
+
+        .form-hint {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .registro-action {
+            min-height: 45px;
+            padding: 12px 24px;
+        }
+
+        /* ===============================
+           TABLERO DE MESAS
+        =============================== */
+
+        .mesas-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .mesas-toolbar h3 {
+            margin: 0 0 5px;
+            color: var(--navy);
+            font-size: 18px;
+            font-weight: 750;
+        }
+
+        .mesas-toolbar p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .mesas-count {
+            padding: 8px 12px;
+            background: #edf2f6;
+            border: 1px solid #dce6ee;
+            border-radius: 8px;
+            color: #587089;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .mesas-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .mesa-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            min-height: 188px;
+            padding: 17px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #fff;
+            transition:
+                border-color .2s,
+                box-shadow .2s,
+                transform .2s;
+        }
+
+        .mesa-card:hover {
+            border-color: #b2c3d1;
+            box-shadow: 0 6px 18px #2030400d;
+            transform: translateY(-2px);
+        }
+
+        .mesa-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .mesa-icono {
+            display: grid;
+            place-items: center;
+            width: 43px;
+            height: 43px;
+            background: #edf2f6;
+            border-radius: 10px;
+            color: var(--navy);
+        }
+
+        .mesa-numero {
+            margin: 15px 0 4px;
+            color: var(--navy);
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+        }
+
+        .mesa-subtitulo {
+            display: block;
+            margin-bottom: 15px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .mesa-estado {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 9px;
+            border: 1px solid #d4e8dc;
+            border-radius: 6px;
+            background: #eef7f1;
+            color: #397a57;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .mesa-estado::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            flex: 0 0 6px;
+            background: #56a47b;
+            border-radius: 50%;
+        }
+
+        .mesa-footer {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-eliminar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            width: 100%;
+            min-height: 35px;
+            padding: 8px;
+            border: 1px solid #efcdcd;
+            border-radius: 7px;
+            background: #fff8f8;
+            color: var(--red);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            transition: background .2s;
+        }
+
+        .btn-eliminar:hover {
+            background: var(--red);
+            border-color: var(--red);
+            color: white;
+        }
+
+        /* ===============================
+           ESTADO VACÍO
+        =============================== */
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 55px 20px;
+            border: 1px dashed #cad6df;
+            border-radius: 11px;
+            background: #fafcfd;
+            text-align: center;
+        }
+
+        .empty-icon {
+            display: grid;
+            place-items: center;
+            width: 70px;
+            height: 70px;
+            margin-bottom: 17px;
+            background: #edf2f6;
+            border-radius: 17px;
+            color: var(--navy);
+        }
+
+        .empty-state h4 {
+            margin: 0 0 9px;
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 750;
+        }
+
+        .empty-state p {
+            margin: 0;
+            max-width: 360px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* ===============================
+           DISEÑO RESPONSIVE
+        =============================== */
+
+        @media (max-width: 1400px) {
+            .mesas-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 1150px) {
+            .mesas-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 991px) {
+            .navbar-tarsi {
+                position: relative;
+                width: 100%;
+                padding: 16px 18px !important;
+            }
+
+            .navbar-tarsi .container {
+                height: auto;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            .navbar-tarsi .navbar-brand {
+                padding: 0;
+                border: none;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .sidebar-section-title {
+                display: none;
+            }
+
+            .sidebar-footer {
+                margin: 0;
+            }
+
+            .contenido-mesas {
+                width: 100%;
+                margin-left: 0;
+                padding: 24px 17px 45px;
+            }
+
+            .mesas-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .page-top h1 {
+                font-size: 23px;
+            }
+
+            .dashboard-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .registro-form {
+                grid-template-columns: 1fr;
+            }
+
+            .registro-action {
+                width: 100%;
+            }
+
+            .mesas-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 11px;
+            }
+
+            .mesa-card {
+                padding: 13px;
+                min-height: 175px;
+            }
+
+            .mesa-numero {
+                font-size: 23px;
+            }
+
+            .mesa-estado {
+                padding: 5px 7px;
+                font-size: 9px;
+            }
+
+            .panel-header,
+            .panel-body {
+                padding: 17px;
+            }
+
+            .sidebar-menu,
+            .sidebar-footer {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .mesas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mesa-card {
+                min-height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===============================
+         BARRA LATERAL
+    =============================== -->
+
+    <nav class="navbar navbar-tarsi">
+        <div class="container">
+
+            <a class="navbar-brand" href="/">
+                <img
+                    src="/img/logo.jpg"
+                    alt="Snacks & More"
+                    height="50"
+                >
+
+                <span class="brand-text">
+                    Panel de Administración
+                </span>
+            </a>
+
+            <div>
+                <p class="sidebar-section-title">
+                    Administración del local
+                </p>
+
+                <div class="sidebar-menu">
+
+                    <a href="/admin/mesas"
+                       class="sidebar-link active">
+
+                        <span class="sidebar-icon">
+                            ▦
+                        </span>
+
+                        Gestión de Mesas
+                    </a>
+
+                    <a href="#registrarMesa"
+                       class="sidebar-link">
+
+                        <span class="sidebar-icon">
+                            +
+                        </span>
+
+                        Registrar Mesa
+                    </a>
+
+                    <a href="#tableroMesas"
+                       class="sidebar-link">
+
+                        <span class="sidebar-icon">
+                            ⌗
+                        </span>
+
+                        Ver Mesas
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+
+                <div class="sidebar-user">
+
+                    <div class="sidebar-avatar">
+                        A
+                    </div>
+
+                    <div>
+                        <strong>
+                            <%= usuario.nombre %>
+                        </strong>
+
+                        <small>
+                            Administrador
+                        </small>
+                    </div>
+
+                </div>
+
+                <a href="/" class="sidebar-back">
+                    Volver al Inicio
+                </a>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- ===============================
+         CONTENIDO PRINCIPAL
+    =============================== -->
+
+    <main class="contenido-mesas">
+
+        <!-- ENCABEZADO -->
+
+        <header class="page-top">
+
+            <div>
+                <span class="eyebrow">
+                    Administración / Local
+                </span>
+
+                <h1>
+                    Gestión de Mesas
+                </h1>
+
+                <p>
+                    Organiza y administra las mesas registradas
+                    en el local de Snacks & More.
+                </p>
+            </div>
+
+            <a href="#registrarMesa"
+               class="btn btn-tarsi-navy btn-main">
+
+                + Nueva mesa
+
+            </a>
+
+        </header>
+
+        <!-- ===============================
+             RESUMEN
+        =============================== -->
+
+        <section class="dashboard-summary">
+
+            <div class="summary-primary">
+
+                <div>
+                    <small>
+                        Mesas registradas
+                    </small>
+
+                    <strong>
+                        <%= mesas.length %>
+                    </strong>
+
+                    <p>
+                        Total de mesas en el sistema
+                    </p>
+                </div>
+
+                <div class="summary-icon">
+
+                    <svg
+                        width="42"
+                        height="42"
+                        viewBox="0 0 48 48"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+
+                        <rect
+                            x="10"
+                            y="10"
+                            width="28"
+                            height="20"
+                            rx="4"
+                            stroke="white"
+                            stroke-width="2.5"
+                        />
+
+                        <path
+                            d="M14 30V39M34 30V39M6 14V27M42 14V27"
+                            stroke="white"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                        />
+
+                    </svg>
+
+                </div>
+
+            </div>
+
+            <div class="summary-secondary">
+
+                <div class="status-row">
+                    <span class="status-dot"></span>
+                    Administración de mesas
+                </div>
+
+                <h3>
+                    Control del área de servicio
+                </h3>
+
+                <p>
+                    Registra nuevas mesas y administra
+                    las existentes desde un solo tablero.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ===============================
+             REGISTRO DE MESA
+        =============================== -->
+
+        <section
+            id="registrarMesa"
+            class="panel-card registro-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>
+                        Registrar nueva mesa
+                    </h2>
+
+                    <p>
+                        Agrega una nueva mesa al sistema
+                        utilizando un número de identificación.
+                    </p>
+                </div>
+
+                <span class="badge bg-light text-dark border">
+                    Nuevo registro
+                </span>
+
+            </div>
+
+            <div class="panel-body">
+
+                <form
+                    action="/admin/mesas/add"
+                    method="POST"
+                    class="registro-form">
+
+                    <div>
+
+                        <label
+                            for="numero"
+                            class="form-label">
+
+                            Número de mesa
+
+                        </label>
+
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="numero"
+                            name="numero"
+                            placeholder="Ej. 1, 2, 22..."
+                            required
+                            min="1"
+                        >
+
+                        <p class="form-hint">
+                            Asigna un número para identificar
+                            la mesa dentro del local.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-tarsi-navy registro-action">
+
+                        + Agregar Mesa
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- ===============================
+             TABLERO DE MESAS
+        =============================== -->
+
+        <section
+            id="tableroMesas"
+            class="panel-card">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>
+                        Mesas registradas
+                    </h2>
+
+                    <p>
+                        Consulta y administra las mesas
+                        del establecimiento.
+                    </p>
+                </div>
+
+                <span class="badge bg-light text-dark border">
+                    <%= mesas.length %> mesas
+                </span>
+
+            </div>
+
+            <div class="panel-body">
+
+                <% if (mesas.length === 0) { %>
+
+                    <!-- SIN MESAS REGISTRADAS -->
+
+                    <div
+                        class="empty-state"
+                        role="status">
+
+                        <div class="empty-icon">
+
+                            <svg
+                                width="38"
+                                height="38"
+                                viewBox="0 0 48 48"
+                                fill="none">
+
+                                <rect
+                                    x="10"
+                                    y="9"
+                                    width="28"
+                                    height="21"
+                                    rx="4"
+                                    stroke="currentColor"
+                                    stroke-width="2.5"
+                                />
+
+                                <path
+                                    d="M14 30V39M34 30V39"
+                                    stroke="currentColor"
+                                    stroke-width="2.5"
+                                    stroke-linecap="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                        <h4>
+                            Aún no hay mesas registradas
+                        </h4>
+
+                        <p>
+                            Comienza agregando la primera mesa
+                            desde el formulario superior.
+                        </p>
+
+                        <a
+                            href="#registrarMesa"
+                            class="btn btn-tarsi-navy btn-main mt-3">
+
+                            Registrar primera mesa
+
+                        </a>
+
+                    </div>
+
+                <% } else { %>
+
+                    <!-- ENCABEZADO DEL TABLERO -->
+
+                    <div class="mesas-toolbar">
+
+                        <div>
+                            <h3>
+                                Distribución de mesas
+                            </h3>
+
+                            <p>
+                                Cada tarjeta representa una mesa
+                                registrada en el sistema.
+                            </p>
+                        </div>
+
+                        <span class="mesas-count">
+                            <%= mesas.length %> registradas
+                        </span>
+
+                    </div>
+
+                    <!-- CUADRÍCULA -->
+
+                    <div class="mesas-grid">
+
+                        <% mesas.forEach((mesa) => { %>
+
+                            <article class="mesa-card">
+
+                                <div class="mesa-card-top">
+
+                                    <div class="mesa-icono">
+
+                                        <svg
+                                            width="25"
+                                            height="25"
+                                            viewBox="0 0 32 32"
+                                            fill="none">
+
+                                            <rect
+                                                x="6"
+                                                y="6"
+                                                width="20"
+                                                height="15"
+                                                rx="3"
+                                                stroke="currentColor"
+                                                stroke-width="2"
+                                            />
+
+                                            <path
+                                                d="M9 21V27M23 21V27"
+                                                stroke="currentColor"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                            />
+
+                                        </svg>
+
+                                    </div>
+
+                                    <span class="mesa-estado">
+                                        Activa
+                                    </span>
+
+                                </div>
+
+                                <h3 class="mesa-numero">
+                                    #<%= mesa.numero %>
+                                </h3>
+
+                                <span class="mesa-subtitulo">
+                                    Mesa del local
+                                </span>
+
+                                <div class="mesa-footer">
+
+                                    <a
+                                        href="/admin/mesas/delete/<%= mesa.id %>"
+                                        class="btn-eliminar"
+                                        onclick="return confirm('¿Seguro que deseas eliminar la mesa <%= mesa.numero %>?')">
+
+                                        <svg
+                                            width="14"
+                                            height="14"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round">
+
+                                            <path
+                                                d="M3 6h18"
+                                            />
+
+                                            <path
+                                                d="M8 6V4h8v2"
+                                            />
+
+                                            <path
+                                                d="M5 6l1 14h12l1-14"
+                                            />
+
+                                            <path
+                                                d="M10 10v6M14 10v6"
+                                            />
+
+                                        </svg>
+
+                                        Eliminar mesa
+
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+                        <% }) %>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,366 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snacks & More | Registrar Empleado</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #263445;
+    --sidebar: #202c3a;
+    --bg: #f4f6f8;
+    --border: #e5ebf0;
+    --muted: #788494;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--navy);
+    font: 14px 'Segoe UI', Arial, sans-serif;
+}
+
+/* TARJETA PRINCIPAL */
+.register-card {
+    width: 100%;
+    max-width: 485px;
+    padding: 34px 38px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 10px 35px #20304010;
+}
+
+/* ENCABEZADO */
+.register-header {
+    text-align: center;
+    margin-bottom: 29px;
+}
+
+.logo-box {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 18px;
+    padding: 7px;
+    background: #f5f7fa;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 9px;
+}
+
+.register-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #8998a8;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.register-header h1 {
+    margin: 0 0 9px;
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.register-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* CAMPOS */
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.form-label i {
+    color: #8998a8;
+    font-size: 13px;
+}
+
+.form-control,
+.form-select {
+    min-height: 45px;
+    padding: 11px 13px;
+    background: #fbfcfd;
+    border: 1px solid #dce3e9;
+    border-radius: 8px;
+    color: var(--navy);
+    font-size: 13px;
+}
+
+.form-control::placeholder {
+    color: #a5b0bb;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: white;
+    border-color: #829aaf;
+    box-shadow: 0 0 0 3px #829aaf20;
+}
+
+.form-select {
+    cursor: pointer;
+}
+
+/* BOTÓN PRINCIPAL */
+.btn-register {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 47px;
+    padding: 12px;
+    background: var(--navy);
+    border: 1px solid var(--navy);
+    border-radius: 8px;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background .2s;
+}
+
+.btn-register:hover {
+    background: #41546a;
+    border-color: #41546a;
+    color: white;
+}
+
+/* REGRESAR */
+.register-footer {
+    margin-top: 23px;
+    padding-top: 19px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.link-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.link-back:hover {
+    color: var(--navy);
+}
+
+.copyright {
+    margin: 17px 0 0;
+    color: #a2adb8;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    .register-card {
+        padding: 27px 20px;
+        border-radius: 12px;
+    }
+
+    .register-header h1 {
+        font-size: 22px;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="register-card">
+
+    <!-- ENCABEZADO -->
+    <div class="register-header">
+
+        <div class="logo-box">
+            <img src="/img/logo.jpg"
+                 alt="Snacks & More">
+        </div>
+
+        <span class="register-label">
+            Administración de personal
+        </span>
+
+        <h1>Registrar Empleado</h1>
+
+        <p>
+            Completa los datos para dar de alta
+            a un nuevo integrante del equipo.
+        </p>
+
+    </div>
+
+    <!-- FORMULARIO -->
+    <form action="/register" method="POST">
+
+        <!-- NOMBRE Y APELLIDOS -->
+        <div class="row g-3 mb-3">
+
+            <div class="col-6">
+                <label for="nombre" class="form-label">
+                    <i class="bi bi-person"></i>
+                    Nombre(s)
+                </label>
+
+                <input type="text"
+                       id="nombre"
+                       name="nombre"
+                       class="form-control"
+                       placeholder="Nombre(s)"
+                       autocomplete="given-name"
+                       required>
+            </div>
+
+            <div class="col-6">
+                <label for="apellido" class="form-label">
+                    Apellidos
+                </label>
+
+                <input type="text"
+                       id="apellido"
+                       name="apellido"
+                       class="form-control"
+                       placeholder="Apellidos"
+                       autocomplete="family-name"
+                       required>
+            </div>
+
+        </div>
+
+        <!-- CORREO -->
+        <div class="mb-3">
+            <label for="username" class="form-label">
+                <i class="bi bi-envelope"></i>
+                Correo electrónico
+            </label>
+
+            <input type="email"
+                   id="username"
+                   name="username"
+                   class="form-control"
+                   placeholder="nombre@ejemplo.com"
+                   autocomplete="email"
+                   required>
+        </div>
+
+        <!-- PUESTO -->
+        <div class="mb-3">
+            <label for="rol" class="form-label">
+                <i class="bi bi-person-badge"></i>
+                Puesto asignado
+            </label>
+
+            <select id="rol"
+                    name="rol"
+                    class="form-select"
+                    required>
+
+                <option value="" disabled selected>
+                    Selecciona un puesto...
+                </option>
+
+                <option value="cajero">
+                    Cajero (Punto de Venta)
+                </option>
+
+                <option value="cocina">
+                    Cocinero (Comandas)
+                </option>
+
+                <option value="repartidor">
+                    Repartidor
+                </option>
+
+            </select>
+        </div>
+
+        <!-- CONTRASEÑA -->
+        <div class="mb-4">
+            <label for="password" class="form-label">
+                <i class="bi bi-lock"></i>
+                Contraseña temporal
+            </label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   class="form-control"
+                   placeholder="Ingresa una contraseña"
+                   autocomplete="new-password"
+                   required>
+        </div>
+
+        <!-- GUARDAR -->
+        <button type="submit" class="btn btn-register">
+            <i class="bi bi-person-plus"></i>
+            Registrar Empleado
+        </button>
+
+    </form>
+
+    <!-- REGRESAR -->
+    <footer class="register-footer">
+
+        <a href="/login" class="link-back">
+            <i class="bi bi-arrow-left"></i>
+            Volver al inicio de sesión
+        </a>
+
+        <p class="copyright">
+            © 2026 Snacks & More
+        </p>
+
+    </footer>
+
+</main>
+
+</body>
+</html>

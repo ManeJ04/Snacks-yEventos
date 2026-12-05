@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snacks & More | Repartidor</title>
+<link rel="stylesheet" href="/css/cocina.css">
+
+<style>
+:root{
+    --navy:#263445;
+    --sidebar:#202c3a;
+    --bg:#f4f6f8;
+    --border:#e5ebf0;
+    --gray:#788494;
+    --green:#398261;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;background:var(--bg);color:var(--navy);
+    font:14px/1.5 'Segoe UI',Arial,sans-serif
+}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+
+/* BARRA LATERAL */
+.encabezado{
+    position:fixed;inset:0 auto 0 0;z-index:100;
+    display:flex;flex-direction:column;align-items:stretch;
+    gap:25px;width:245px;height:100vh;
+    padding:27px 18px;background:var(--sidebar);
+    border:0;overflow-y:auto
+}
+.marca{
+    display:flex;align-items:center;gap:11px;
+    padding-bottom:23px;border-bottom:1px solid #ffffff20
+}
+.marca-icono{
+    display:grid;place-items:center;flex:0 0 44px;
+    width:44px;height:44px;background:#ffffff15;
+    border-radius:9px;font-size:23px
+}
+.marca h1{
+    margin:0;color:white;font-size:15px;font-weight:750
+}
+.marca p{
+    margin:4px 0 0;color:#aebdcc;font-size:11px
+}
+.menu-titulo{
+    display:block;margin-bottom:10px;color:#94a6b8;
+    font-size:10px;font-weight:750;letter-spacing:1px
+}
+.menu-repartidor{display:grid;gap:7px}
+.menu-item{
+    display:flex;align-items:center;gap:11px;
+    padding:11px 12px;border-radius:9px;
+    background:#ffffff16;color:white;
+    text-decoration:none;font-size:12px;font-weight:650
+}
+.menu-icono{
+    display:grid;place-items:center;
+    width:29px;height:29px;background:#ffffff12;
+    border-radius:8px;font-size:16px
+}
+.encabezado-derecha{
+    display:flex;flex-direction:column;align-items:stretch;
+    gap:12px;margin-top:auto
+}
+.usuario{
+    display:flex;align-items:center;gap:10px;
+    padding:13px;background:#ffffff0b;
+    border:1px solid #ffffff15;border-radius:9px;
+    color:white;font-size:12px;font-weight:650;
+    overflow-wrap:anywhere
+}
+.usuario-avatar{
+    display:grid;place-items:center;flex:0 0 35px;
+    width:35px;height:35px;background:#ffffff18;
+    border-radius:9px;font-weight:800
+}
+.usuario small{
+    display:block;color:#aebccc;
+    font-size:10px;font-weight:400;margin-top:3px
+}
+.btn-regresar{
+    display:block;padding:12px;text-align:center;
+    background:#ffffff10;border:1px solid #ffffff25;
+    border-radius:8px;color:white;
+    text-decoration:none;font-size:12px;font-weight:650
+}
+.btn-regresar:hover{background:#354557;color:white}
+
+/* CONTENIDO PRINCIPAL */
+.contenedor-cocina{
+    width:calc(100% - 245px);max-width:none;
+    min-height:100vh;margin:0 0 0 245px;
+    padding:32px 30px 55px;background:var(--bg)
+}
+.etiqueta-pagina{
+    display:block;margin-bottom:8px;color:#8998a8;
+    font-size:10px;font-weight:750;letter-spacing:1px
+}
+.bienvenida{
+    display:flex;justify-content:space-between;
+    align-items:center;flex-wrap:wrap;gap:15px;
+    margin-bottom:23px
+}
+.bienvenida h2{
+    margin:0 0 7px;color:var(--navy);
+    font-size:26px;font-weight:800;letter-spacing:-.5px
+}
+.bienvenida p{
+    max-width:650px;margin:0;color:var(--gray);
+    font-size:13px;line-height:1.7
+}
+.btn-actualizar{
+    min-height:42px;padding:10px 16px;
+    background:white;border:1px solid #dce3e9;
+    border-radius:8px;color:var(--navy);
+    font-size:12px;font-weight:700;white-space:nowrap
+}
+.btn-actualizar:hover{background:#edf2f6}
+
+/* RESUMEN */
+.resumen-entregas{
+    display:flex;gap:15px;margin-bottom:20px
+}
+.resumen-entregas .indicador{
+    display:flex;align-items:center;
+    justify-content:space-between;gap:22px;
+    width:100%;max-width:340px;min-width:0;
+    padding:19px 21px;background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    box-shadow:0 2px 8px #20304008
+}
+.indicador-info{display:grid;gap:8px}
+.resumen-entregas .indicador span{
+    color:var(--gray);font-size:12px;font-weight:650
+}
+.resumen-entregas .indicador strong{
+    color:var(--navy);font-size:30px;
+    font-weight:800;line-height:1
+}
+.indicador-icono{
+    display:grid;place-items:center;flex:0 0 48px;
+    width:48px;height:48px;background:#edf5f0;
+    border-radius:11px;font-size:23px
+}
+
+/* CONEXIÓN */
+.barra-estado{
+    display:flex;align-items:center;
+    justify-content:space-between;flex-wrap:wrap;gap:10px;
+    padding:13px 17px;margin-bottom:22px;
+    background:white;border:1px solid var(--border);
+    border-radius:9px;color:var(--gray);font-size:11px
+}
+#estadoConexion{
+    color:#536273;font-size:12px;font-weight:650
+}
+.barra-estado span:last-child{color:#8796a5}
+
+/* ÓRDENES GENERADAS POR REPARTIDOR.JS */
+.lista-entregas{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));
+    align-items:start;gap:16px
+}
+.tarjeta-entrega{
+    min-width:0;padding:21px;background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:0 2px 9px #20304008;
+    transition:border-color .2s,box-shadow .2s
+}
+.tarjeta-entrega:hover{
+    border-color:#bfceda;
+    box-shadow:0 7px 23px #20304012
+}
+.entrega-superior{
+    display:flex;align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;gap:8px;
+    padding-bottom:15px;margin-bottom:17px;
+    border-bottom:1px solid var(--border)
+}
+.entrega-folio{
+    color:var(--navy);font-size:17px;font-weight:800
+}
+.entrega-hora{color:var(--gray);font-size:11px}
+.entrega-cliente{
+    margin-bottom:13px;color:var(--navy);
+    font-size:15px;font-weight:750;overflow-wrap:anywhere
+}
+.entrega-ubicacion{
+    padding:13px;margin-bottom:17px;
+    background:#edf5f0;border:1px solid #d7e8dd;
+    border-radius:9px;color:#397a57;
+    font-size:13px;font-weight:700;overflow-wrap:anywhere
+}
+.entrega-productos{
+    padding-top:15px;margin-bottom:18px;
+    border-top:1px solid var(--border)
+}
+.entrega-productos h4{
+    margin:0 0 11px;color:var(--navy);
+    font-size:13px;font-weight:750
+}
+.entrega-productos ul{
+    margin:0;padding-left:19px;color:#536273;
+    font-size:12px;line-height:1.7
+}
+.entrega-productos li{padding:4px 0}
+.btn-entregar{
+    display:block;width:100%;min-height:43px;
+    padding:11px 15px;background:var(--green);
+    border:1px solid var(--green);
+    border-radius:8px;color:white;text-align:center;
+    font-size:12px;font-weight:750
+}
+.btn-entregar:hover:not(:disabled){
+    background:#306c52;border-color:#306c52
+}
+.btn-entregar:disabled{opacity:.5;cursor:not-allowed}
+
+/* ESTADOS Y MENSAJES */
+.sin-entregas{
+    grid-column:1/-1;padding:47px 20px;
+    background:white;border:1px dashed #cfd8e2;
+    border-radius:11px;color:var(--gray);
+    text-align:center;font-size:13px
+}
+.sin-entregas h3{
+    margin:10px 0;color:var(--navy);font-size:17px
+}
+.entregas-mensaje{
+    padding:13px 15px;margin-bottom:18px;
+    background:#fff9ef;border:1px solid #f0dfc4;
+    border-radius:8px;color:#80602f;
+    font-size:12px;line-height:1.6
+}
+
+/* RESPONSIVE */
+@media(max-width:991px){
+    .encabezado{
+        position:relative;inset:auto;width:100%;
+        height:auto;flex-direction:row;align-items:center;
+        justify-content:space-between;flex-wrap:wrap;
+        padding:17px 20px
+    }
+    .marca{padding:0;border:0}
+    .menu-repartidor{display:none}
+    .encabezado-derecha{
+        margin:0;flex-direction:row;align-items:center
+    }
+    .contenedor-cocina{
+        width:100%;min-height:auto;
+        margin:0;padding:24px 18px
+    }
+}
+@media(max-width:600px){
+    .encabezado-derecha{
+        width:100%;justify-content:space-between
+    }
+    .bienvenida h2{font-size:23px}
+    .btn-actualizar{width:100%}
+    .resumen-entregas .indicador{max-width:none}
+    .lista-entregas{grid-template-columns:1fr}
+    .tarjeta-entrega{padding:17px}
+    .barra-estado{
+        flex-direction:column;align-items:flex-start
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BARRA LATERAL -->
+<header class="encabezado">
+
+    <div class="marca">
+        <div class="marca-icono">📦</div>
+
+        <div>
+            <h1>Snacks & More</h1>
+            <p>Panel de Repartidor</p>
+        </div>
+    </div>
+
+    <nav class="menu-repartidor" aria-label="Navegación">
+        <span class="menu-titulo">OPERACIONES</span>
+
+        <a href="#listaEntregas" class="menu-item">
+            <span class="menu-icono">📋</span>
+            Órdenes por entregar
+        </a>
+    </nav>
+
+    <div class="encabezado-derecha">
+
+        <div class="usuario">
+            <span class="usuario-avatar">
+                <%= usuario.nombre.charAt(0).toUpperCase() %>
+            </span>
+
+            <div>
+                <%= usuario.nombre %>
+                <%= usuario.apellido %>
+                <small>Personal de reparto</small>
+            </div>
+        </div>
+
+        <a href="/" class="btn-regresar">
+            Volver al panel
+        </a>
+
+    </div>
+
+</header>
+
+<!-- CONTENIDO -->
+<main class="contenedor-cocina">
+
+    <div class="bienvenida">
+        <div>
+            <span class="etiqueta-pagina">
+                REPARTIDOR / ENTREGAS
+            </span>
+
+            <h2>Órdenes listas para entregar</h2>
+
+            <p>
+                Consulta los pedidos que cocina ha terminado,
+                revisa la mesa correspondiente y confirma
+                su entrega al cliente.
+            </p>
+        </div>
+
+        <button type="button"
+                id="actualizarEntregas"
+                class="btn-actualizar">
+            ↻ Actualizar
+        </button>
+    </div>
+
+    <!-- INDICADOR -->
+    <div class="resumen-entregas">
+        <div class="indicador indicador-listo">
+            <div class="indicador-info">
+                <span>Órdenes listas</span>
+                <strong id="cantidadEntregas">0</strong>
+            </div>
+
+            <span class="indicador-icono">📦</span>
+        </div>
+    </div>
+
+    <!-- ESTADO DE CONEXIÓN -->
+    <div class="barra-estado">
+        <span id="estadoConexion" role="status">
+            Conectando con MySQL...
+        </span>
+
+        <span>
+            Actualización automática cada 5 segundos
+        </span>
+    </div>
+
+    <!-- MENSAJES -->
+    <p id="mensajeEntrega"
+       class="entregas-mensaje"
+       role="alert"
+       hidden></p>
+
+    <!-- LISTADO DE ENTREGAS -->
+    <section id="listaEntregas" class="lista-entregas">
+
+        <div class="sin-entregas">
+            Cargando órdenes...
+        </div>
+
+    </section>
+
+</main>
+
+<!-- JAVASCRIPT ORIGINAL -->
+<script src="/js/repartidor.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1481 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snacks & More | Renta de Brincolines</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --navy:#263445;
+    --sidebar:#202c3a;
+    --bg:#f4f6f8;
+    --border:#e5ebf0;
+    --muted:#788494;
+    --green:#398261;
+    --red:#b45353;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--navy);
+    font:14px 'Segoe UI',Arial,sans-serif;
+}
+.text-muted,.texto-ayuda { color:var(--muted)!important; }
+
+/* BARRA LATERAL */
+.navbar-tarsi {
+    position:fixed;
+    inset:0 auto 0 0;
+    width:245px;
+    z-index:100;
+    padding:27px 18px!important;
+    background:var(--sidebar);
+    overflow-y:auto;
+    align-items:stretch;
+}
+.navbar-tarsi .container {
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:23px;
+    padding:0;
+}
+.navbar-tarsi .navbar-brand {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    margin:0;
+    padding-bottom:24px;
+    border-bottom:1px solid #ffffff20;
+    white-space:normal;
+}
+.navbar-tarsi img {
+    width:45px;
+    height:45px;
+    object-fit:contain;
+    border-radius:9px;
+}
+.navbar-tarsi .navbar-brand span {
+    color:white;
+    font-size:15px;
+    font-weight:700;
+    line-height:1.4;
+}
+.side-label {
+    color:#94a6b8;
+    font-size:10px;
+    font-weight:750;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:10px;
+}
+.side-menu { display:grid;gap:7px; }
+.side-menu a {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:12px;
+    border:1px solid transparent;
+    border-radius:9px;
+    color:#c8d3de;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:650;
+}
+.side-menu a:hover {
+    background:#ffffff10;
+    color:white;
+}
+.side-menu a.active {
+    background:#ffffff17;
+    border-color:#ffffff16;
+    color:white;
+}
+.side-icon {
+    display:grid;
+    place-items:center;
+    flex:0 0 29px;
+    width:29px;
+    height:29px;
+    background:#ffffff12;
+    border-radius:8px;
+    font-size:16px;
+}
+.side-footer {
+    display:grid;
+    gap:12px;
+    margin-top:auto;
+}
+.side-user {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px;
+    background:#ffffff0b;
+    border:1px solid #ffffff15;
+    border-radius:9px;
+    color:white;
+}
+.side-avatar {
+    display:grid;
+    place-items:center;
+    flex:0 0 35px;
+    width:35px;
+    height:35px;
+    background:#ffffff18;
+    border-radius:9px;
+    font-weight:750;
+}
+.side-user strong {
+    display:block;
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+.side-user small {
+    color:#aebccc;
+    font-size:11px;
+}
+.side-back {
+    padding:12px;
+    background:#ffffff10;
+    border:1px solid #ffffff25;
+    border-radius:8px;
+    color:white;
+    text-decoration:none;
+    text-align:center;
+    font-size:12px;
+    font-weight:650;
+}
+.side-back:hover { background:#354557;color:white; }
+
+/* CONTENIDO */
+main.container {
+    max-width:none;
+    width:calc(100% - 245px);
+    margin-left:245px;
+    padding:32px 30px 55px!important;
+}
+.page-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+}
+.page-heading h1 {
+    margin:0 0 7px;
+    font-size:27px;
+    font-weight:780;
+    letter-spacing:-.5px;
+}
+.page-heading p {
+    margin:0;
+    color:var(--muted);
+    font-size:13px;
+}
+.eyebrow {
+    display:block;
+    margin-bottom:8px;
+    font-size:10px;
+    font-weight:750;
+    letter-spacing:1.1px;
+    color:#8998a8;
+    text-transform:uppercase;
+}
+
+/* BOTONES */
+.btn {
+    border-radius:8px;
+    font-size:12px;
+    font-weight:650;
+}
+.btn-tarsi {
+    background:var(--navy);
+    border:1px solid var(--navy);
+    color:white;
+}
+.btn-tarsi:hover {
+    background:#41546a;
+    border-color:#41546a;
+    color:white;
+}
+.btn-outline-primary {
+    background:white;
+    border-color:#dce3e9;
+    color:var(--navy);
+}
+.btn-outline-primary:hover {
+    background:#edf2f6;
+    border-color:#c6d1dc;
+    color:var(--navy);
+}
+.btn-outline-danger {
+    background:#fffafa;
+    border-color:#efcdcd;
+    color:var(--red);
+}
+.btn-outline-danger:hover {
+    background:var(--red);
+    border-color:var(--red);
+    color:white;
+}
+.btn-success {
+    background:var(--green);
+    border-color:var(--green);
+}
+.btn-success:hover {
+    background:#306d52;
+    border-color:#306d52;
+}
+.btn-main { min-height:43px;padding:11px 17px;font-size:13px; }
+
+/* INDICADORES */
+.metric-card {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    height:100%;
+    padding:19px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    box-shadow:0 2px 8px #20304008;
+}
+.metric-card small {
+    display:block;
+    margin-bottom:7px;
+    color:var(--muted);
+    font-size:11px;
+    font-weight:650;
+}
+.metric-card strong {
+    display:block;
+    font-size:27px;
+    font-weight:800;
+    line-height:1;
+}
+.metric-icon {
+    display:grid;
+    place-items:center;
+    flex:0 0 43px;
+    width:43px;
+    height:43px;
+    background:#edf2f6;
+    border-radius:10px;
+    font-size:20px;
+}
+
+/* PANELES */
+.panel-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:0 2px 8px #20304008;
+    overflow:hidden;
+}
+.panel-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    padding:20px 23px;
+    background:#fafbfd;
+    border-bottom:1px solid var(--border);
+}
+.panel-header h2 {
+    margin:0;
+    font-size:18px;
+    font-weight:750;
+}
+.panel-header p {
+    margin:5px 0 0;
+    color:var(--muted);
+    font-size:12px;
+}
+.panel-body { padding:23px; }
+
+/* FORMULARIO */
+.form-step {
+    height:100%;
+    padding:19px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:white;
+}
+.form-step h3 {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 17px;
+    font-size:14px;
+    font-weight:750;
+}
+.step-num {
+    display:grid;
+    place-items:center;
+    flex:0 0 29px;
+    width:29px;
+    height:29px;
+    background:#eaf0f5;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:800;
+}
+.form-label {
+    color:var(--navy);
+    font-size:12px;
+    font-weight:650;
+    margin-bottom:7px;
+}
+.form-control,.form-select {
+    min-height:43px;
+    padding:11px 12px;
+    border:1px solid #dce3e9;
+    border-radius:8px;
+    background:#fbfcfd;
+    color:var(--navy);
+    font-size:13px;
+}
+.form-control:focus,.form-select:focus {
+    background:white;
+    border-color:#829aaf;
+    box-shadow:0 0 0 3px #829aaf20;
+}
+.form-check-input:checked {
+    background-color:var(--navy);
+    border-color:var(--navy);
+}
+.form-check-label { font-size:12px; }
+textarea.form-control { resize:vertical; }
+.texto-ayuda {
+    font-size:11px;
+    line-height:1.65;
+}
+.detalle-brincolin {
+    margin-top:14px;
+    padding:15px;
+    background:#f0f5f9;
+    border:1px solid #d8e5ef;
+    border-radius:9px;
+    color:#526b81;
+    font-size:12px;
+    line-height:1.8;
+    white-space:pre-line;
+}
+.aviso-consulta {
+    padding:13px 15px;
+    background:#f8fafb;
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+.condiciones-box {
+    padding:17px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:#f8fafb;
+}
+.action-bar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:14px;
+    padding:18px;
+    background:#f7f9fb;
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+.action-bar small {
+    color:var(--muted);
+    font-size:11px;
+}
+.action-bar .btn {
+    min-width:185px;
+}
+
+/* RENTAS */
+.rentas-lista { display:grid;gap:14px; }
+.renta-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    overflow:hidden;
+}
+.renta-card:hover { border-color:#b6c7d6; }
+.renta-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:18px 20px;
+    background:#fafbfd;
+    border-bottom:1px solid var(--border);
+}
+.renta-header h3 {
+    margin:0 0 5px;
+    font-size:16px;
+    font-weight:750;
+}
+.renta-header p {
+    margin:0;
+    color:var(--muted);
+    font-size:12px;
+}
+.renta-body { padding:19px 20px; }
+.renta-datos {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:11px;
+}
+.renta-dato {
+    min-width:0;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:#f8fafb;
+    overflow-wrap:anywhere;
+}
+.renta-dato small {
+    display:block;
+    margin-bottom:6px;
+    color:var(--muted);
+    font-size:10px;
+    font-weight:650;
+}
+.renta-dato strong {
+    color:var(--navy);
+    font-size:12px;
+    font-weight:700;
+}
+.renta-precios {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px;
+    margin-top:12px;
+}
+.precio-box {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:9px;
+    padding:14px;
+    background:#edf2f6;
+    border-radius:8px;
+}
+.precio-box small {
+    color:#61778a;
+    font-size:11px;
+}
+.precio-box strong {
+    font-size:17px;
+    font-weight:800;
+}
+.renta-nota {
+    margin:13px 0 0;
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.65;
+}
+.renta-footer {
+    padding:17px 20px;
+    border-top:1px solid var(--border);
+    background:#fcfdfe;
+}
+.acciones-principales {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+}
+.acciones-principales > a,
+.acciones-principales > form {
+    flex:1;
+    min-width:170px;
+}
+.acciones-principales .btn {
+    width:100%;
+    padding:11px;
+}
+.detalle-accion {
+    margin-top:12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:white;
+    overflow:hidden;
+}
+.detalle-accion summary {
+    padding:13px 16px;
+    background:#f7f9fb;
+    color:var(--navy);
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+}
+.detalle-accion summary:hover { background:#edf2f6; }
+.detalle-accion .contenido {
+    padding:17px;
+    border-top:1px solid var(--border);
+}
+.detalle-accion.cancelacion summary { color:var(--red); }
+.badge {
+    padding:7px 10px;
+    border-radius:6px;
+    font-size:10px;
+    font-weight:650;
+    text-transform:capitalize;
+}
+.alert {
+    border-radius:9px;
+    font-size:12px;
+    line-height:1.65;
+}
+[hidden] { display:none!important; }
+
+/* RESPONSIVE */
+@media(max-width:1200px) {
+    .renta-datos {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+@media(max-width:991px) {
+    .navbar-tarsi {
+        position:relative;
+        width:100%;
+        padding:16px 18px!important;
+    }
+    .navbar-tarsi .container {
+        height:auto;
+        flex-direction:row;
+        align-items:center;
+        justify-content:space-between;
+        flex-wrap:wrap;
+    }
+    .navbar-tarsi .navbar-brand {
+        padding:0;
+        border:0;
+    }
+    .side-menu { display:flex;flex-wrap:wrap; }
+    .side-label { display:none; }
+    .side-footer { margin:0; }
+    main.container {
+        width:100%;
+        margin:0;
+        padding:23px 17px!important;
+    }
+}
+@media(max-width:650px) {
+    .page-heading h1 { font-size:23px; }
+    .side-menu,.side-footer { width:100%; }
+    .panel-header,.panel-body { padding:17px; }
+    .renta-header,.renta-body,.renta-footer { padding:16px; }
+    .renta-datos,.renta-precios { grid-template-columns:1fr; }
+    .action-bar .btn { width:100%; }
+    .acciones-principales { flex-direction:column; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BARRA LATERAL -->
+<nav class="navbar navbar-tarsi">
+    <div class="container">
+
+        <a href="/" class="navbar-brand">
+            <img src="/img/logo.jpg" alt="Snacks & More">
+            <span>Renta de Brincolines</span>
+        </a>
+
+        <div>
+            <div class="side-label">Operación de rentas</div>
+            <div class="side-menu">
+                <a href="#rentasRegistradas" class="active">
+                    <span class="side-icon">▦</span>
+                    Rentas registradas
+                </a>
+
+                <a href="#nuevaRenta">
+                    <span class="side-icon">＋</span>
+                    Nueva renta
+                </a>
+
+                <a href="#formRenta">
+                    <span class="side-icon">📅</span>
+                    Consultar disponibilidad
+                </a>
+
+                <% if (usuario.rol === 'admin') { %>
+                    <a href="/admin/brincolines">
+                        <span class="side-icon">🎈</span>
+                        Inventario
+                    </a>
+
+                    <a href="/admin/brincolines/asignaciones">
+                        <span class="side-icon">▤</span>
+                        Asignaciones de salones
+                    </a>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="side-footer">
+            <div class="side-user">
+                <div class="side-avatar">
+                    <%= usuario.nombre.charAt(0).toUpperCase() %>
+                </div>
+                <div>
+                    <strong><%= usuario.nombre %></strong>
+                    <small><%= usuario.rol %></small>
+                </div>
+            </div>
+
+            <a href="/" class="side-back">Volver al panel</a>
+        </div>
+
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- ENCABEZADO -->
+    <header class="page-heading">
+        <div>
+            <span class="eyebrow">Operaciones / Brincolines</span>
+            <h1>Brincolines a Domicilio</h1>
+            <p>Organiza reservaciones, pagos, entregas y devoluciones.</p>
+        </div>
+
+        <a href="#nuevaRenta" class="btn btn-tarsi btn-main">
+            + Nueva Renta
+        </a>
+    </header>
+
+    <!-- MENSAJES -->
+    <% if (typeof mensaje !== 'undefined' && mensaje) { %>
+        <div class="alert alert-success mb-4"><%= mensaje %></div>
+    <% } %>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger mb-4"><%= error %></div>
+    <% } %>
+
+    <!-- INDICADORES -->
+    <section class="row g-3 mb-4">
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Total de rentas</small>
+                    <strong><%= rentas.length %></strong>
+                </div>
+                <span class="metric-icon">🎈</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Reservadas</small>
+                    <strong>
+                        <%= rentas.filter(r => r.estado === 'reservada').length %>
+                    </strong>
+                </div>
+                <span class="metric-icon">📅</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>En uso</small>
+                    <strong>
+                        <%= rentas.filter(r => r.estado === 'en_uso').length %>
+                    </strong>
+                </div>
+                <span class="metric-icon">🚚</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <div>
+                    <small>Finalizadas</small>
+                    <strong>
+                        <%= rentas.filter(r => r.estado === 'finalizada').length %>
+                    </strong>
+                </div>
+                <span class="metric-icon">✓</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- NUEVA RENTA -->
+    <section id="nuevaRenta" class="panel-card mb-4">
+
+        <div class="panel-header">
+            <div>
+                <h2>Registrar Nueva Renta</h2>
+                <p>Selecciona una unidad disponible y completa los datos.</p>
+            </div>
+            <span class="badge bg-light text-dark border">Nuevo registro</span>
+        </div>
+
+        <div class="panel-body">
+
+            <form action="/caja/brincolines/rentas"
+                  method="POST"
+                  id="formRenta">
+
+                <div class="row g-3">
+
+                    <!-- FECHA -->
+                    <div class="col-lg-6">
+                        <div class="form-step">
+                            <h3>
+                                <span class="step-num">01</span>
+                                Fecha y disponibilidad
+                            </h3>
+
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <label for="fechaInicio" class="form-label">
+                                        Inicio
+                                    </label>
+                                    <input type="datetime-local"
+                                           id="fechaInicio"
+                                           name="inicio"
+                                           class="form-control"
+                                           required>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label for="fechaFin" class="form-label">
+                                        Fin
+                                    </label>
+                                    <input type="datetime-local"
+                                           id="fechaFin"
+                                           name="fin"
+                                           class="form-control"
+                                           required>
+                                </div>
+                            </div>
+
+                            <button type="button"
+                                    id="consultarBrincolines"
+                                    class="btn btn-outline-primary btn-main w-100 mt-3">
+                                Consultar Disponibilidad
+                            </button>
+
+                            <div class="aviso-consulta mt-3">
+                                <p id="mensajeDisponibilidad"
+                                   class="texto-ayuda mb-0"
+                                   role="status">
+                                    Selecciona primero el horario.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BRINCOLÍN -->
+                    <div class="col-lg-6">
+                        <div class="form-step">
+                            <h3>
+                                <span class="step-num">02</span>
+                                Seleccionar brincolín
+                            </h3>
+
+                            <label for="brincolinId" class="form-label">
+                                Unidad disponible
+                            </label>
+
+                            <select name="brincolin_id"
+                                    id="brincolinId"
+                                    class="form-select"
+                                    required
+                                    disabled>
+                                <option value="">
+                                    Consulta primero un horario
+                                </option>
+                            </select>
+
+                            <div id="datosBrincolin"
+                                 class="detalle-brincolin"
+                                 hidden></div>
+
+                            <p class="texto-ayuda mt-3 mb-0">
+                                La información de medidas, espacio
+                                mínimo, precio y garantía aparecerá
+                                después de seleccionar una unidad.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CLIENTE -->
+                    <div class="col-lg-6">
+                        <div class="form-step">
+                            <h3>
+                                <span class="step-num">03</span>
+                                Datos del cliente
+                            </h3>
+
+                            <div class="row g-3">
+                                <div class="col-sm-7">
+                                    <label class="form-label">
+                                        Nombre completo
+                                    </label>
+                                    <input type="text"
+                                           name="cliente_nombre"
+                                           class="form-control"
+                                           maxlength="120"
+                                           required>
+                                </div>
+
+                                <div class="col-sm-5">
+                                    <label class="form-label">
+                                        Teléfono
+                                    </label>
+                                    <input type="tel"
+                                           name="cliente_telefono"
+                                           class="form-control"
+                                           maxlength="25"
+                                           required>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">
+                                        Domicilio de instalación
+                                    </label>
+                                    <textarea name="domicilio"
+                                              class="form-control"
+                                              maxlength="350"
+                                              rows="2"
+                                              required></textarea>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">
+                                        Referencias de llegada
+                                    </label>
+                                    <textarea name="referencias"
+                                              class="form-control"
+                                              maxlength="500"
+                                              rows="2"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- INSTALACIÓN -->
+                    <div class="col-lg-6">
+                        <div class="form-step">
+                            <h3>
+                                <span class="step-num">04</span>
+                                Espacio e instalación
+                            </h3>
+
+                            <p class="texto-ayuda">
+                                Registra las medidas libres que el
+                                cliente declara tener.
+                            </p>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-6">
+                                    <label class="form-label">
+                                        Largo libre (m)
+                                    </label>
+                                    <input type="number"
+                                           name="espacio_disponible_largo_m"
+                                           class="form-control"
+                                           min="0.01"
+                                           max="9999.99"
+                                           step="0.01"
+                                           required>
+                                </div>
+
+                                <div class="col-6">
+                                    <label class="form-label">
+                                        Ancho libre (m)
+                                    </label>
+                                    <input type="number"
+                                           name="espacio_disponible_ancho_m"
+                                           class="form-control"
+                                           min="0.01"
+                                           max="9999.99"
+                                           step="0.01"
+                                           required>
+                                </div>
+                            </div>
+
+                            <div class="condiciones-box">
+                                <div class="form-check mb-3">
+                                    <input type="checkbox"
+                                           name="espacio_confirmado"
+                                           id="espacioConfirmado"
+                                           value="1"
+                                           class="form-check-input"
+                                           required>
+                                    <label for="espacioConfirmado"
+                                           class="form-check-label">
+                                        El cliente confirma el espacio necesario.
+                                    </label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input type="checkbox"
+                                           name="electricidad_confirmada"
+                                           id="electricidadConfirmada"
+                                           value="1"
+                                           class="form-check-input">
+                                    <label for="electricidadConfirmada"
+                                           class="form-check-label">
+                                        El cliente confirma una conexión
+                                        eléctrica disponible.
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-warning small mt-3 mb-0">
+                                Si al llegar no existe suficiente espacio
+                                o electricidad, se registrará la instalación
+                                fallida al recibir nuevamente el brincolín.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OBSERVACIONES Y ACEPTACIÓN -->
+                    <div class="col-12">
+                        <div class="form-step">
+                            <h3>
+                                <span class="step-num">05</span>
+                                Condiciones y observaciones
+                            </h3>
+
+                            <div class="row g-3 align-items-center">
+                                <div class="col-lg-7">
+                                    <label class="form-label">
+                                        Observaciones
+                                    </label>
+                                    <textarea name="observaciones"
+                                              class="form-control"
+                                              maxlength="2000"
+                                              rows="2"></textarea>
+                                </div>
+
+                                <div class="col-lg-5">
+                                    <div class="condiciones-box">
+                                        <div class="form-check">
+                                            <input type="checkbox"
+                                                   name="condiciones_aceptadas"
+                                                   id="condiciones"
+                                                   value="1"
+                                                   class="form-check-input"
+                                                   required>
+                                            <label for="condiciones"
+                                                   class="form-check-label">
+                                                El cliente acepta las condiciones
+                                                de renta e instalación.
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACCIONES -->
+                    <div class="col-12">
+                        <div class="action-bar">
+                            <div>
+                                <strong class="d-block mb-1">
+                                    Confirmar nueva renta
+                                </strong>
+                                <small>
+                                    La unidad quedará apartada.
+                                    Los pagos se registran después.
+                                </small>
+                            </div>
+
+                            <button type="submit"
+                                    id="guardarRenta"
+                                    class="btn btn-tarsi btn-main fw-bold"
+                                    disabled>
+                                Registrar Renta
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- RENTAS REGISTRADAS -->
+    <section id="rentasRegistradas" class="panel-card">
+
+        <div class="panel-header">
+            <div>
+                <h2>Rentas Registradas</h2>
+                <p>Consulta información, pagos, entregas y devoluciones.</p>
+            </div>
+
+            <span class="badge bg-light text-dark border">
+                <%= rentas.length %> rentas
+            </span>
+        </div>
+
+        <div class="panel-body">
+
+            <% if (rentas.length === 0) { %>
+                <div class="alert alert-info mb-0">
+                    No hay rentas registradas.
+                </div>
+            <% } %>
+
+            <div class="rentas-lista">
+
+                <% rentas.forEach(r => { %>
+
+                    <article class="renta-card">
+
+                        <!-- ENCABEZADO -->
+                        <div class="renta-header">
+                            <div>
+                                <h3>Renta #<%= r.id %></h3>
+                                <p>
+                                    <strong><%= r.codigo %></strong>
+                                    · <%= r.brincolin_nombre %>
+                                </p>
+                            </div>
+
+                            <span class="badge <%= r.estado === 'reservada'
+                                ? 'bg-warning text-dark'
+                                : r.estado === 'en_uso'
+                                    ? 'bg-primary'
+                                    : r.estado === 'finalizada'
+                                        ? 'bg-success'
+                                        : 'bg-secondary' %>">
+                                <%= r.estado.replace('_', ' ') %>
+                            </span>
+                        </div>
+
+                        <!-- DATOS -->
+                        <div class="renta-body">
+                            <div class="renta-datos">
+
+                                <div class="renta-dato">
+                                    <small>Cliente</small>
+                                    <strong><%= r.cliente_nombre %></strong>
+                                </div>
+
+                                <div class="renta-dato">
+                                    <small>Teléfono</small>
+                                    <strong><%= r.cliente_telefono %></strong>
+                                </div>
+
+                                <div class="renta-dato">
+                                    <small>Inicio</small>
+                                    <strong><%= r.inicio_texto %></strong>
+                                </div>
+
+                                <div class="renta-dato">
+                                    <small>Finalización</small>
+                                    <strong><%= r.fin_texto %></strong>
+                                </div>
+
+                                <div class="renta-dato" style="grid-column:span 2">
+                                    <small>Domicilio de instalación</small>
+                                    <strong><%= r.domicilio %></strong>
+                                </div>
+
+                            </div>
+
+                            <div class="renta-precios">
+                                <div class="precio-box">
+                                    <small>Precio acordado</small>
+                                    <strong>
+                                        $<%= Number(r.precio_acordado).toFixed(2) %>
+                                    </strong>
+                                </div>
+
+                                <div class="precio-box">
+                                    <small>Garantía</small>
+                                    <strong>
+                                        $<%= Number(r.deposito_acordado).toFixed(2) %>
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <% if (r.observaciones) { %>
+                                <p class="renta-nota">
+                                    <strong>Observaciones:</strong>
+                                    <%= r.observaciones %>
+                                </p>
+                            <% } %>
+                        </div>
+
+                        <!-- ACCIONES -->
+                        <div class="renta-footer">
+
+                            <div class="acciones-principales">
+
+                                <a href="/caja/brincolines/rentas/<%= r.id %>/pagos"
+                                   class="btn btn-tarsi">
+                                    Pagos y Garantía
+                                </a>
+
+                                <% if (r.estado === 'reservada') { %>
+                                    <form action="/caja/brincolines/rentas/<%= r.id %>/entregar"
+                                          method="POST"
+                                          onsubmit="return confirm('¿Registrar la entrega física? El sistema volverá a verificar los pagos.')">
+
+                                        <button type="submit"
+                                                class="btn btn-outline-primary">
+                                            Registrar entrega
+                                        </button>
+                                    </form>
+                                <% } %>
+
+                            </div>
+
+                            <!-- RENTA RESERVADA -->
+                            <% if (r.estado === 'reservada') { %>
+
+                                <p class="texto-ayuda mt-3 mb-0">
+                                    La entrega requiere el pago completo
+                                    de la renta y garantía.
+                                </p>
+
+                                <% if (usuario.rol === 'admin') { %>
+
+                                    <details class="detalle-accion cancelacion">
+                                        <summary>Cancelar renta</summary>
+
+                                        <div class="contenido">
+                                            <form action="/admin/brincolines/rentas/<%= r.id %>/cancelar"
+                                                  method="POST"
+                                                  onsubmit="return confirm('¿Cancelar esta renta? Los pagos existentes no se reembolsarán automáticamente.')">
+
+                                                <label class="form-label">
+                                                    Motivo de cancelación
+                                                </label>
+
+                                                <textarea name="motivo_cancelacion"
+                                                          class="form-control mb-3"
+                                                          rows="2"
+                                                          maxlength="500"
+                                                          required></textarea>
+
+                                                <button type="submit"
+                                                        class="btn btn-outline-danger w-100">
+                                                    Confirmar cancelación
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </details>
+
+                                <% } %>
+                            <% } %>
+
+                            <!-- RENTA EN USO -->
+                            <% if (r.estado === 'en_uso') { %>
+
+                                <details class="detalle-accion">
+                                    <summary>
+                                        Registrar devolución e inspección
+                                    </summary>
+
+                                    <div class="contenido">
+                                        <form action="/caja/brincolines/rentas/<%= r.id %>/devolver"
+                                              method="POST"
+                                              onsubmit="return confirm('¿Confirmas que la unidad ya regresó y fue revisada?')">
+
+                                            <div class="form-check mb-3">
+                                                <input type="checkbox"
+                                                       name="devolucion_verificada"
+                                                       value="1"
+                                                       class="form-check-input"
+                                                       id="regreso<%= r.id %>"
+                                                       required>
+
+                                                <label for="regreso<%= r.id %>"
+                                                       class="form-check-label">
+                                                    Confirmo que la unidad regresó físicamente.
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check mb-3">
+                                                <input type="checkbox"
+                                                       name="no_instalado"
+                                                       value="1"
+                                                       class="form-check-input"
+                                                       id="sinInstalacion<%= r.id %>">
+
+                                                <label for="sinInstalacion<%= r.id %>"
+                                                       class="form-check-label">
+                                                    No pudo instalarse en el domicilio.
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check mb-3">
+                                                <input type="checkbox"
+                                                       name="danos_detectados"
+                                                       value="1"
+                                                       class="form-check-input"
+                                                       id="dano<%= r.id %>">
+
+                                                <label for="dano<%= r.id %>"
+                                                       class="form-check-label">
+                                                    Se detectaron daños: enviar a mantenimiento.
+                                                </label>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">
+                                                    Observaciones
+                                                </label>
+
+                                                <textarea name="observaciones_devolucion"
+                                                          class="form-control"
+                                                          rows="3"
+                                                          maxlength="2000"
+                                                          placeholder="Describe daños o motivo de instalación fallida"></textarea>
+                                            </div>
+
+                                            <button type="submit"
+                                                    class="btn btn-success w-100 py-2">
+                                                Recibir y revisar unidad
+                                            </button>
+                                        </form>
+                                    </div>
+                                </details>
+
+                            <% } %>
+
+                            <% if (r.estado === 'finalizada') { %>
+                                <p class="text-success fw-semibold mb-0 mt-3">
+                                    Unidad devuelta. Consulta la resolución de garantía.
+                                </p>
+                            <% } %>
+
+                            <% if (r.estado === 'cancelada') { %>
+                                <p class="text-muted mb-0 mt-3">
+                                    Renta cancelada. Administración puede revisar
+                                    los reembolsos pendientes.
+                                </p>
+                            <% } %>
+
+                        </div>
+                    </article>
+
+                <% }) %>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- JAVASCRIPT DE DISPONIBILIDAD -->
+<script>
+    const $ = id => document.getElementById(id);
+
+    let inventarioDisponible = [];
+
+    const inicio = $('fechaInicio');
+    const fin = $('fechaFin');
+    const selector = $('brincolinId');
+
+    const botonGuardar = $('guardarRenta');
+    const datos = $('datosBrincolin');
+    const estadoConsulta = $('mensajeDisponibilidad');
+    const electricidad = $('electricidadConfirmada');
+
+    function moneda(valor) {
+        return '$' + Number(valor || 0).toFixed(2);
+    }
+
+    function limpiarSeleccion() {
+        inventarioDisponible = [];
+
+        selector.replaceChildren();
+
+        const opcion = document.createElement('option');
+        opcion.value = '';
+        opcion.textContent = 'Consulta primero un horario';
+
+        selector.appendChild(opcion);
+        selector.disabled = true;
+        botonGuardar.disabled = true;
+
+        datos.hidden = true;
+        electricidad.required = false;
+    }
+
+    async function consultar() {
+        limpiarSeleccion();
+
+        if (
+            !inicio.value ||
+            !fin.value ||
+            fin.value <= inicio.value
+        ) {
+            estadoConsulta.textContent =
+                'Ingresa un inicio y fin válidos.';
+            return;
+        }
+
+        estadoConsulta.textContent =
+            'Consultando disponibilidad...';
+
+        try {
+            const parametros = new URLSearchParams({
+                inicio: inicio.value,
+                fin: fin.value
+            });
+
+            const respuesta = await fetch(
+                '/caja/brincolines/disponibilidad?' +
+                parametros.toString(),
+                {
+                    cache: 'no-store'
+                }
+            );
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok || !resultado.ok) {
+                throw new Error(
+                    resultado.error ||
+                    'No se pudo consultar la disponibilidad.'
+                );
+            }
+
+            inventarioDisponible =
+                resultado.disponibles || [];
+
+            selector.replaceChildren();
+
+            const elegir = document.createElement('option');
+            elegir.value = '';
+            elegir.textContent = 'Seleccionar brincolín';
+
+            selector.appendChild(elegir);
+
+            for (const b of inventarioDisponible) {
+                const opcion = document.createElement('option');
+
+                opcion.value = b.id;
+                opcion.textContent =
+                    `${b.codigo} · ${b.nombre}`;
+
+                selector.appendChild(opcion);
+            }
+
+            selector.disabled =
+                inventarioDisponible.length === 0;
+
+            estadoConsulta.textContent =
+                inventarioDisponible.length
+                    ? `${inventarioDisponible.length} unidad(es) disponible(s).`
+                    : 'No hay brincolines libres para ese horario.';
+
+        } catch (error) {
+            estadoConsulta.textContent =
+                'Error: ' + error.message;
+        }
+    }
+
+    function actualizarSeleccion() {
+        const b = inventarioDisponible.find(
+            item =>
+                Number(item.id) ===
+                Number(selector.value)
+        );
+
+        botonGuardar.disabled = !b;
+
+        if (!b) {
+            datos.hidden = true;
+            electricidad.required = false;
+            return;
+        }
+
+        datos.hidden = false;
+
+        datos.textContent =
+            `${b.codigo} · ${b.nombre}\n` +
+            `Dimensiones: ${b.largo_m} × ` +
+            `${b.ancho_m} × ${b.alto_m} m\n` +
+            `Espacio mínimo: ` +
+            `${b.espacio_minimo_largo_m} × ` +
+            `${b.espacio_minimo_ancho_m} m\n` +
+            `Electricidad: ` +
+            `${Number(b.requiere_electricidad) ? 'Sí' : 'No'}\n` +
+            `Precio: ${moneda(b.precio_renta)}\n` +
+            `Garantía: ${moneda(b.deposito_garantia)}`;
+
+        electricidad.required =
+            Number(b.requiere_electricidad) === 1;
+    }
+
+    inicio.addEventListener(
+        'change',
+        limpiarSeleccion
+    );
+
+    fin.addEventListener(
+        'change',
+        limpiarSeleccion
+    );
+
+    $('consultarBrincolines').addEventListener(
+        'click',
+        consultar
+    );
+
+    selector.addEventListener(
+        'change',
+        actualizarSeleccion
+    );
+
+    $('formRenta').addEventListener(
+        'submit',
+        event => {
+            if (
+                !selector.value ||
+                selector.disabled
+            ) {
+                event.preventDefault();
+
+                alert(
+                    'Consulta y selecciona un brincolín disponible.'
+                );
+
+                return;
+            }
+
+            if (!confirm(
+                '¿Registrar esta renta?\n\n' +
+                'La unidad física quedará apartada. ' +
+                'Los cobros se registrarán después.'
+            )) {
+                event.preventDefault();
+            }
+        }
+    );
+
+    limpiarSeleccion();
+</script>
+
+</body>
+</html>

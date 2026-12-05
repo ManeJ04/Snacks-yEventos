@@ -1,0 +1,1845 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Snacks & More | Ingredientes y Extras</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #263445;
+            --sidebar: #202c3a;
+            --bg: #f4f6f8;
+            --border: #e5ebf0;
+            --gray: #788494;
+            --green: #398261;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--navy);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        /* BARRA LATERAL */
+
+        .navbar-tarsi {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 245px;
+            z-index: 100;
+            background: var(--sidebar);
+            padding: 28px 18px !important;
+            margin: 0 !important;
+            overflow-y: auto;
+            align-items: stretch;
+        }
+
+        .navbar-tarsi .container {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 22px;
+            padding: 0;
+        }
+
+        .navbar-tarsi .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            padding: 0 0 24px;
+            border-bottom: 1px solid #ffffff20;
+            white-space: normal;
+        }
+
+        .navbar-tarsi img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            border-radius: 9px;
+            margin: 0 !important;
+        }
+
+        .navbar-tarsi .navbar-brand span {
+            color: white !important;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .sidebar-label {
+            color: #91a4b7;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 3px 0 8px;
+        }
+
+        .sidebar-menu {
+            display: grid;
+            gap: 7px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px;
+            color: #c8d3de;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .sidebar-menu a:hover {
+            color: white;
+            background: #ffffff10;
+        }
+
+        .sidebar-menu a.active {
+            color: white;
+            background: #ffffff17;
+            border-color: #ffffff16;
+        }
+
+        .sidebar-icon {
+            display: grid;
+            place-items: center;
+            flex: 0 0 27px;
+            width: 27px;
+            height: 27px;
+            background: #ffffff10;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .sidebar-footer {
+            display: grid;
+            gap: 11px;
+            margin-top: auto;
+        }
+
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px;
+            border: 1px solid #ffffff15;
+            border-radius: 9px;
+            background: #ffffff08;
+        }
+
+        .sidebar-avatar {
+            display: grid;
+            place-items: center;
+            flex: 0 0 35px;
+            width: 35px;
+            height: 35px;
+            background: #ffffff18;
+            border-radius: 9px;
+            color: white;
+            font-weight: 750;
+        }
+
+        .sidebar-user strong {
+            display: block;
+            color: white;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .sidebar-user small {
+            color: #aebccc;
+            font-size: 11px;
+        }
+
+        .sidebar-back {
+            display: block;
+            padding: 12px;
+            border: 1px solid #ffffff25;
+            border-radius: 8px;
+            background: #ffffff0b;
+            color: white;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .sidebar-back:hover {
+            background: #354557;
+            color: white;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+
+        main.container {
+            width: calc(100% - 245px);
+            max-width: none;
+            margin: 0 0 0 245px;
+            padding: 32px 30px 55px;
+        }
+
+        .tarsi-text-navy {
+            color: var(--navy) !important;
+        }
+
+        .text-muted {
+            color: var(--gray) !important;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 7px;
+            font-size: 28px;
+            font-weight: 780;
+            letter-spacing: -.6px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            max-width: 660px;
+            color: var(--gray);
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .eyebrow {
+            display: block;
+            margin-bottom: 8px;
+            color: #8795a4;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        /* BOTONES */
+
+        .btn {
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .btn-tarsi-navy {
+            color: white;
+            background: var(--navy);
+            border: 1px solid var(--navy);
+        }
+
+        .btn-tarsi-navy:hover {
+            color: white;
+            background: #41546a;
+            border-color: #41546a;
+        }
+
+        .btn-outline-primary {
+            color: var(--navy);
+            background: white;
+            border-color: #d5e0e9;
+        }
+
+        .btn-outline-primary:hover {
+            color: var(--navy);
+            background: #edf2f6;
+            border-color: #c1d0de;
+        }
+
+        .btn-outline-danger {
+            color: #b45353;
+            border-color: #efcdcd;
+        }
+
+        .btn-outline-danger:hover {
+            color: white;
+            background: #b45353;
+            border-color: #b45353;
+        }
+
+        .btn-main {
+            min-height: 44px;
+            padding: 11px 17px;
+            font-size: 13px;
+        }
+
+        /* INDICADORES */
+
+        .metric-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 19px;
+            height: 100%;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: 0 2px 8px #20304008;
+        }
+
+        .metric-card small {
+            display: block;
+            color: var(--gray);
+            font-size: 11px;
+            font-weight: 650;
+            margin-bottom: 7px;
+        }
+
+        .metric-card strong {
+            display: block;
+            font-size: 27px;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--navy);
+        }
+
+        .metric-icon {
+            display: grid;
+            place-items: center;
+            width: 43px;
+            height: 43px;
+            flex: 0 0 43px;
+            background: #edf2f6;
+            border-radius: 10px;
+            font-size: 21px;
+        }
+
+        /* PANELES */
+
+        .panel-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #20304008;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 21px 23px;
+            border-bottom: 1px solid var(--border);
+            background: #fafbfd;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            color: var(--navy);
+            font-size: 18px;
+            font-weight: 750;
+        }
+
+        .panel-header p {
+            margin: 5px 0 0;
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        .panel-body {
+            padding: 23px;
+        }
+
+        /* CATÁLOGO */
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .ingredient-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: white;
+            overflow: hidden;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .ingredient-card:hover {
+            border-color: #bfccd8;
+            box-shadow: 0 5px 18px #2030400c;
+        }
+
+        .ingredient-card.is-inactive {
+            background: #fcfcfd;
+        }
+
+        .ingredient-top {
+            padding: 19px;
+            border-bottom: 1px solid var(--border);
+            background: #fafbfd;
+        }
+
+        .ingredient-category {
+            display: inline-flex;
+            padding: 6px 9px;
+            margin-bottom: 11px;
+            color: #58718a;
+            background: #eaf0f5;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 750;
+            text-transform: capitalize;
+        }
+
+        .ingredient-top h3 {
+            margin: 0 0 7px;
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 750;
+            overflow-wrap: anywhere;
+        }
+
+        .ingredient-types {
+            min-height: 18px;
+            color: var(--gray);
+            font-size: 11px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .ingredient-body {
+            flex: 1;
+            padding: 17px 19px;
+        }
+
+        .ingredient-prices {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+            margin-bottom: 15px;
+        }
+
+        .price-block {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #f8fafb;
+            min-width: 0;
+        }
+
+        .price-block small {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--gray);
+            font-size: 10px;
+        }
+
+        .price-block strong {
+            display: block;
+            font-size: 15px;
+            font-weight: 780;
+            color: var(--navy);
+            overflow-wrap: anywhere;
+        }
+
+        .ingredient-configuration {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .ingredient-footer {
+            display: flex;
+            gap: 8px;
+            padding: 15px 19px;
+            border-top: 1px solid var(--border);
+            background: #fcfdfe;
+        }
+
+        .ingredient-footer .btn {
+            flex: 1;
+            padding: 10px 7px;
+        }
+
+        .badge {
+            border-radius: 6px;
+            padding: 7px 9px;
+            font-size: 10px;
+            font-weight: 650;
+        }
+
+        /* FORMULARIO DE REGISTRO */
+
+        .form-section {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 19px;
+            background: white;
+            height: 100%;
+        }
+
+        .form-section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 17px;
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        .section-number {
+            display: grid;
+            place-items: center;
+            width: 29px;
+            height: 29px;
+            flex: 0 0 29px;
+            background: #eaf0f5;
+            border-radius: 8px;
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .form-label {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 650;
+            margin-bottom: 7px;
+        }
+
+        .form-control,
+        .form-select {
+            background: #fbfcfd;
+            border: 1px solid #dce3e9;
+            border-radius: 8px;
+            padding: 11px 12px;
+            color: var(--navy);
+            font-size: 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: white;
+            border-color: #829aaf;
+            box-shadow: 0 0 0 3px #829aaf20;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--navy);
+            border-color: var(--navy);
+        }
+
+        .form-text {
+            color: var(--gray);
+            font-size: 11px;
+            line-height: 1.55;
+        }
+
+        .lista-tipos {
+            max-height: 190px;
+            overflow-y: auto;
+            padding: 12px !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 8px !important;
+            background: #f8fafb !important;
+        }
+
+        .grupo-tipos {
+            padding: 7px 0 7px 25px;
+            font-size: 12px;
+        }
+
+        .grupo-tipos[hidden] {
+            display: none !important;
+        }
+
+        .opciones-ingrediente {
+            padding: 17px;
+            background: #f8fafb;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+        }
+
+        .opciones-ingrediente .form-check-label {
+            color: var(--navy);
+            font-size: 12px;
+        }
+
+        .action-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 18px;
+            background: #f7f9fb;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .action-bar small {
+            color: var(--gray);
+            font-size: 11px;
+        }
+
+        /* MODALES */
+
+        .modal-dialog {
+            max-width: 650px;
+        }
+
+        .modal-content {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px #10182830;
+        }
+
+        .modal-header {
+            padding: 19px 23px;
+            background: #fafbfd;
+            border-color: var(--border);
+        }
+
+        .modal-title {
+            color: var(--navy);
+            font-size: 18px;
+            font-weight: 750;
+        }
+
+        .modal-body {
+            padding: 23px;
+        }
+
+        .modal-footer {
+            padding: 18px 23px;
+            border-color: var(--border);
+        }
+
+        .modal-subsection {
+            margin: 19px 0 13px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid var(--border);
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        .alert {
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .empty-state {
+            padding: 48px 20px;
+            text-align: center;
+            border: 1px dashed #ccd6df;
+            border-radius: 10px;
+            color: var(--gray);
+        }
+
+        .empty-state .emoji {
+            display: block;
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        /* DISEÑO RESPONSIVE */
+
+        @media (max-width: 1400px) {
+            .catalog-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 991px) {
+            .navbar-tarsi {
+                position: relative;
+                width: 100%;
+                padding: 16px 18px !important;
+            }
+
+            .navbar-tarsi .container {
+                height: auto;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            .navbar-tarsi .navbar-brand {
+                padding: 0;
+                border: 0;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .sidebar-label {
+                display: none;
+            }
+
+            .sidebar-footer {
+                margin: 0;
+            }
+
+            main.container {
+                width: 100%;
+                margin: 0;
+                padding: 24px 17px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-menu,
+            .sidebar-footer {
+                width: 100%;
+            }
+
+            .panel-body,
+            .panel-header,
+            .modal-body,
+            .modal-header,
+            .modal-footer {
+                padding: 17px;
+            }
+
+            .action-bar .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BARRA LATERAL -->
+
+    <nav class="navbar navbar-expand-lg navbar-tarsi">
+        <div class="container">
+
+            <a href="/" class="navbar-brand">
+                <img src="/img/logo.jpg"
+                     height="50"
+                     alt="Logo">
+
+                <span>
+                    Panel de Administración
+                </span>
+            </a>
+
+            <div>
+                <div class="sidebar-label">
+                    Catálogo y productos
+                </div>
+
+                <div class="sidebar-menu">
+
+                    <a href="/admin/productos">
+                        <span class="sidebar-icon">🍔</span>
+                        Platillos y Bebidas
+                    </a>
+
+                    <a href="/admin/ingredientes" class="active">
+                        <span class="sidebar-icon">🧀</span>
+                        Ingredientes y Extras
+                    </a>
+
+                    <a href="#nuevoIngrediente">
+                        <span class="sidebar-icon">＋</span>
+                        Nuevo ingrediente
+                    </a>
+
+                    <a href="#catalogoIngredientes">
+                        <span class="sidebar-icon">▦</span>
+                        Ver catálogo
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+
+                <div class="sidebar-user">
+                    <div class="sidebar-avatar">A</div>
+
+                    <div>
+                        <strong>
+                            <%= usuario.nombre %>
+                        </strong>
+                        <small>Administrador</small>
+                    </div>
+                </div>
+
+                <a href="/" class="sidebar-back">
+                    Volver al Inicio
+                </a>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="container">
+
+        <header class="page-heading">
+
+            <div>
+                <span class="eyebrow">
+                    Administración / Catálogo
+                </span>
+
+                <h1>Ingredientes y Extras</h1>
+
+                <p>
+                    Administra ingredientes, sabores, aderezos
+                    y extras utilizados en los productos
+                    de Snacks & More.
+                </p>
+            </div>
+
+            <a href="#nuevoIngrediente"
+               class="btn btn-tarsi-navy btn-main">
+                + Registrar ingrediente
+            </a>
+
+        </header>
+
+        <!-- MENSAJES CORREGIDOS -->
+
+        <% if (typeof mensaje !== 'undefined' && mensaje) { %>
+            <div class="alert alert-success mb-4">
+                <%= mensaje %>
+            </div>
+        <% } %>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="alert alert-danger mb-4">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <!-- INDICADORES -->
+
+        <section class="row g-3 mb-4">
+
+            <div class="col-6 col-xl-3">
+                <div class="metric-card">
+                    <div>
+                        <small>Total de ingredientes</small>
+                        <strong>
+                            <%= ingredientes.length %>
+                        </strong>
+                    </div>
+                    <span class="metric-icon">🧀</span>
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+                <div class="metric-card">
+                    <div>
+                        <small>Ingredientes activos</small>
+                        <strong>
+                            <%= ingredientes.filter(i => i.activo).length %>
+                        </strong>
+                    </div>
+                    <span class="metric-icon">✓</span>
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+                <div class="metric-card">
+                    <div>
+                        <small>Disponibles como extra</small>
+                        <strong>
+                            <%= ingredientes.filter(i => i.permite_extra).length %>
+                        </strong>
+                    </div>
+                    <span class="metric-icon">＋</span>
+                </div>
+            </div>
+
+            <div class="col-6 col-xl-3">
+                <div class="metric-card">
+                    <div>
+                        <small>Sabores y aderezos</small>
+                        <strong>
+                            <%= ingredientes.filter(i => i.es_sabor || i.es_aderezo).length %>
+                        </strong>
+                    </div>
+                    <span class="metric-icon">⚙</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CATÁLOGO DE INGREDIENTES -->
+
+        <section id="catalogoIngredientes" class="panel-card mb-4">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Catálogo de Ingredientes</h2>
+
+                    <p>
+                        Consulta precios, tipos compatibles
+                        y configuraciones de cada ingrediente.
+                    </p>
+                </div>
+
+                <span class="badge bg-light text-dark border">
+                    <%= ingredientes.length %> registrados
+                </span>
+
+            </div>
+
+            <div class="panel-body">
+
+                <% if (ingredientes.length === 0) { %>
+
+                    <div class="empty-state">
+
+                        <span class="emoji">🧀</span>
+
+                        <h5 class="tarsi-text-navy fw-bold">
+                            No hay ingredientes registrados
+                        </h5>
+
+                        <p>
+                            Registra tu primer ingrediente
+                            desde el formulario inferior.
+                        </p>
+
+                        <a href="#nuevoIngrediente"
+                           class="btn btn-tarsi-navy">
+                            Registrar ingrediente
+                        </a>
+
+                    </div>
+
+                <% } else { %>
+
+                    <div class="catalog-grid">
+
+                        <% ingredientes.forEach(ing => { %>
+
+                            <% const asignados = tiposProducto.filter(t =>
+                                (tiposPorIngrediente[ing.id] || []).includes(t.id)
+                            ); %>
+
+                            <article class="ingredient-card <%= !ing.activo ? 'is-inactive' : '' %>">
+
+                                <!-- ENCABEZADO DE INGREDIENTE -->
+
+                                <div class="ingredient-top">
+
+                                    <div class="d-flex justify-content-between align-items-start gap-2">
+
+                                        <span class="ingredient-category">
+                                            <%= ing.categoria %>
+                                        </span>
+
+                                        <% if (!ing.activo) { %>
+                                            <span class="badge bg-dark">
+                                                Inactivo
+                                            </span>
+                                        <% } %>
+
+                                    </div>
+
+                                    <h3>
+                                        <%= ing.nombre %>
+                                    </h3>
+
+                                    <div class="ingredient-types">
+                                        <strong>Compatible con:</strong>
+                                        <%= asignados.map(t => t.nombre).join(', ') || 'Sin tipo' %>
+                                    </div>
+
+                                </div>
+
+                                <!-- PRECIOS -->
+
+                                <div class="ingredient-body">
+
+                                    <div class="ingredient-prices">
+
+                                        <div class="price-block">
+                                            <small>Precio base</small>
+                                            <strong>
+                                                $<%= Number(ing.precio_base).toFixed(2) %>
+                                            </strong>
+                                        </div>
+
+                                        <div class="price-block">
+                                            <small>Precio extra</small>
+                                            <strong>
+                                                +$<%= Number(ing.precio_extra).toFixed(2) %>
+                                            </strong>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- CONFIGURACIÓN -->
+
+                                    <div class="ingredient-configuration">
+
+                                        <% if (ing.es_aderezo) { %>
+
+                                            <span class="badge bg-warning text-dark">
+                                                Aderezo
+                                            </span>
+
+                                            <span class="small text-muted">
+                                                Máx. 1
+                                            </span>
+
+                                        <% } else if (ing.es_sabor) { %>
+
+                                            <span class="badge bg-primary">
+                                                Sabor
+                                            </span>
+
+                                        <% } else if (ing.permite_extra) { %>
+
+                                            <span class="badge bg-success">
+                                                Extra
+                                            </span>
+
+                                            <span class="small text-muted">
+                                                Máx. <%= ing.max_extra %>
+                                            </span>
+
+                                        <% } else { %>
+
+                                            <span class="badge bg-secondary">
+                                                Solo receta
+                                            </span>
+
+                                        <% } %>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- ACCIONES -->
+
+                                <div class="ingredient-footer">
+
+                                    <button type="button"
+                                            class="btn btn-tarsi-navy"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#editarIng<%= ing.id %>">
+                                        Editar
+                                    </button>
+
+                                    <a href="/admin/ingredientes/delete/<%= ing.id %>"
+                                       class="btn btn-outline-danger"
+                                       onclick="return confirm('¿Eliminar este ingrediente?')">
+                                        Eliminar
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+                        <% }) %>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+        </section>
+
+        <!-- REGISTRAR NUEVO INGREDIENTE -->
+
+        <section id="nuevoIngrediente" class="panel-card mb-4">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Registrar Nuevo Ingrediente</h2>
+
+                    <p>
+                        Configura su categoría, compatibilidad,
+                        precios y comportamiento dentro del punto de venta.
+                    </p>
+                </div>
+
+                <span class="badge bg-light text-dark border">
+                    Nuevo registro
+                </span>
+
+            </div>
+
+            <div class="panel-body">
+
+                <form action="/admin/ingredientes/add"
+                      method="POST"
+                      class="form-ingrediente">
+
+                    <div class="row g-3">
+
+                        <!-- IDENTIFICACIÓN -->
+
+                        <div class="col-xl-6">
+
+                            <div class="form-section">
+
+                                <h3 class="form-section-title">
+                                    <span class="section-number">01</span>
+                                    Información principal
+                                </h3>
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Nombre del ingrediente
+                                    </label>
+
+                                    <input type="text"
+                                           name="nombre"
+                                           class="form-control"
+                                           maxlength="100"
+                                           placeholder="Ej. Queso Amarillo"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Categoría
+                                    </label>
+
+                                    <select name="categoria"
+                                            class="form-select categoria-ingrediente"
+                                            required>
+
+                                        <option value="">
+                                            Seleccionar...
+                                        </option>
+
+                                        <option value="comida">
+                                            Comida
+                                        </option>
+
+                                        <option value="snack">
+                                            Snack
+                                        </option>
+
+                                        <option value="bebida">
+                                            Bebida
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div>
+
+                                    <label class="form-label fw-semibold">
+                                        Tipos de producto compatibles
+                                    </label>
+
+                                    <div class="lista-tipos">
+
+                                        <% tiposProducto.forEach(tipo => { %>
+
+                                            <label class="form-check grupo-tipos"
+                                                   data-categoria="<%= tipo.categoria %>"
+                                                   hidden>
+
+                                                <input type="checkbox"
+                                                       class="form-check-input"
+                                                       name="tipos_producto"
+                                                       value="<%= tipo.id %>"
+                                                       disabled>
+
+                                                <span class="form-check-label">
+                                                    <%= tipo.nombre %>
+                                                </span>
+
+                                            </label>
+
+                                        <% }) %>
+
+                                    </div>
+
+                                    <div class="form-text mt-2">
+                                        Puedes elegir varios tipos,
+                                        por ejemplo Hamburguesa y Hot Dog.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PRECIOS Y PORCIONES -->
+
+                        <div class="col-xl-6">
+
+                            <div class="form-section">
+
+                                <h3 class="form-section-title">
+                                    <span class="section-number">02</span>
+                                    Precios y porciones
+                                </h3>
+
+                                <div class="row g-3">
+
+                                    <div class="col-sm-6">
+
+                                        <label class="form-label">
+                                            Precio base ($)
+                                        </label>
+
+                                        <input type="number"
+                                               name="precio_base"
+                                               class="form-control"
+                                               min="0"
+                                               step="0.01"
+                                               value="0.00"
+                                               required>
+
+                                    </div>
+
+                                    <div class="col-sm-6">
+
+                                        <label class="form-label">
+                                            Precio extra ($)
+                                        </label>
+
+                                        <input type="number"
+                                               name="precio_extra"
+                                               class="form-control"
+                                               min="0"
+                                               step="0.01"
+                                               value="0.00"
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="mt-3">
+
+                                    <label class="form-label">
+                                        Máximo de porciones
+                                    </label>
+
+                                    <input type="number"
+                                           name="max_extra"
+                                           class="form-control"
+                                           min="1"
+                                           max="20"
+                                           value="20"
+                                           required>
+
+                                    <div class="form-text mt-2">
+                                        También limita la cantidad permitida
+                                        al configurar la receta en Productos.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- OPCIONES -->
+
+                        <div class="col-12">
+
+                            <div class="form-section">
+
+                                <h3 class="form-section-title">
+                                    <span class="section-number">03</span>
+                                    Opciones del ingrediente
+                                </h3>
+
+                                <div class="opciones-ingrediente">
+
+                                    <div class="row g-4">
+
+                                        <div class="col-md-4">
+
+                                            <div class="form-check form-switch">
+
+                                                <input type="checkbox"
+                                                       class="form-check-input permite-extra"
+                                                       name="permite_extra"
+                                                       value="1"
+                                                       id="permiteNuevo"
+                                                       checked>
+
+                                                <label class="form-check-label fw-semibold"
+                                                       for="permiteNuevo">
+                                                    Disponible como extra
+                                                </label>
+
+                                                <div class="form-text mt-1">
+                                                    Desmárcalo para ingredientes
+                                                    que no puedan agregarse
+                                                    como extra.
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-md-4">
+
+                                            <div class="form-check">
+
+                                                <input type="checkbox"
+                                                       class="form-check-input es-sabor"
+                                                       name="es_sabor"
+                                                       value="1"
+                                                       id="saborNuevo">
+
+                                                <label class="form-check-label fw-semibold"
+                                                       for="saborNuevo">
+                                                    Es un sabor
+                                                </label>
+
+                                                <div class="form-text mt-1">
+                                                    Ej. Coca-Cola, BBQ,
+                                                    Mango Habanero.
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-md-4">
+
+                                            <div class="form-check">
+
+                                                <input type="checkbox"
+                                                       class="form-check-input es-aderezo"
+                                                       name="es_aderezo"
+                                                       value="1"
+                                                       id="aderezoNuevo">
+
+                                                <label class="form-check-label fw-semibold"
+                                                       for="aderezoNuevo">
+                                                    Es un aderezo
+                                                </label>
+
+                                                <div class="form-text mt-1">
+                                                    Se muestra debajo de Extras
+                                                    en caja. Solo puede elegirse
+                                                    una vez por producto,
+                                                    con costo adicional.
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- BOTÓN GUARDAR -->
+
+                        <div class="col-12">
+
+                            <div class="action-bar">
+
+                                <div>
+                                    <strong class="d-block mb-1">
+                                        Nuevo ingrediente
+                                    </strong>
+
+                                    <small>
+                                        Verifica los datos antes de registrar.
+                                    </small>
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-tarsi-navy btn-main">
+                                    Guardar Ingrediente
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MODALES DE EDICIÓN -->
+
+    <% ingredientes.forEach(ing => { %>
+
+        <div class="modal fade"
+             id="editarIng<%= ing.id %>"
+             tabindex="-1"
+             aria-hidden="true">
+
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+
+                <div class="modal-content">
+
+                    <!-- ENCABEZADO -->
+
+                    <div class="modal-header">
+
+                        <div>
+
+                            <h5 class="modal-title">
+                                Editar Ingrediente
+                            </h5>
+
+                            <div class="small text-muted mt-1">
+                                <%= ing.nombre %>
+                            </div>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Cerrar">
+                        </button>
+
+                    </div>
+
+                    <!-- FORMULARIO -->
+
+                    <form action="/admin/ingredientes/editar/<%= ing.id %>"
+                          method="POST"
+                          class="form-ingrediente">
+
+                        <div class="modal-body">
+
+                            <div class="modal-subsection mt-0">
+                                Información principal
+                            </div>
+
+                            <div class="row g-3">
+
+                                <!-- NOMBRE -->
+
+                                <div class="col-sm-6">
+
+                                    <label class="form-label">
+                                        Nombre
+                                    </label>
+
+                                    <input type="text"
+                                           name="nombre"
+                                           class="form-control"
+                                           value="<%= ing.nombre %>"
+                                           maxlength="100"
+                                           required>
+
+                                </div>
+
+                                <!-- CATEGORÍA -->
+
+                                <div class="col-sm-6">
+
+                                    <label class="form-label">
+                                        Categoría
+                                    </label>
+
+                                    <select name="categoria"
+                                            class="form-select categoria-ingrediente"
+                                            required>
+
+                                        <option value="comida"
+                                            <%= ing.categoria === 'comida' ? 'selected' : '' %>>
+                                            Comida
+                                        </option>
+
+                                        <option value="snack"
+                                            <%= ing.categoria === 'snack' ? 'selected' : '' %>>
+                                            Snack
+                                        </option>
+
+                                        <option value="bebida"
+                                            <%= ing.categoria === 'bebida' ? 'selected' : '' %>>
+                                            Bebida
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <!-- TIPOS COMPATIBLES -->
+
+                                <div class="col-12">
+
+                                    <label class="form-label fw-semibold">
+                                        Tipos compatibles
+                                    </label>
+
+                                    <div class="lista-tipos">
+
+                                        <% tiposProducto.forEach(tipo => { %>
+
+                                            <label class="form-check grupo-tipos"
+                                                   data-categoria="<%= tipo.categoria %>"
+                                                   hidden>
+
+                                                <input type="checkbox"
+                                                       class="form-check-input"
+                                                       name="tipos_producto"
+                                                       value="<%= tipo.id %>"
+                                                       <%= (tiposPorIngrediente[ing.id] || []).includes(tipo.id) ? 'checked' : '' %>
+                                                       disabled>
+
+                                                <span class="form-check-label">
+                                                    <%= tipo.nombre %>
+                                                </span>
+
+                                            </label>
+
+                                        <% }) %>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- PRECIOS -->
+
+                            <div class="modal-subsection">
+                                Precios y porciones
+                            </div>
+
+                            <div class="row g-3">
+
+                                <div class="col-sm-6">
+
+                                    <label class="form-label">
+                                        Precio base ($)
+                                    </label>
+
+                                    <input type="number"
+                                           name="precio_base"
+                                           class="form-control"
+                                           min="0"
+                                           step="0.01"
+                                           value="<%= ing.precio_base %>"
+                                           required>
+
+                                </div>
+
+                                <div class="col-sm-6">
+
+                                    <label class="form-label">
+                                        Precio extra ($)
+                                    </label>
+
+                                    <input type="number"
+                                           name="precio_extra"
+                                           class="form-control"
+                                           min="0"
+                                           step="0.01"
+                                           value="<%= ing.precio_extra %>"
+                                           required>
+
+                                </div>
+
+                                <div class="col-12">
+
+                                    <label class="form-label">
+                                        Máximo de porciones
+                                    </label>
+
+                                    <input type="number"
+                                           name="max_extra"
+                                           class="form-control"
+                                           min="1"
+                                           max="20"
+                                           value="<%= ing.max_extra %>"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <!-- OPCIONES DE PERSONALIZACIÓN -->
+
+                            <div class="modal-subsection">
+                                Opciones de personalización
+                            </div>
+
+                            <div class="opciones-ingrediente">
+
+                                <!-- EXTRA -->
+
+                                <div class="form-check form-switch mb-3">
+
+                                    <input type="checkbox"
+                                           class="form-check-input permite-extra"
+                                           name="permite_extra"
+                                           value="1"
+                                           id="permite<%= ing.id %>"
+                                           <%= ing.permite_extra ? 'checked' : '' %>>
+
+                                    <label class="form-check-label fw-semibold"
+                                           for="permite<%= ing.id %>">
+                                        Disponible como extra
+                                    </label>
+
+                                </div>
+
+                                <!-- SABOR -->
+
+                                <div class="form-check mb-3">
+
+                                    <input type="checkbox"
+                                           class="form-check-input es-sabor"
+                                           name="es_sabor"
+                                           value="1"
+                                           id="sabor<%= ing.id %>"
+                                           <%= ing.es_sabor ? 'checked' : '' %>>
+
+                                    <label class="form-check-label fw-semibold"
+                                           for="sabor<%= ing.id %>">
+                                        Es un sabor
+                                    </label>
+
+                                </div>
+
+                                <!-- ADEREZO -->
+
+                                <div class="form-check">
+
+                                    <input type="checkbox"
+                                           class="form-check-input es-aderezo"
+                                           name="es_aderezo"
+                                           value="1"
+                                           id="aderezo<%= ing.id %>"
+                                           <%= ing.es_aderezo ? 'checked' : '' %>>
+
+                                    <label class="form-check-label fw-semibold"
+                                           for="aderezo<%= ing.id %>">
+                                        Es un aderezo
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ACCIONES -->
+
+                        <div class="modal-footer">
+
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                    data-bs-dismiss="modal">
+                                Cancelar
+                            </button>
+
+                            <button type="submit"
+                                    class="btn btn-tarsi-navy btn-main">
+                                Guardar Cambios
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    <% }) %>
+
+    <!-- JAVASCRIPT DE INGREDIENTES -->
+
+    <script>
+        document.querySelectorAll('.form-ingrediente').forEach(form => {
+
+            const categoria =
+                form.querySelector('.categoria-ingrediente');
+
+            const listaTipos =
+                form.querySelector('.lista-tipos');
+
+            const extra =
+                form.querySelector('.permite-extra');
+
+            const sabor =
+                form.querySelector('.es-sabor');
+
+            const aderezo =
+                form.querySelector('.es-aderezo');
+
+            const maximo =
+                form.querySelector('[name="max_extra"]');
+
+            // FILTRAR TIPOS DE PRODUCTO
+
+            function filtrarTipos() {
+
+                listaTipos.querySelectorAll('.grupo-tipos')
+                    .forEach(fila => {
+
+                        const coincide =
+                            fila.dataset.categoria === categoria.value;
+
+                        fila.hidden = !coincide;
+
+                        const check =
+                            fila.querySelector('input');
+
+                        check.disabled = !coincide;
+
+                        if (!coincide) {
+                            check.checked = false;
+                        }
+
+                    });
+
+            }
+
+            // CONTROL DE EXTRAS, SABORES Y ADEREZOS
+
+            function actualizarOpciones(origen) {
+
+                if (origen === 'sabor' && sabor.checked) {
+                    aderezo.checked = false;
+                }
+
+                if (origen === 'aderezo' && aderezo.checked) {
+                    sabor.checked = false;
+                }
+
+                const especial =
+                    sabor.checked || aderezo.checked;
+
+                if (especial) {
+                    extra.checked = false;
+                }
+
+                extra.disabled = especial;
+
+                if (aderezo.checked) {
+                    maximo.value = 1;
+                    maximo.disabled = true;
+                } else {
+                    maximo.disabled = false;
+                }
+
+            }
+
+            // EVENTOS
+
+            categoria.addEventListener(
+                'change',
+                filtrarTipos
+            );
+
+            sabor.addEventListener(
+                'change',
+                () => actualizarOpciones('sabor')
+            );
+
+            aderezo.addEventListener(
+                'change',
+                () => actualizarOpciones('aderezo')
+            );
+
+            // VALIDACIÓN ANTES DE GUARDAR
+
+            form.addEventListener('submit', event => {
+
+                const seleccionados =
+                    listaTipos.querySelectorAll(
+                        'input[name="tipos_producto"]:checked'
+                    );
+
+                if (seleccionados.length === 0) {
+
+                    event.preventDefault();
+
+                    alert(
+                        'Selecciona al menos un tipo de producto.'
+                    );
+
+                }
+
+            });
+
+            // INICIALIZACIÓN
+
+            filtrarTipos();
+            actualizarOpciones();
+
+        });
+    </script>
+
+    <!-- BOOTSTRAP -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -79,6 +79,16 @@ function validarDatos(body) {
         body.descripcion || ''
     ).trim();
 
+    const imagen = String(body.imagen ?? '').trim();
+
+    if (imagen.length > 255 ||
+        (imagen && !/^\/img\/brincolines\/[a-zA-Z0-9_-]+\.(png|jpe?g|webp|gif)$/i.test(imagen))) {
+        return {
+            ok: false,
+            error: 'La fotografía debe ser una ruta /img/brincolines/nombre.png (o jpg, jpeg, webp, gif).'
+        };
+    }
+
     const largo = decimalValido(
         body.largo_m,
         4
@@ -199,6 +209,7 @@ function validarDatos(body) {
             nombre,
             tipo,
             descripcion,
+            imagen: imagen || null,
 
             largo_m: largo,
             ancho_m: ancho,
@@ -420,6 +431,7 @@ exports.crearBrincolin = async (req, res) => {
                     deposito_garantia,
 
                     estado_fisico,
+                    imagen,
                     activo
                 )
 
@@ -429,7 +441,7 @@ exports.crearBrincolin = async (req, res) => {
                 ?, ?,
                 ?,
                 ?, ?,
-                ?, 1
+                ?, ?, 1
             )
         `, [
             b.codigo,
@@ -449,7 +461,8 @@ exports.crearBrincolin = async (req, res) => {
             b.precio_renta,
             b.deposito_garantia,
 
-            b.estado_fisico
+            b.estado_fisico,
+            b.imagen
         ]);
 
         return regresar(
@@ -595,7 +608,8 @@ exports.editarBrincolin = async (req, res) => {
                 precio_renta = ?,
                 deposito_garantia = ?,
 
-                estado_fisico = ?
+                estado_fisico = ?,
+                imagen = ?
 
             WHERE id = ?
         `, [
@@ -617,6 +631,7 @@ exports.editarBrincolin = async (req, res) => {
             b.deposito_garantia,
 
             b.estado_fisico,
+            b.imagen,
             id
         ]);
 

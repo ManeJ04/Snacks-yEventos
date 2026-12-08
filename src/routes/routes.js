@@ -30,9 +30,14 @@ const incidenciasBrincolinesController = require(
     '../controllers/incidenciasBrincolinesController'
 );
 
-// NUEVO - SPRINT 6
+// SPRINT 6
 const cajaController = require(
     '../controllers/cajaController'
+);
+
+// PAQUETES DE ALIMENTOS
+const paquetesEventosController = require(
+    '../controllers/paquetesEventosController'
 );
 
 // ==========================================
@@ -59,9 +64,17 @@ router.get('/login', (req, res) => {
     });
 });
 
-router.get('/register', (req, res) => {
-    res.render('register');
-});
+router.get(
+    '/register',
+    authController.isauthenticated,
+    (req, res) => {
+        if (req.usuario?.rol !== 'admin') {
+            return res.status(403).send('Acceso no autorizado');
+        }
+
+        return res.redirect('/users#nuevoEmpleado');
+    }
+);
 
 // ==========================================
 // AUTENTICACIÓN
@@ -69,6 +82,7 @@ router.get('/register', (req, res) => {
 
 router.post(
     '/register',
+    authController.isauthenticated,
     authController.register
 );
 
@@ -104,10 +118,22 @@ router.post(
     authController.updateUser
 );
 
-router.get(
+router.post(
     '/delete-user/:id',
     authController.isauthenticated,
     authController.deleteUser
+);
+
+router.post(
+    '/activate-user/:id',
+    authController.isauthenticated,
+    authController.activateUser
+);
+
+router.post(
+    '/reset-password/:id',
+    authController.isauthenticated,
+    authController.resetPassword
 );
 
 // ==========================================
@@ -298,6 +324,44 @@ router.post(
     eventosController.crearSalon
 );
 
+router.post(
+    '/admin/salones/:id/editar',
+    authController.isauthenticated,
+    eventosController.editarSalon
+);
+
+router.post(
+    '/admin/salones/:id/estado',
+    authController.isauthenticated,
+    eventosController.cambiarEstadoSalon
+);
+
+// ==========================================
+// ADMINISTRACIÓN DE PAQUETES DE ALIMENTOS
+// ==========================================
+
+router.get(
+    '/admin/eventos/paquetes',
+    authController.isauthenticated,
+    paquetesEventosController.getPaquetes
+);
+
+router.post(
+    '/admin/eventos/paquetes/nuevo',
+    authController.isauthenticated,
+    paquetesEventosController.crearPaquete
+);
+
+router.post(
+    '/admin/eventos/paquetes/:id/editar',
+    authController.isauthenticated,
+    paquetesEventosController.editarPaquete
+);
+
+// ==========================================
+// SPRINT 4 - RESERVACIONES
+// ==========================================
+
 router.get(
     '/caja/eventos',
     authController.isauthenticated,
@@ -445,7 +509,7 @@ router.post(
 router.post(
     '/caja/brincolines/rentas/:id/devolver',
     authController.isauthenticated,
-    pagosBrincolinesController.devolverRenta
+    rentasBrincolinesController.devolverRenta
 );
 
 router.post(

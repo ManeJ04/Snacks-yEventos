@@ -1,0 +1,1450 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Snacks & More | Paquetes de alimentos</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --navy: #263445;
+            --sidebar: #202c3a;
+            --bg: #f4f6f8;
+            --border: #e5ebf0;
+            --muted: #788494;
+            --green: #398261;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--navy);
+            font: 14px 'Segoe UI', Arial, sans-serif;
+        }
+
+        /* =================================
+           BARRA LATERAL
+        ================================= */
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 245px;
+            background: var(--sidebar);
+            padding: 27px 18px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #ffffff20;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .brand img {
+            width: 45px;
+            height: 45px;
+            border-radius: 9px;
+            object-fit: contain;
+        }
+
+        .side-label {
+            color: #94a6b8;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .side-menu {
+            display: grid;
+            gap: 7px;
+        }
+
+        .side-menu a {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px;
+            border-radius: 9px;
+            color: #c8d3de;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .side-menu a:hover,
+        .side-menu a.active {
+            background: #ffffff17;
+            color: white;
+        }
+
+        .side-icon {
+            display: grid;
+            place-items: center;
+            width: 29px;
+            height: 29px;
+            flex-shrink: 0;
+            background: #ffffff12;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .side-footer {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .side-user {
+            background: #ffffff0b;
+            border: 1px solid #ffffff15;
+            border-radius: 9px;
+            padding: 14px;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .side-user small {
+            color: #aebccc;
+        }
+
+        .side-back {
+            display: block;
+            color: white;
+            background: #ffffff10;
+            border: 1px solid #ffffff25;
+            border-radius: 8px;
+            text-align: center;
+            padding: 12px;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .side-back:hover {
+            background: #354557;
+            color: white;
+        }
+
+        /* =================================
+           CONTENIDO PRINCIPAL
+        ================================= */
+
+        main {
+            margin-left: 245px;
+            padding: 32px 30px 55px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            font-weight: 780;
+            margin: 7px 0;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .btn-main {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-weight: 650;
+            font-size: 13px;
+        }
+
+        .btn-main:hover {
+            background: #40556d;
+            color: white;
+        }
+
+        .metric-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .metric-card small {
+            color: var(--muted);
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .metric-card strong {
+            font-size: 27px;
+            font-weight: 750;
+        }
+
+        .panel-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .panel-header {
+            padding: 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-header h2 {
+            font-size: 18px;
+            font-weight: 750;
+            margin-bottom: 6px;
+        }
+
+        .panel-header p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .panel-body {
+            padding: 22px;
+        }
+
+        /* =================================
+           TARJETAS DE PAQUETES
+        ================================= */
+
+        .paquetes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .paquete-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            overflow: hidden;
+        }
+
+        .paquete-top {
+            background: #edf2f6;
+            padding: 20px;
+        }
+
+        .paquete-icon {
+            display: grid;
+            place-items: center;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            font-size: 27px;
+        }
+
+        .paquete-top h3 {
+            font-size: 19px;
+            font-weight: 750;
+            margin: 15px 0 5px;
+        }
+
+        .paquete-precio {
+            font-size: 28px;
+            color: var(--green);
+            font-weight: 780;
+        }
+
+        .paquete-descripcion {
+            color: var(--muted);
+            font-size: 12px;
+            overflow-wrap: anywhere;
+            margin: 10px 0;
+        }
+
+        .paquete-body {
+            padding: 20px;
+        }
+
+        .paquete-body h4 {
+            font-size: 13px;
+            font-weight: 750;
+            margin-bottom: 15px;
+        }
+
+        .producto-incluido {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .producto-foto {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .producto-icon {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: #edf2f6;
+            font-size: 20px;
+        }
+
+        .producto-nombre {
+            flex: 1;
+            font-weight: 650;
+            overflow-wrap: anywhere;
+        }
+
+        .cantidad {
+            font-size: 13px;
+            font-weight: 750;
+            color: var(--navy);
+            background: #edf2f6;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .loza {
+            background: #f3f6f8;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 12px;
+            margin-top: 16px;
+        }
+
+        .estado {
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 6px;
+            padding: 6px 9px;
+        }
+
+        .estado-borrador {
+            background: #fff1d5;
+            color: #956b20;
+        }
+
+        .estado-activo {
+            background: #e2f3e9;
+            color: #398261;
+        }
+
+        .estado-inactivo {
+            background: #edf0f3;
+            color: #788494;
+        }
+
+        /* =================================
+           FORMULARIOS
+        ================================= */
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 650;
+            color: var(--navy);
+        }
+
+        .form-control {
+            min-height: 43px;
+            border: 1px solid #dce3e9;
+            border-radius: 8px;
+            background: #fbfcfd;
+            font-size: 13px;
+            color: var(--navy);
+        }
+
+        .form-control:focus {
+            border-color: #829aaf;
+            box-shadow: 0 0 0 3px #829aaf20;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+        }
+
+        .productos-form {
+            display: grid;
+            gap: 10px;
+            margin: 15px 0;
+            max-height: 420px;
+            overflow-y: auto;
+        }
+
+        .producto-opcion {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .producto-info {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .producto-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .producto-info small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .cantidad-input {
+            width: 85px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .detalle-edicion {
+            margin-top: 18px;
+        }
+
+        .detalle-edicion summary {
+            cursor: pointer;
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            padding: 12px;
+            list-style: none;
+            font-weight: 650;
+            font-size: 12px;
+        }
+
+        .detalle-edicion summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .detalle-edicion form {
+            margin-top: 15px;
+        }
+
+        .empty-state {
+            padding: 35px 20px;
+            text-align: center;
+            color: var(--muted);
+            border: 1px dashed #ccd6df;
+            border-radius: 10px;
+        }
+
+        .empty-state h3 {
+            font-size: 17px;
+            font-weight: 750;
+            color: var(--navy);
+        }
+
+        .info-box {
+            background: #f2f6fa;
+            border: 1px solid #dce5ed;
+            padding: 15px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .legacy-item {
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .alert {
+            font-size: 13px;
+            border-radius: 9px;
+        }
+
+        @media (max-width: 1250px) {
+            .paquetes-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 991px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+            }
+
+            .side-menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .side-footer {
+                padding-top: 15px;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 22px 16px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .paquetes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .panel-header,
+            .panel-body {
+                padding: 16px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<%
+    const configurados = paquetes.filter(p =>
+        Number(p.con_alimentos) === 1 &&
+        p.precio_alimentos !== null
+    );
+
+    const anteriores = paquetes.filter(p =>
+        Number(p.con_alimentos) !== 1 ||
+        p.precio_alimentos === null
+    );
+
+    const borradores = configurados.filter(p =>
+        Number(p.activo) === 0
+    );
+
+    const formatoPrecio = valor =>
+        Number(valor || 0).toLocaleString('es-MX', {
+            style: 'currency',
+            currency: 'MXN'
+        });
+%>
+
+<!-- =================================
+     BARRA LATERAL
+================================= -->
+
+<nav class="sidebar">
+
+    <a href="/" class="brand">
+        <img src="/img/logo.jpg" alt="Snacks & More">
+        <span>Administración de paquetes</span>
+    </a>
+
+    <div class="side-label">
+        Gestión de eventos
+    </div>
+
+    <div class="side-menu">
+
+        <a href="/admin/salones">
+            <span class="side-icon">🏠</span>
+            Catálogo de salones
+        </a>
+
+        <a href="#catalogoPaquetes" class="active">
+            <span class="side-icon">🍔</span>
+            Paquetes de alimentos
+        </a>
+
+        <% if (configurados.length < 3) { %>
+            <a href="#nuevoPaquete">
+                <span class="side-icon">＋</span>
+                Nuevo paquete
+            </a>
+        <% } %>
+
+        <a href="/admin/brincolines">
+            <span class="side-icon">🏰</span>
+            Brincolines
+        </a>
+
+        <a href="/admin/productos">
+            <span class="side-icon">🍟</span>
+            Productos
+        </a>
+
+        <a href="/caja/eventos">
+            <span class="side-icon">📅</span>
+            Reservaciones
+        </a>
+
+    </div>
+
+    <div class="side-footer">
+
+        <div class="side-user">
+            <strong><%= usuario.nombre %></strong>
+            <br>
+            <small>Administrador</small>
+        </div>
+
+        <a href="/" class="side-back">
+            Volver al panel
+        </a>
+
+    </div>
+
+</nav>
+
+<main>
+
+    <!-- ENCABEZADO -->
+
+    <header class="page-heading">
+
+        <div>
+            <span class="eyebrow">
+                Administración / Eventos
+            </span>
+
+            <h1>Paquetes de alimentos</h1>
+
+            <p>
+                Configura los productos, cantidades y
+                precios de los paquetes para eventos.
+            </p>
+        </div>
+
+        <% if (configurados.length < 3) { %>
+            <a href="#nuevoPaquete" class="btn btn-main">
+                + Nuevo paquete
+            </a>
+        <% } %>
+
+    </header>
+
+    <!-- MENSAJES -->
+
+    <% if (mensaje) { %>
+        <div class="alert alert-success">
+            <%= mensaje %>
+        </div>
+    <% } %>
+
+    <% if (error) { %>
+        <div class="alert alert-danger">
+            <%= error %>
+        </div>
+    <% } %>
+
+    <!-- INDICADORES -->
+
+    <section class="row g-3 mb-4">
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <small>Paquetes configurados</small>
+                <strong><%= configurados.length %> / 3</strong>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <small>Paquetes activos</small>
+
+                <strong>
+                    <%= configurados.filter(p =>
+                        Number(p.activo) === 1
+                    ).length %>
+                </strong>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <small>Borradores</small>
+                <strong><%= borradores.length %></strong>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="metric-card">
+                <small>Productos disponibles</small>
+                <strong><%= productos.length %></strong>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="info-box mb-4">
+        Los nuevos paquetes permanecerán como borradores
+        hasta habilitar su integración con reservaciones.
+        Su precio será fijo y los ingredientes podrán
+        personalizarse desde caja una vez habilitada
+        esa funcionalidad.
+    </div>
+
+    <!-- =================================
+         CATÁLOGO DE PAQUETES
+    ================================= -->
+
+    <section id="catalogoPaquetes" class="panel-card">
+
+        <div class="panel-header">
+            <h2>Catálogo de paquetes</h2>
+
+            <p>
+                Consulta y modifica el contenido de
+                los tres paquetes de alimentos.
+            </p>
+        </div>
+
+        <div class="panel-body">
+
+            <% if (configurados.length === 0) { %>
+
+                <div class="empty-state">
+
+                    <div class="fs-1 mb-3">🍔</div>
+
+                    <h3>No hay paquetes configurados</h3>
+
+                    <p>
+                        Registra tu primer paquete
+                        utilizando el formulario inferior.
+                    </p>
+
+                    <a href="#nuevoPaquete"
+                       class="btn btn-main">
+
+                        Registrar paquete
+
+                    </a>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="paquetes-grid">
+
+                    <% configurados.forEach(paquete => { %>
+
+                        <article class="paquete-card">
+
+                            <div class="paquete-top">
+
+                                <div class="d-flex justify-content-between align-items-center">
+
+                                    <div class="paquete-icon">
+                                        🍔
+                                    </div>
+
+                                    <% if (Number(paquete.activo) === 1) { %>
+
+                                        <span class="estado estado-activo">
+                                            Activo
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <span class="estado estado-borrador">
+                                            Borrador
+                                        </span>
+
+                                    <% } %>
+
+                                </div>
+
+                                <h3>
+                                    <%= paquete.nombre %>
+                                </h3>
+
+                                <div class="paquete-precio">
+                                    <%= formatoPrecio(paquete.precio_alimentos) %>
+                                </div>
+
+                                <small>Precio fijo del paquete</small>
+
+                                <p class="paquete-descripcion">
+                                    <%= paquete.descripcion || 'Sin descripción' %>
+                                </p>
+
+                            </div>
+
+                            <div class="paquete-body">
+
+                                <h4>Productos incluidos</h4>
+
+                                <% paquete.productos.forEach(producto => { %>
+
+                                    <div class="producto-incluido">
+
+                                        <% if (producto.imagen) { %>
+
+                                            <img
+                                                class="producto-foto"
+                                                src="<%= producto.imagen %>"
+                                                alt="<%= producto.nombre %>"
+                                                loading="lazy"
+                                                onerror="this.hidden = true"
+                                            >
+
+                                        <% } else { %>
+
+                                            <div class="producto-icon">
+                                                🍽️
+                                            </div>
+
+                                        <% } %>
+
+                                        <div class="producto-nombre">
+
+                                            <%= producto.nombre %>
+
+                                            <% if (Number(producto.activo) !== 1) { %>
+
+                                                <small class="d-block text-danger">
+                                                    Producto inactivo
+                                                </small>
+
+                                            <% } %>
+
+                                        </div>
+
+                                        <span class="cantidad">
+                                            x<%= producto.cantidad %>
+                                        </span>
+
+                                    </div>
+
+                                <% }); %>
+
+                                <div class="loza">
+
+                                    <% if (Number(paquete.incluye_loza) === 1) { %>
+
+                                        ✓ Incluye loza
+
+                                    <% } else { %>
+
+                                        No incluye loza
+
+                                    <% } %>
+
+                                </div>
+
+                                <!-- EDITAR PAQUETE -->
+
+                                <% if (Number(paquete.activo) === 0) { %>
+
+                                    <details class="detalle-edicion">
+
+                                        <summary>
+                                            Editar paquete
+                                        </summary>
+
+                                        <form
+                                            method="POST"
+                                            action="/admin/eventos/paquetes/<%= paquete.id %>/editar"
+                                            class="form-paquete"
+                                        >
+
+                                            <div class="mb-3">
+
+                                                <label class="form-label">
+                                                    Nombre
+                                                </label>
+
+                                                <input
+                                                    type="text"
+                                                    name="nombre"
+                                                    class="form-control"
+                                                    value="<%= paquete.nombre %>"
+                                                    maxlength="100"
+                                                    required
+                                                >
+
+                                            </div>
+
+                                            <div class="mb-3">
+
+                                                <label class="form-label">
+                                                    Precio fijo
+                                                </label>
+
+                                                <input
+                                                    type="number"
+                                                    name="precio_alimentos"
+                                                    class="form-control"
+                                                    min="0"
+                                                    max="99999999.99"
+                                                    step="0.01"
+                                                    value="<%= paquete.precio_alimentos %>"
+                                                    required
+                                                >
+
+                                            </div>
+
+                                            <div class="mb-3">
+
+                                                <label class="form-label">
+                                                    Descripción
+                                                </label>
+
+                                                <textarea
+                                                    name="descripcion"
+                                                    class="form-control"
+                                                    rows="3"
+                                                    maxlength="400"
+                                                ><%= paquete.descripcion || '' %></textarea>
+
+                                            </div>
+
+                                            <div class="form-check mb-3">
+
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    name="incluye_loza"
+                                                    value="1"
+                                                    id="loza<%= paquete.id %>"
+                                                    <%= Number(paquete.incluye_loza) === 1 ? 'checked' : '' %>
+                                                >
+
+                                                <label
+                                                    class="form-check-label"
+                                                    for="loza<%= paquete.id %>"
+                                                >
+                                                    Incluye loza
+                                                </label>
+
+                                            </div>
+
+                                            <% if (paquete.productos.some(p =>
+                                                Number(p.activo) !== 1
+                                            )) { %>
+
+                                                <div class="alert alert-warning">
+
+                                                    Los productos inactivos
+                                                    no se incluirán al
+                                                    guardar la edición.
+
+                                                </div>
+
+                                            <% } %>
+
+                                            <h4>Seleccionar productos</h4>
+
+                                            <small class="text-muted">
+                                                Coloca 0 para excluir un producto.
+                                            </small>
+
+                                            <div class="productos-form">
+
+                                                <% productos.forEach(producto => {
+
+                                                    const incluido =
+                                                        paquete.productos.find(p =>
+                                                            Number(p.producto_id) ===
+                                                            Number(producto.id)
+                                                        );
+
+                                                %>
+
+                                                    <div class="producto-opcion">
+
+                                                        <div class="producto-info">
+
+                                                            <strong>
+                                                                <%= producto.nombre %>
+                                                            </strong>
+
+                                                            <small>
+                                                                <%= producto.categoria %>
+                                                            </small>
+
+                                                        </div>
+
+                                                        <input
+                                                            type="hidden"
+                                                            name="producto_id"
+                                                            value="<%= producto.id %>"
+                                                        >
+
+                                                        <input
+                                                            type="number"
+                                                            name="cantidad"
+                                                            class="form-control cantidad-input"
+                                                            min="0"
+                                                            max="10000"
+                                                            step="1"
+                                                            value="<%= incluido ? incluido.cantidad : 0 %>"
+                                                            aria-label="Cantidad de <%= producto.nombre %>"
+                                                            required
+                                                        >
+
+                                                    </div>
+
+                                                <% }); %>
+
+                                            </div>
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-main w-100"
+                                            >
+                                                Guardar cambios
+                                            </button>
+
+                                        </form>
+
+                                    </details>
+
+                                <% } %>
+
+                            </div>
+
+                        </article>
+
+                    <% }); %>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </section>
+
+    <!-- =================================
+         REGISTRAR NUEVO PAQUETE
+    ================================= -->
+
+    <% if (configurados.length < 3) { %>
+
+        <section id="nuevoPaquete" class="panel-card">
+
+            <div class="panel-header">
+
+                <h2>Registrar nuevo paquete</h2>
+
+                <p>
+                    Define el precio y selecciona los
+                    alimentos incluidos.
+                </p>
+
+            </div>
+
+            <div class="panel-body">
+
+                <form
+                    method="POST"
+                    action="/admin/eventos/paquetes/nuevo"
+                    class="form-paquete"
+                >
+
+                    <div class="row g-4">
+
+                        <div class="col-lg-6">
+
+                            <h5 class="mb-3">
+                                Información del paquete
+                            </h5>
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Nombre del paquete
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="nombre"
+                                    class="form-control"
+                                    maxlength="100"
+                                    placeholder="Ej. Paquete básico"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Precio fijo del paquete
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        $
+                                    </span>
+
+                                    <input
+                                        type="number"
+                                        name="precio_alimentos"
+                                        class="form-control"
+                                        placeholder="0.00"
+                                        min="0"
+                                        max="99999999.99"
+                                        step="0.01"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Descripción
+                                </label>
+
+                                <textarea
+                                    name="descripcion"
+                                    class="form-control"
+                                    maxlength="400"
+                                    rows="4"
+                                    placeholder="Descripción del paquete..."
+                                ></textarea>
+
+                            </div>
+
+                            <div class="form-check mb-3">
+
+                                <input
+                                    type="checkbox"
+                                    name="incluye_loza"
+                                    value="1"
+                                    id="nuevaLoza"
+                                    class="form-check-input"
+                                >
+
+                                <label
+                                    for="nuevaLoza"
+                                    class="form-check-label"
+                                >
+                                    Incluye loza
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PRODUCTOS -->
+
+                        <div class="col-lg-6">
+
+                            <h5 class="mb-2">
+                                Productos incluidos
+                            </h5>
+
+                            <small class="text-muted">
+
+                                Escribe cuántas unidades
+                                incluye el paquete.
+                                Deja en 0 los productos
+                                que no deseas agregar.
+
+                            </small>
+
+                            <% if (productos.length === 0) { %>
+
+                                <div class="empty-state mt-3">
+
+                                    No hay productos activos.
+
+                                    <a
+                                        href="/admin/productos"
+                                        class="btn btn-main mt-3"
+                                    >
+                                        Registrar productos
+                                    </a>
+
+                                </div>
+
+                            <% } else { %>
+
+                                <div class="productos-form">
+
+                                    <% productos.forEach(producto => { %>
+
+                                        <div class="producto-opcion">
+
+                                            <% if (producto.imagen) { %>
+
+                                                <img
+                                                    src="<%= producto.imagen %>"
+                                                    alt="<%= producto.nombre %>"
+                                                    class="producto-foto"
+                                                    loading="lazy"
+                                                    onerror="this.hidden = true"
+                                                >
+
+                                            <% } else { %>
+
+                                                <div class="producto-icon">
+                                                    🍽️
+                                                </div>
+
+                                            <% } %>
+
+                                            <div class="producto-info">
+
+                                                <strong>
+                                                    <%= producto.nombre %>
+                                                </strong>
+
+                                                <small>
+
+                                                    <%= producto.categoria %>
+                                                    ·
+                                                    <%= formatoPrecio(producto.precio) %>
+
+                                                </small>
+
+                                            </div>
+
+                                            <input
+                                                type="hidden"
+                                                name="producto_id"
+                                                value="<%= producto.id %>"
+                                            >
+
+                                            <input
+                                                type="number"
+                                                name="cantidad"
+                                                class="form-control cantidad-input"
+                                                min="0"
+                                                max="10000"
+                                                step="1"
+                                                value="0"
+                                                aria-label="Cantidad de <%= producto.nombre %>"
+                                                required
+                                            >
+
+                                        </div>
+
+                                    <% }); %>
+
+                                </div>
+
+                            <% } %>
+
+                        </div>
+
+                    </div>
+
+                    <div class="info-box mt-4">
+
+                        El precio del paquete es independiente
+                        de los precios individuales de los
+                        productos. El paquete se guardará
+                        como borrador.
+
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+
+                        <button
+                            type="submit"
+                            class="btn btn-main"
+                            <%= productos.length === 0 ? 'disabled' : '' %>
+                        >
+                            Guardar paquete
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    <% } else { %>
+
+        <div class="info-box mb-4">
+
+            Ya tienes configurados los tres paquetes
+            de alimentos. Puedes editar los borradores
+            desde el catálogo.
+
+        </div>
+
+    <% } %>
+
+    <!-- =================================
+         PAQUETES ANTERIORES
+    ================================= -->
+
+    <section class="panel-card">
+
+        <div class="panel-header">
+
+            <h2>Paquetes anteriores</h2>
+
+            <p>
+                Se conservan para mantener la
+                compatibilidad con las reservaciones
+                existentes.
+            </p>
+
+        </div>
+
+        <div class="panel-body">
+
+            <% if (anteriores.length === 0) { %>
+
+                <p class="text-muted mb-0">
+                    No hay paquetes anteriores.
+                </p>
+
+            <% } %>
+
+            <% anteriores.forEach(paquete => { %>
+
+                <div class="legacy-item">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <strong>
+                                <%= paquete.nombre %>
+                            </strong>
+
+                            <p class="text-muted mb-0 mt-1">
+
+                                <%= paquete.descripcion || 'Paquete del catálogo anterior' %>
+
+                            </p>
+
+                        </div>
+
+                        <% if (Number(paquete.activo) === 1) { %>
+
+                            <span class="estado estado-activo">
+                                Activo
+                            </span>
+
+                        <% } else { %>
+
+                            <span class="estado estado-inactivo">
+                                Inactivo
+                            </span>
+
+                        <% } %>
+
+                    </div>
+
+                </div>
+
+            <% }); %>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+    document.querySelectorAll('.form-paquete').forEach(form => {
+
+        form.addEventListener('submit', function(event) {
+
+            const cantidades = form.querySelectorAll(
+                'input[name="cantidad"]'
+            );
+
+            let total = 0;
+
+            for (const campo of cantidades) {
+
+                const cantidad = Number(campo.value);
+
+                if (
+                    !Number.isSafeInteger(cantidad) ||
+                    cantidad < 0 ||
+                    cantidad > 10000
+                ) {
+                    event.preventDefault();
+
+                    alert('Revisa las cantidades de los productos.');
+
+                    campo.focus();
+
+                    return;
+                }
+
+                total += cantidad;
+
+            }
+
+            if (total <= 0) {
+
+                event.preventDefault();
+
+                alert(
+                    'Debes agregar al menos un producto al paquete.'
+                );
+
+            }
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

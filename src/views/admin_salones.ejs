@@ -329,6 +329,11 @@ main.container {
     border-color:#b8c8d7;
     box-shadow:0 5px 18px #2030400b;
 }
+.salon-foto {
+    width:100%;
+    height:170px;
+    object-fit:cover;
+}
 .salon-top {
     padding:19px;
     background:#fafbfd;
@@ -603,6 +608,11 @@ textarea.form-control { resize:vertical; }
                     Nuevo salón
                 </a>
 
+                <a href="/admin/eventos/paquetes">
+                    <span class="side-icon">🍔</span>
+                    Paquetes de alimentos
+                </a>
+
                 <a href="/caja/eventos">
                     <span class="side-icon">📅</span>
                     Reservaciones
@@ -725,6 +735,12 @@ textarea.form-control { resize:vertical; }
 
                         <article class="salon-card">
 
+                            <% if (salon.imagen) { %>
+                                <img src="<%= salon.imagen %>"
+                                     alt="Fotografía de <%= salon.nombre %>"
+                                     class="salon-foto" loading="lazy"
+                                     onerror="this.hidden = true">
+                            <% } %>
                             <div class="salon-top">
                                 <div class="salon-top-row">
                                     <span class="salon-icono">🏠</span>
@@ -752,9 +768,9 @@ textarea.form-control { resize:vertical; }
                                     </div>
 
                                     <div class="feature-box">
-                                        <small>Incluye</small>
+                                        <small>Capacidad de brincolines</small>
                                         <strong>
-                                            <%= salon.brincolines_incluidos %>
+                                            Hasta <%= salon.brincolines_incluidos %>
                                             brincolín(es)
                                         </strong>
                                     </div>
@@ -837,17 +853,19 @@ textarea.form-control { resize:vertical; }
                                             </div>
 
                                             <div class="mt-2 mb-2">
-                                                <label class="form-label">Brincolines incluidos</label>
-                                                <select name="brincolines_incluidos" class="form-select">
-                                                    <option value="1"
-                                                        <%= Number(salon.brincolines_incluidos) === 1 ? 'selected' : '' %>>
-                                                        1 brincolín
-                                                    </option>
-                                                    <option value="2"
-                                                        <%= Number(salon.brincolines_incluidos) === 2 ? 'selected' : '' %>>
-                                                        2 brincolines
-                                                    </option>
-                                                </select>
+                                                <label class="form-label">Capacidad máxima de brincolines</label>
+                                                <input type="number" name="brincolines_incluidos"
+                                                       class="form-control" min="0" max="255" step="1"
+                                                       value="<%= salon.brincolines_incluidos %>" required>
+                                                <small class="text-muted">Máximo de unidades que caben en el salón.</small>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Fotografía (ruta)</label>
+                                                <input type="text" name="imagen" class="form-control"
+                                                       maxlength="255" value="<%= salon.imagen || '' %>"
+                                                       placeholder="/img/salones/palacio.png">
+                                                <small class="text-muted">Deja vacío para quitar la fotografía.</small>
                                             </div>
 
                                             <div class="mb-3">
@@ -944,12 +962,11 @@ textarea.form-control { resize:vertical; }
                                 </div>
 
                                 <div class="col-sm-6">
-                                    <label class="form-label">Brincolines incluidos</label>
-                                    <select name="brincolines_incluidos"
-                                            class="form-select" required>
-                                        <option value="1">1 brincolín</option>
-                                        <option value="2">2 brincolines</option>
-                                    </select>
+                                    <label class="form-label">Capacidad máxima de brincolines</label>
+                                    <input type="number" name="brincolines_incluidos"
+                                           class="form-control" min="0" max="255" step="1"
+                                           value="1" required>
+                                    <small class="text-muted">Máximo de unidades que caben en el salón.</small>
                                 </div>
                             </div>
                         </div>
@@ -971,6 +988,13 @@ textarea.form-control { resize:vertical; }
                                        min="0"
                                        step="0.01"
                                        required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Fotografía (ruta)</label>
+                                <input type="text" name="imagen" class="form-control" maxlength="255"
+                                       placeholder="/img/salones/palacio.png">
+                                <small class="text-muted">Ruta de una imagen guardada en la carpeta pública img/salones.</small>
                             </div>
 
                             <div>

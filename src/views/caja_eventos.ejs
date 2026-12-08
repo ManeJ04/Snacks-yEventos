@@ -1,10 +1,9 @@
-
 <!doctype html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Snacks & More | Reservaciones de Eventos</title>
+<title>Snacks & More | Reservaciones</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
@@ -24,127 +23,88 @@ body {
     color:var(--navy);
     font:14px 'Segoe UI',Arial,sans-serif;
 }
-.text-muted,.form-text { color:var(--muted)!important; }
 [hidden] { display:none!important; }
+.text-muted,.form-text { color:var(--muted)!important; }
 
 /* BARRA LATERAL */
 .navbar-tarsi {
     position:fixed;
     inset:0 auto 0 0;
     width:245px;
-    z-index:100;
     background:var(--sidebar);
     padding:27px 18px!important;
     overflow-y:auto;
+    z-index:100;
     align-items:stretch;
 }
 .navbar-tarsi .container {
-    height:100%;
     display:flex;
     flex-direction:column;
     align-items:stretch;
+    height:100%;
     gap:23px;
     padding:0;
 }
-.navbar-tarsi .navbar-brand {
+.navbar-brand {
     display:flex;
     align-items:center;
     gap:11px;
-    padding-bottom:24px;
     margin:0;
+    padding-bottom:24px;
     border-bottom:1px solid #ffffff20;
     white-space:normal;
+    color:white;
 }
-.navbar-tarsi img {
+.navbar-brand img {
     width:45px;
     height:45px;
     object-fit:contain;
     border-radius:9px;
 }
-.navbar-tarsi .navbar-brand span {
-    color:white;
-    font-size:15px;
-    font-weight:700;
-    line-height:1.4;
-}
+.navbar-brand span { font-size:15px; font-weight:700; }
 .side-label {
-    margin-bottom:10px;
     color:#94a6b8;
     font-size:10px;
     font-weight:750;
     letter-spacing:1px;
     text-transform:uppercase;
+    margin-bottom:10px;
 }
-.side-menu { display:grid;gap:7px; }
+.side-menu { display:grid; gap:7px; }
 .side-menu a {
     display:flex;
     align-items:center;
     gap:11px;
     padding:12px;
     color:#c8d3de;
-    border:1px solid transparent;
     border-radius:9px;
     text-decoration:none;
     font-size:12px;
     font-weight:650;
 }
-.side-menu a:hover {
-    background:#ffffff10;
-    color:white;
-}
-.side-menu a.active {
+.side-menu a:hover,.side-menu a.active {
     background:#ffffff17;
-    border-color:#ffffff16;
     color:white;
 }
 .side-icon {
     display:grid;
     place-items:center;
-    flex:0 0 29px;
     width:29px;
     height:29px;
+    flex:0 0 29px;
     background:#ffffff12;
     border-radius:8px;
-    font-size:16px;
 }
-.side-footer {
-    display:grid;
-    gap:12px;
-    margin-top:auto;
-}
+.side-footer { margin-top:auto; display:grid; gap:12px; }
 .side-user {
-    display:flex;
-    align-items:center;
-    gap:10px;
     padding:13px;
-    color:#d6e0e9;
+    color:white;
     background:#ffffff0b;
     border:1px solid #ffffff15;
     border-radius:9px;
 }
-.side-avatar {
-    display:grid;
-    place-items:center;
-    flex:0 0 35px;
-    width:35px;
-    height:35px;
-    background:#ffffff18;
-    border-radius:9px;
-    color:white;
-    font-weight:750;
-}
-.side-user strong {
-    display:block;
-    color:white;
-    font-size:12px;
-    overflow-wrap:anywhere;
-}
-.side-user small {
-    color:#aebccc;
-    font-size:11px;
-}
+.side-user small { color:#aebccc; }
 .side-back {
-    display:block;
     padding:12px;
     color:white;
     background:#ffffff10;
@@ -153,9 +113,7 @@ body {
     text-align:center;
     text-decoration:none;
     font-size:12px;
-    font-weight:650;
 }
-.side-back:hover { background:#354557;color:white; }
 
 /* CONTENIDO */
 main.container {
@@ -172,104 +130,52 @@ main.container {
     gap:15px;
     margin-bottom:25px;
 }
-.page-heading h1 {
-    margin:0 0 7px;
-    font-size:27px;
-    font-weight:780;
-    letter-spacing:-.5px;
-}
-.page-heading p {
-    margin:0;
-    color:var(--muted);
-    font-size:13px;
-}
+.page-heading h1 { font-size:27px; font-weight:780; margin:0 0 7px; }
+.page-heading p { margin:0; color:var(--muted); }
 .eyebrow {
     display:block;
-    margin-bottom:8px;
-    color:#8998a8;
+    color:var(--muted);
     font-size:10px;
     font-weight:750;
-    letter-spacing:1.1px;
+    letter-spacing:1px;
     text-transform:uppercase;
+    margin-bottom:8px;
 }
+.btn { border-radius:8px; font-size:12px; font-weight:650; }
+.btn-tarsi { background:var(--navy); color:white; border:1px solid var(--navy); }
+.btn-tarsi:hover { background:#41546a; color:white; }
+.btn-main { min-height:43px; padding:11px 17px; }
+.btn-outline-primary { color:var(--navy); border-color:#dce3e9; }
+.btn-outline-primary:hover { background:#edf2f6; color:var(--navy); }
 
-/* BOTONES */
-.btn {
-    border-radius:8px;
-    font-size:12px;
-    font-weight:650;
-}
-.btn-tarsi {
-    background:var(--navy);
-    border:1px solid var(--navy);
-    color:white;
-}
-.btn-tarsi:hover {
-    background:#41546a;
-    border-color:#41546a;
-    color:white;
-}
-.btn-outline-primary {
-    background:white;
-    border-color:#dce3e9;
-    color:var(--navy);
-}
-.btn-outline-primary:hover {
-    background:#edf2f6;
-    border-color:#c6d1dc;
-    color:var(--navy);
-}
-.btn-main {
-    min-height:43px;
-    padding:11px 17px;
-    font-size:13px;
-}
-
-/* INDICADORES */
-.metric-card {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    height:100%;
-    padding:19px;
+/* PANELES */
+.metric-card,.panel-card,.form-section {
     background:white;
     border:1px solid var(--border);
     border-radius:11px;
-    box-shadow:0 2px 8px #20304008;
 }
-.metric-card small {
-    display:block;
-    margin-bottom:7px;
-    color:var(--muted);
-    font-size:11px;
-    font-weight:650;
+.metric-card {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:19px;
+    height:100%;
 }
-.metric-card strong {
-    display:block;
-    color:var(--navy);
-    font-size:27px;
-    font-weight:800;
-    line-height:1;
-}
+.metric-card small { display:block; color:var(--muted); margin-bottom:7px; }
+.metric-card strong { font-size:27px; font-weight:800; }
 .metric-icon {
     display:grid;
     place-items:center;
-    flex:0 0 43px;
     width:43px;
     height:43px;
     background:#edf2f6;
     border-radius:10px;
     font-size:20px;
 }
-
-/* PANELES */
 .panel-card {
-    background:white;
-    border:1px solid var(--border);
-    border-radius:12px;
-    box-shadow:0 2px 8px #20304008;
     overflow:hidden;
+    margin-bottom:24px;
+    box-shadow:0 2px 8px #20304008;
 }
 .panel-header {
     display:flex;
@@ -281,16 +187,8 @@ main.container {
     background:#fafbfd;
     border-bottom:1px solid var(--border);
 }
-.panel-header h2 {
-    margin:0;
-    font-size:18px;
-    font-weight:750;
-}
-.panel-header p {
-    margin:5px 0 0;
-    color:var(--muted);
-    font-size:12px;
-}
+.panel-header h2 { margin:0; font-size:18px; font-weight:750; }
+.panel-header p { margin:5px 0 0; color:var(--muted); font-size:12px; }
 .panel-body { padding:23px; }
 
 /* DISPONIBILIDAD */
@@ -298,81 +196,44 @@ main.container {
     display:grid;
     grid-template-columns:280px minmax(0,1fr);
     gap:20px;
-    align-items:start;
 }
-.consulta-form {
+.consulta-form,.consulta-resultados,.conditions-box,.action-bar {
     padding:17px;
     background:#f8fafb;
     border:1px solid var(--border);
     border-radius:9px;
 }
-.consulta-resultados {
-    min-height:130px;
-    padding:17px;
-    border:1px solid var(--border);
-    border-radius:9px;
-    background:#fbfcfd;
-    font-size:12px;
-    line-height:1.6;
-}
-.ocupacion-item {
-    margin-bottom:9px;
+.consulta-resultados { min-height:130px; font-size:12px; }
+.ocupacion-item,.ocupacion-libre {
     padding:12px;
-    background:#fff8ee;
-    border:1px solid #f0dec1;
+    margin-bottom:9px;
     border-radius:8px;
-    color:#80602f;
-    font-size:12px;
 }
-.ocupacion-libre {
-    padding:13px;
-    background:#edf7f0;
-    border:1px solid #d3e7da;
-    border-radius:8px;
-    color:#397a57;
-    font-size:12px;
-}
+.ocupacion-item { background:#fff8ee; color:#80602f; }
+.ocupacion-libre { background:#edf7f0; color:var(--green); }
 
-/* FORMULARIO */
-.form-section {
-    height:100%;
-    padding:19px;
-    border:1px solid var(--border);
-    border-radius:10px;
-    background:white;
-}
+/* FORMULARIOS */
+.form-section { padding:19px; height:100%; }
 .form-section h3 {
     display:flex;
     align-items:center;
     gap:10px;
-    margin:0 0 17px;
     font-size:14px;
     font-weight:750;
+    margin-bottom:17px;
 }
 .step-num {
     display:grid;
     place-items:center;
-    flex:0 0 29px;
     width:29px;
     height:29px;
     background:#eaf0f5;
     border-radius:8px;
     font-size:11px;
-    font-weight:800;
 }
-.form-label {
-    margin-bottom:7px;
-    font-size:12px;
-    font-weight:650;
-    color:var(--navy);
-}
-.campo-requerido::after {
-    content:" *";
-    color:#b45353;
-}
+.form-label { font-size:12px; font-weight:650; }
 .form-control,.form-select {
     min-height:43px;
-    padding:11px 12px;
     background:#fbfcfd;
     border:1px solid #dce3e9;
     border-radius:8px;
@@ -380,170 +241,180 @@ main.container {
     font-size:13px;
 }
 .form-control:focus,.form-select:focus {
-    background:white;
     border-color:#829aaf;
     box-shadow:0 0 0 3px #829aaf20;
 }
-.form-check-input:checked {
-    background-color:var(--navy);
-    border-color:var(--navy);
-}
-.form-check-label { font-size:12px; }
-.form-text { font-size:11px;line-height:1.6; }
-textarea.form-control { resize:vertical; }
-.conditions-box {
-    padding:17px;
-    background:#f8fafb;
-    border:1px solid var(--border);
-    border-radius:9px;
-}
-.resumen-precio {
-    padding:20px;
-    background:#edf2f6;
-    border:1px solid #dce6ee;
-    border-radius:10px;
-}
-.resumen-precio h3 {
-    margin:0 0 17px;
-    font-size:15px;
-    font-weight:750;
-}
-.resumen-precio .linea {
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-    margin:11px 0;
-    font-size:12px;
-}
-.resumen-precio .total {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:10px;
-    padding-top:16px;
-    border-top:1px solid #cfdae5;
-    font-size:13px;
-    font-weight:750;
-}
-#precioTotalTexto {
-    color:var(--navy);
-    font-size:25px;
-    font-weight:800;
-}
+.form-control[readonly] { background:#edf2f6; font-weight:750; }
+.form-check-input:checked { background-color:var(--navy); border-color:var(--navy); }
+.form-text { font-size:11px; }
 .action-bar {
     display:flex;
     justify-content:space-between;
     align-items:center;
     flex-wrap:wrap;
     gap:15px;
-    padding:18px;
-    background:#f7f9fb;
-    border:1px solid var(--border);
-    border-radius:9px;
-}
-.action-bar small {
-    color:var(--muted);
-    font-size:11px;
-    line-height:1.6;
 }
 
-/* CATÁLOGO DE RESERVACIONES */
-.reservaciones-lista { display:grid;gap:13px; }
+/* FOTOGRAFÍAS Y ALIMENTOS */
+.salon-preview {
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    border-radius:10px;
+}
+.paquete-resumen,.resumen-precio {
+    background:#edf2f6;
+    border:1px solid #dce6ee;
+    border-radius:10px;
+    padding:17px;
+}
+.producto-paquete {
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:17px;
+    margin-bottom:15px;
+}
+.producto-encabezado {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:15px;
+}
+.producto-imagen {
+    width:65px;
+    height:65px;
+    object-fit:cover;
+    border-radius:8px;
+}
+.producto-titulo { flex:1; }
+.producto-titulo h4 { font-size:16px; font-weight:750; margin:0 0 5px; }
+.grupo-alimentos {
+    padding:14px;
+    background:#f8fafb;
+    border:1px solid var(--border);
+    border-radius:9px;
+    margin-bottom:12px;
+}
+.grupo-cantidad { max-width:120px; }
+.ingredientes-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:8px;
+    margin-top:10px;
+}
+.ingrediente-opcion {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:10px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    font-size:12px;
+}
+.ingrediente-fijo { background:#eef5f0; }
+.ingrediente-fijo small { display:block; color:var(--green); }
+.cantidad-estado { font-size:12px; font-weight:700; }
+
+/* BRINCOLINES */
+.brincolines-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+    gap:15px;
+}
+.brincolin-card {
+    position:relative;
+    display:block;
+    background:white;
+    border:2px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:.2s;
+}
+.brincolin-card:hover { border-color:#91a3b3; }
+.brincolin-card.seleccionado {
+    border-color:var(--green);
+    background:#f0f8f2;
+}
+.brincolin-card.bloqueado { opacity:.55; cursor:not-allowed; }
+.brincolin-foto {
+    width:100%;
+    height:145px;
+    object-fit:cover;
+    background:#edf2f6;
+}
+.sin-foto {
+    display:grid;
+    place-items:center;
+    height:145px;
+    background:#edf2f6;
+    font-size:36px;
+}
+.brincolin-info { padding:14px; }
+.brincolin-info h4 { font-size:15px; font-weight:750; margin:0 0 6px; }
+.brincolin-info small { display:block; color:var(--muted); }
+.brincolin-check {
+    position:absolute;
+    top:10px;
+    right:10px;
+    width:21px;
+    height:21px;
+}
+.brincolin-contador {
+    padding:10px 14px;
+    background:#edf2f6;
+    border-radius:8px;
+    font-weight:700;
+    font-size:12px;
+}
+
+/* PRESUPUESTO */
+.resumen-precio h3 { font-size:15px; font-weight:750; }
+.linea,.total {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin:12px 0;
+}
+.total { border-top:1px solid #cfdae5; padding-top:15px; }
+#precioTotalTexto { font-size:25px; font-weight:800; }
+
+/* RESERVACIONES */
+.reservaciones-lista { display:grid; gap:13px; }
 .reserva-card {
     display:grid;
-    grid-template-columns:minmax(0,1.4fr) minmax(160px,1fr) 170px;
+    grid-template-columns:1.4fr 1fr 170px;
     align-items:center;
     gap:17px;
     padding:19px;
     border:1px solid var(--border);
     border-radius:10px;
-    background:white;
 }
-.reserva-card:hover {
-    border-color:#b8c8d7;
-    background:#fcfdfe;
-}
-.reserva-card h3 {
-    margin:0 0 7px;
-    font-size:15px;
-    font-weight:750;
-}
-.reserva-info {
-    display:grid;
-    gap:5px;
-    color:var(--muted);
-    font-size:12px;
-    overflow-wrap:anywhere;
-}
+.reserva-card h3 { font-size:15px; font-weight:750; }
+.reserva-info,.reserva-fecha,.reserva-actions { display:grid; gap:7px; }
+.reserva-info,.reserva-fecha { font-size:12px; }
+.reserva-info { color:var(--muted); overflow-wrap:anywhere; }
 .reserva-info strong { color:var(--navy); }
-.reserva-fecha {
-    display:grid;
-    gap:7px;
-    font-size:12px;
-}
-.reserva-fecha small {
-    color:var(--muted);
-    font-size:10px;
-}
-.reserva-actions {
-    display:grid;
-    gap:8px;
-}
+.reserva-fecha small { color:var(--muted); font-size:10px; }
 .reserva-actions .btn { padding:10px; }
-.badge {
-    padding:7px 10px;
-    border-radius:6px;
-    font-size:10px;
-    font-weight:650;
-}
-.alert { border-radius:9px;font-size:12px; }
 
-/* RESPONSIVE */
 @media(max-width:1250px) {
-    .reserva-card {
-        grid-template-columns:1fr 170px;
-    }
-    .reserva-fecha { grid-column:1; }
-    .reserva-actions { grid-column:2;grid-row:1 / span 2; }
+    .reserva-card { grid-template-columns:1fr 170px; }
+    .reserva-actions { grid-column:2; grid-row:1 / span 2; }
 }
 @media(max-width:991px) {
-    .navbar-tarsi {
-        position:relative;
-        width:100%;
-        padding:16px 18px!important;
-    }
-    .navbar-tarsi .container {
-        height:auto;
-        flex-direction:row;
-        align-items:center;
-        flex-wrap:wrap;
-    }
-    .navbar-tarsi .navbar-brand {
-        padding:0;
-        border:0;
-    }
-    .side-menu { display:flex;flex-wrap:wrap; }
-    .side-label { display:none; }
-    .side-footer { margin:0; }
-    main.container {
-        width:100%;
-        margin:0;
-        padding:24px 17px!important;
-    }
+    .navbar-tarsi { position:relative; width:100%; }
+    .navbar-tarsi .container { height:auto; }
+    .side-menu { display:flex; flex-wrap:wrap; }
+    main.container { width:100%; margin:0; padding:24px 17px!important; }
 }
 @media(max-width:650px) {
-    .page-heading h1 { font-size:23px; }
-    .side-menu,.side-footer { width:100%; }
-    .consulta-panel { grid-template-columns:1fr; }
+    .consulta-panel,.reserva-card { grid-template-columns:1fr; }
+    .reserva-actions { grid-column:auto; grid-row:auto; grid-template-columns:1fr 1fr; }
     .panel-header,.panel-body { padding:17px; }
-    .reserva-card { grid-template-columns:1fr; }
-    .reserva-fecha,.reserva-actions {
-        grid-column:auto;
-        grid-row:auto;
-    }
-    .reserva-actions { grid-template-columns:1fr 1fr; }
-    .action-bar .btn { width:100%; }
 }
 </style>
 </head>
@@ -562,21 +433,24 @@ textarea.form-control { resize:vertical; }
             <div class="side-label">Gestión de eventos</div>
             <div class="side-menu">
                 <a href="#reservacionesRegistradas" class="active">
-                    <span class="side-icon">▦</span>
-                    Reservaciones
+                    <span class="side-icon">▦</span> Reservaciones
                 </a>
                 <a href="#nuevaReservacion">
-                    <span class="side-icon">＋</span>
-                    Nueva reservación
+                    <span class="side-icon">＋</span> Nueva reservación
                 </a>
                 <a href="#panelDisponibilidad">
-                    <span class="side-icon">📅</span>
-                    Disponibilidad
+                    <span class="side-icon">📅</span> Disponibilidad
                 </a>
+
                 <% if (usuario.rol === 'admin') { %>
                     <a href="/admin/salones">
-                        <span class="side-icon">🏠</span>
-                        Administración de salones
+                        <span class="side-icon">🏠</span> Administración de salones
+                    </a>
+                    <a href="/admin/eventos/paquetes">
+                        <span class="side-icon">🍔</span> Paquetes de alimentos
+                    </a>
+                    <a href="/admin/brincolines">
+                        <span class="side-icon">🏰</span> Brincolines
                     </a>
                 <% } %>
             </div>
@@ -584,13 +458,8 @@ textarea.form-control { resize:vertical; }
 
         <div class="side-footer">
             <div class="side-user">
-                <div class="side-avatar">
-                    <%= usuario.nombre.charAt(0).toUpperCase() %>
-                </div>
-                <div>
-                    <strong><%= usuario.nombre %></strong>
-                    <small><%= usuario.rol %></small>
-                </div>
+                <strong><%= usuario.nombre %></strong><br>
+                <small><%= usuario.rol %></small>
             </div>
             <a href="/" class="side-back">Volver al panel</a>
         </div>
@@ -599,127 +468,83 @@ textarea.form-control { resize:vertical; }
 
 <main class="container">
 
-    <!-- ENCABEZADO -->
     <header class="page-heading">
         <div>
             <span class="eyebrow">Operaciones / Eventos</span>
             <h1>Gestión de Reservaciones</h1>
-            <p>Registra eventos, consulta disponibilidad y administra pagos y seguimiento.</p>
+            <p>Registra eventos, consulta disponibilidad y administra pagos.</p>
         </div>
         <a href="#nuevaReservacion" class="btn btn-tarsi btn-main">
             + Nueva Reservación
         </a>
     </header>
 
-    <!-- MENSAJES -->
-    <% if (typeof mensaje !== 'undefined' && mensaje) { %>
-        <div class="alert alert-success mb-4"><%= mensaje %></div>
+    <% if (mensaje) { %>
+        <div class="alert alert-success"><%= mensaje %></div>
     <% } %>
-    <% if (typeof error !== 'undefined' && error) { %>
-        <div class="alert alert-danger mb-4"><%= error %></div>
+    <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
     <% } %>
 
     <!-- INDICADORES -->
     <section class="row g-3 mb-4">
-        <div class="col-6 col-xl-3">
-            <div class="metric-card">
-                <div>
-                    <small>Total de reservaciones</small>
-                    <strong><%= reservaciones.length %></strong>
+        <% [
+            ['Total de reservaciones',reservaciones.length,'📋'],
+            ['Pendientes',reservaciones.filter(r => r.estado === 'pendiente').length,'📅'],
+            ['Confirmadas',reservaciones.filter(r => r.estado === 'confirmada').length,'✓'],
+            ['En curso',reservaciones.filter(r => r.estado === 'en_curso').length,'⚙']
+        ].forEach(m => { %>
+            <div class="col-6 col-xl-3">
+                <div class="metric-card">
+                    <div>
+                        <small><%= m[0] %></small>
+                        <strong><%= m[1] %></strong>
+                    </div>
+                    <span class="metric-icon"><%= m[2] %></span>
                 </div>
-                <span class="metric-icon">📋</span>
             </div>
-        </div>
-        <div class="col-6 col-xl-3">
-            <div class="metric-card">
-                <div>
-                    <small>Pendientes</small>
-                    <strong>
-                        <%= reservaciones.filter(r => r.estado === 'pendiente').length %>
-                    </strong>
-                </div>
-                <span class="metric-icon">📅</span>
-            </div>
-        </div>
-        <div class="col-6 col-xl-3">
-            <div class="metric-card">
-                <div>
-                    <small>Confirmadas</small>
-                    <strong>
-                        <%= reservaciones.filter(r => r.estado === 'confirmada').length %>
-                    </strong>
-                </div>
-                <span class="metric-icon">✓</span>
-            </div>
-        </div>
-        <div class="col-6 col-xl-3">
-            <div class="metric-card">
-                <div>
-                    <small>En curso</small>
-                    <strong>
-                        <%= reservaciones.filter(r => r.estado === 'en_curso').length %>
-                    </strong>
-                </div>
-                <span class="metric-icon">⚙</span>
-            </div>
-        </div>
+        <% }); %>
     </section>
 
-    <!-- CONSULTA DE DISPONIBILIDAD -->
-    <section id="panelDisponibilidad" class="panel-card mb-4">
+    <!-- DISPONIBILIDAD -->
+    <section id="panelDisponibilidad" class="panel-card">
         <div class="panel-header">
             <div>
                 <h2>Consultar disponibilidad</h2>
-                <p>Selecciona un salón en el formulario y consulta los horarios ocupados.</p>
+                <p>Consulta los horarios ocupados del salón seleccionado.</p>
             </div>
-            <span class="badge bg-light text-dark border">
-                Consulta de horarios
-            </span>
         </div>
-
         <div class="panel-body">
             <div class="consulta-panel">
                 <div class="consulta-form">
-                    <label for="fechaConsulta" class="form-label">
-                        Fecha a consultar
-                    </label>
-                    <input type="date"
-                           id="fechaConsulta"
-                           class="form-control mb-3">
-
-                    <button type="button"
-                            id="consultarDisponibilidad"
-                            class="btn btn-tarsi btn-main w-100">
-                        Consultar Horarios
+                    <label for="fechaConsulta" class="form-label">Fecha a consultar</label>
+                    <input type="date" id="fechaConsulta" class="form-control mb-3">
+                    <button type="button" id="consultarDisponibilidad"
+                        class="btn btn-tarsi btn-main w-100">
+                        Consultar horarios
                     </button>
                 </div>
-
-                <div id="resultadoDisponibilidad"
-                     role="status"
-                     class="consulta-resultados">
-                    <p class="text-muted mb-0">
-                        Selecciona un salón en «Nueva reservación» y una fecha
-                        para consultar sus horarios.
-                    </p>
+                <div id="resultadoDisponibilidad" class="consulta-resultados" role="status">
+                    Selecciona un salón y una fecha.
                 </div>
             </div>
         </div>
     </section>
 
     <!-- NUEVA RESERVACIÓN -->
-    <section id="nuevaReservacion" class="panel-card mb-4">
+    <section id="nuevaReservacion" class="panel-card">
         <div class="panel-header">
             <div>
                 <h2>Registrar Nueva Reservación</h2>
-                <p>Completa el salón, horario, cliente, responsable y condiciones del evento.</p>
+                <p>Completa los datos del cliente y los servicios contratados.</p>
             </div>
-            <span class="badge bg-light text-dark border">Nuevo registro</span>
         </div>
 
         <div class="panel-body">
-            <form action="/caja/eventos/reservar"
-                  method="POST"
-                  id="formReservacion">
+            <form action="/caja/eventos/reservar" method="POST" id="formReservacion">
+
+                <input type="hidden" name="personalizacion_alimentos"
+                    id="personalizacionAlimentos" value="[]">
 
                 <div class="row g-3">
 
@@ -727,61 +552,49 @@ textarea.form-control { resize:vertical; }
                     <div class="col-lg-6">
                         <div class="form-section">
                             <h3><span class="step-num">01</span> Salón y paquete</h3>
-
                             <div class="row g-3">
                                 <div class="col-sm-6">
-                                    <label for="salonId" class="form-label campo-requerido">
-                                        Salón
-                                    </label>
-                                    <select name="salon_id"
-                                            id="salonId"
-                                            class="form-select"
-                                            required>
+                                    <label class="form-label" for="salonId">Salón *</label>
+                                    <select name="salon_id" id="salonId" class="form-select" required>
                                         <option value="">Seleccionar...</option>
-                                        <% salones.forEach(salon => { %>
-                                            <option value="<%= salon.id %>"
-                                                    data-capacidad="<%= salon.capacidad_maxima %>"
-                                                    data-precio="<%= salon.precio_renta %>"
-                                                    data-brincolines="<%= salon.brincolines_incluidos %>">
-                                                <%= salon.nombre %> (<%= salon.tamano %>)
+                                        <% salones.forEach(s => { %>
+                                            <option value="<%= s.id %>"
+                                                data-capacidad="<%= s.capacidad_maxima %>"
+                                                data-precio="<%= s.precio_renta %>"
+                                                data-brincolines="<%= s.brincolines_incluidos %>"
+                                                data-imagen="<%= s.imagen || '' %>">
+                                                <%= s.nombre %> (<%= s.tamano %>)
                                             </option>
-                                        <% }) %>
+                                        <% }); %>
                                     </select>
-                                    <div id="infoSalon" class="form-text mt-2">
-                                        Selecciona un salón.
-                                    </div>
+                                    <div id="infoSalon" class="form-text"></div>
                                 </div>
 
                                 <div class="col-sm-6">
-                                    <label for="paqueteId" class="form-label campo-requerido">
-                                        Paquete
-                                    </label>
-                                    <select name="paquete_id"
-                                            id="paqueteId"
-                                            class="form-select"
-                                            required>
+                                    <label class="form-label" for="paqueteId">Paquete *</label>
+                                    <select name="paquete_id" id="paqueteId" class="form-select" required>
                                         <option value="">Seleccionar...</option>
-                                        <% paquetes.forEach(paquete => { %>
-                                            <option value="<%= paquete.id %>"
-                                                    data-alimentos="<%= paquete.con_alimentos %>"
-                                                    data-loza="<%= paquete.incluye_loza %>">
-                                                <%= paquete.nombre %>
+                                        <% paquetes.forEach(p => { %>
+                                            <option value="<%= p.id %>"
+                                                data-alimentos="<%= p.con_alimentos %>"
+                                                data-loza="<%= p.incluye_loza %>"
+                                                data-precio="<%= p.precio_alimentos || 0 %>"
+                                                data-productos="<%= JSON.stringify(p.productos || []) %>">
+                                                <%= p.nombre %>
                                             </option>
-                                        <% }) %>
+                                        <% }); %>
                                     </select>
                                 </div>
 
                                 <div class="col-sm-6">
-                                    <label for="cantidadPersonas" class="form-label campo-requerido">
-                                        Número de asistentes
-                                    </label>
-                                    <input type="number"
-                                           name="cantidad_personas"
-                                           id="cantidadPersonas"
-                                           class="form-control"
-                                           min="1"
-                                           step="1"
-                                           required>
+                                    <label class="form-label" for="cantidadPersonas">Número de asistentes *</label>
+                                    <input type="number" name="cantidad_personas" id="cantidadPersonas"
+                                        class="form-control" min="1" step="1" required>
+                                </div>
+
+                                <div class="col-12">
+                                    <img id="imagenSalon" class="salon-preview"
+                                        alt="Fotografía del salón" hidden>
                                 </div>
                             </div>
                         </div>
@@ -791,196 +604,152 @@ textarea.form-control { resize:vertical; }
                     <div class="col-lg-6">
                         <div class="form-section">
                             <h3><span class="step-num">02</span> Fecha y horario</h3>
-
                             <div class="row g-3">
                                 <div class="col-sm-6">
-                                    <label for="inicio" class="form-label campo-requerido">
-                                        Inicio del evento
-                                    </label>
-                                    <input type="datetime-local"
-                                           name="inicio"
-                                           id="inicio"
-                                           class="form-control"
-                                           required>
+                                    <label class="form-label" for="inicio">Inicio del evento *</label>
+                                    <input type="datetime-local" name="inicio" id="inicio"
+                                        class="form-control" required>
                                 </div>
-
                                 <div class="col-sm-6">
-                                    <label for="fin" class="form-label campo-requerido">
-                                        Final del evento
-                                    </label>
-                                    <input type="datetime-local"
-                                           name="fin"
-                                           id="fin"
-                                           class="form-control"
-                                           required>
+                                    <label class="form-label" for="fin">Final del evento *</label>
+                                    <input type="datetime-local" name="fin" id="fin"
+                                        class="form-control" required>
                                 </div>
                             </div>
-
-                            <p class="form-text mt-3 mb-0">
-                                No se permiten reservaciones del mismo salón
-                                con horarios cruzados.
+                            <p class="form-text mt-3">
+                                No se permiten reservaciones del mismo salón con horarios cruzados.
                             </p>
+                        </div>
+                    </div>
+
+                    <!-- NUEVO: SELECCIONAR BRINCOLINES -->
+                    <div class="col-12">
+                        <div class="form-section">
+                            <h3><span class="step-num">03</span> Brincolines del evento</h3>
+
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                <div>
+                                    <strong>Selecciona los brincolines disponibles</strong>
+                                    <div class="form-text">
+                                        Puedes elegir ninguno o hasta el máximo permitido por el salón.
+                                    </div>
+                                </div>
+                                <span id="contadorBrincolines" class="brincolin-contador">
+                                    0 seleccionados
+                                </span>
+                            </div>
+
+                            <div id="mensajeBrincolines" class="alert alert-light border" role="status">
+                                Selecciona el salón y el horario del evento.
+                            </div>
+
+                            <div id="listaBrincolines" class="brincolines-grid"></div>
+
+                            <button type="button" id="actualizarBrincolines"
+                                class="btn btn-outline-primary mt-3">
+                                Actualizar disponibilidad
+                            </button>
                         </div>
                     </div>
 
                     <!-- CLIENTE -->
                     <div class="col-lg-6">
                         <div class="form-section">
-                            <h3><span class="step-num">03</span> Datos del cliente</h3>
-
+                            <h3><span class="step-num">04</span> Datos del cliente</h3>
                             <div class="row g-3">
                                 <div class="col-sm-7">
-                                    <label for="clienteNombre" class="form-label campo-requerido">
-                                        Nombre completo
-                                    </label>
-                                    <input type="text"
-                                           name="cliente_nombre"
-                                           id="clienteNombre"
-                                           class="form-control"
-                                           maxlength="120"
-                                           required>
+                                    <label class="form-label" for="clienteNombre">Nombre completo *</label>
+                                    <input type="text" name="cliente_nombre" id="clienteNombre"
+                                        class="form-control" maxlength="120" required>
                                 </div>
-
                                 <div class="col-sm-5">
-                                    <label for="clienteTelefono" class="form-label campo-requerido">
-                                        Teléfono
-                                    </label>
-                                    <input type="tel"
-                                           name="cliente_telefono"
-                                           id="clienteTelefono"
-                                           class="form-control"
-                                           maxlength="25"
-                                           required>
+                                    <label class="form-label" for="clienteTelefono">Teléfono *</label>
+                                    <input type="tel" name="cliente_telefono" id="clienteTelefono"
+                                        class="form-control" maxlength="25" required>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- ADULTO RESPONSABLE -->
+                    <!-- RESPONSABLE -->
                     <div class="col-lg-6">
                         <div class="form-section">
-                            <h3><span class="step-num">04</span> Adulto responsable</h3>
-
-                            <p class="small text-muted">
-                                Debe tener al menos 18 años y estar presente
-                                al abrir el salón.
-                            </p>
-
+                            <h3><span class="step-num">05</span> Adulto responsable</h3>
+                            <p class="form-text">Debe ser mayor de edad y estar presente al abrir el salón.</p>
                             <div class="row g-3">
                                 <div class="col-sm-7">
-                                    <label for="responsableNombre" class="form-label campo-requerido">
-                                        Nombre completo
-                                    </label>
-                                    <input type="text"
-                                           name="responsable_nombre"
-                                           id="responsableNombre"
-                                           class="form-control"
-                                           maxlength="120"
-                                           required>
+                                    <label class="form-label" for="responsableNombre">Nombre completo *</label>
+                                    <input type="text" name="responsable_nombre" id="responsableNombre"
+                                        class="form-control" maxlength="120" required>
                                 </div>
-
                                 <div class="col-sm-5">
-                                    <label for="responsableTelefono" class="form-label campo-requerido">
-                                        Teléfono
-                                    </label>
-                                    <input type="tel"
-                                           name="responsable_telefono"
-                                           id="responsableTelefono"
-                                           class="form-control"
-                                           maxlength="25"
-                                           required>
+                                    <label class="form-label" for="responsableTelefono">Teléfono *</label>
+                                    <input type="tel" name="responsable_telefono" id="responsableTelefono"
+                                        class="form-control" maxlength="25" required>
                                 </div>
-
                                 <div class="col-sm-6">
-                                    <label for="fechaNacimiento" class="form-label campo-requerido">
-                                        Fecha de nacimiento
-                                    </label>
-                                    <input type="date"
-                                           name="responsable_fecha_nacimiento"
-                                           id="fechaNacimiento"
-                                           class="form-control"
-                                           required>
+                                    <label class="form-label" for="fechaNacimiento">Fecha de nacimiento *</label>
+                                    <input type="date" name="responsable_fecha_nacimiento"
+                                        id="fechaNacimiento" class="form-control" required>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- ALIMENTOS -->
-                    <div class="col-lg-6" id="seccionAlimentos" hidden>
+                    <div class="col-12" id="seccionAlimentos" hidden>
                         <div class="form-section">
-                            <h3><span class="step-num">05</span> Servicio de alimentos</h3>
+                            <h3><span class="step-num">06</span> Servicio de alimentos</h3>
 
-                            <p class="small text-muted">
-                                Estos datos son necesarios cuando
-                                el paquete incluye alimentos.
-                            </p>
+                            <div class="paquete-resumen mb-3">
+                                <strong id="nombrePaquete"></strong>
+                                <div id="infoPaquete" class="form-text"></div>
+                            </div>
 
-                            <div class="row g-3">
+                            <div class="row g-3 mb-4">
                                 <div class="col-sm-6">
-                                    <label for="precioAlimentos" class="form-label campo-requerido">
-                                        Precio de alimentos ($)
-                                    </label>
-                                    <input type="number"
-                                           name="precio_alimentos"
-                                           id="precioAlimentos"
-                                           class="form-control"
-                                           min="0.01"
-                                           step="0.01"
-                                           placeholder="Ej. 1500.00"
-                                           disabled>
+                                    <label class="form-label" for="precioAlimentos">Precio fijo del paquete</label>
+                                    <input type="number" id="precioAlimentos" class="form-control" readonly>
                                 </div>
-
                                 <div class="col-sm-6">
-                                    <label for="horaAlimentos" class="form-label campo-requerido">
-                                        Hora de entrega
-                                    </label>
-                                    <input type="datetime-local"
-                                           name="hora_entrega_alimentos"
-                                           id="horaAlimentos"
-                                           class="form-control"
-                                           disabled>
+                                    <label class="form-label" for="horaAlimentos">Hora programada de entrega *</label>
+                                    <input type="datetime-local" name="hora_entrega_alimentos"
+                                        id="horaAlimentos" class="form-control" disabled>
                                 </div>
                             </div>
+
+                            <h5>Personalizar alimentos</h5>
+                            <p class="form-text">
+                                Divide los productos en grupos o personaliza todas las unidades.
+                                Los ingredientes obligatorios no se pueden retirar.
+                            </p>
+                            <div id="contenedorProductos"></div>
                         </div>
                     </div>
 
                     <!-- CONDICIONES -->
-                    <div class="col-lg-6">
+                    <div class="col-12">
                         <div class="form-section">
-                            <h3><span class="step-num">06</span> Reglamento y condiciones</h3>
-
+                            <h3><span class="step-num">07</span> Reglamento y condiciones</h3>
                             <div class="conditions-box">
-                                <p class="small text-muted mb-3">
+                                <p class="small text-muted">
                                     No se permiten proveedores externos.
                                     Debe respetarse la capacidad máxima del salón.
-                                    La devolución de la garantía depende
-                                    de la inspección final.
+                                    La devolución de la garantía depende de la inspección final.
                                 </p>
-
                                 <div class="form-check">
-                                    <input type="checkbox"
-                                           name="reglamento_aceptado"
-                                           id="reglamento"
-                                           value="1"
-                                           class="form-check-input"
-                                           required>
+                                    <input type="checkbox" name="reglamento_aceptado"
+                                        id="reglamento" value="1" class="form-check-input" required>
                                     <label for="reglamento" class="form-check-label">
-                                        El cliente acepta el reglamento
-                                        y las condiciones de contratación.
+                                        El cliente acepta el reglamento y las condiciones.
                                     </label>
                                 </div>
                             </div>
-
                             <div class="mt-3">
-                                <label for="observaciones" class="form-label">
-                                    Observaciones
-                                </label>
-                                <textarea name="observaciones"
-                                          id="observaciones"
-                                          class="form-control"
-                                          rows="3"
-                                          maxlength="2000"
-                                          placeholder="Indicaciones adicionales"></textarea>
+                                <label class="form-label" for="observaciones">Observaciones</label>
+                                <textarea name="observaciones" id="observaciones" rows="3"
+                                    maxlength="2000" class="form-control"
+                                    placeholder="Indicaciones adicionales"></textarea>
                             </div>
                         </div>
                     </div>
@@ -989,46 +758,38 @@ textarea.form-control { resize:vertical; }
                     <div class="col-12">
                         <div class="resumen-precio">
                             <h3>Resumen del presupuesto</h3>
-
                             <div class="linea">
                                 <span>Renta del salón</span>
                                 <strong id="precioRentaTexto">$0.00</strong>
                             </div>
-
+                            <div class="linea">
+                                <span>Brincolines seleccionados</span>
+                                <strong id="brincolinesResumen">Ninguno</strong>
+                            </div>
                             <div class="linea">
                                 <span>Alimentos</span>
                                 <strong id="precioAlimentosTexto">$0.00</strong>
                             </div>
-
                             <div class="total">
                                 <strong>Total acordado</strong>
                                 <strong id="precioTotalTexto">$0.00</strong>
                             </div>
-
-                            <p class="small text-muted mt-3 mb-0">
-                                La reservación quedará pendiente.
-                                Los pagos, depósitos y confirmación
-                                se gestionan por separado.
+                            <p class="form-text mb-0">
+                                Los brincolines seleccionados forman parte de la renta del salón.
+                                Los pagos y el depósito de garantía se gestionan por separado.
                             </p>
                         </div>
                     </div>
 
-                    <!-- GUARDAR -->
                     <div class="col-12">
                         <div class="action-bar">
                             <div>
-                                <strong class="d-block mb-1">
-                                    Nueva reservación
-                                </strong>
-                                <small>
-                                    Revisa los datos antes de registrar el evento.
-                                </small>
+                                <strong>Nueva reservación</strong>
+                                <div class="form-text">Revisa los datos antes de registrar.</div>
                             </div>
-
-                            <button type="submit"
-                                    id="guardarReservacion"
-                                    class="btn btn-tarsi btn-main fw-bold"
-                                    <%= salones.length === 0 || paquetes.length === 0 ? 'disabled' : '' %>>
+                            <button type="submit" id="guardarReservacion"
+                                class="btn btn-tarsi btn-main"
+                                <%= !salones.length || !paquetes.length ? 'disabled' : '' %>>
                                 Registrar Reservación
                             </button>
                         </div>
@@ -1044,340 +805,598 @@ textarea.form-control { resize:vertical; }
         <div class="panel-header">
             <div>
                 <h2>Reservaciones Registradas</h2>
-                <p>Consulta eventos, pagos y seguimiento de cada reservación.</p>
+                <p>Consulta pagos y seguimiento de cada evento.</p>
             </div>
-
             <span class="badge bg-light text-dark border">
                 <%= reservaciones.length %> reservaciones
             </span>
         </div>
 
         <div class="panel-body">
-            <% if (reservaciones.length === 0) { %>
-                <div class="alert alert-info mb-0">
-                    Todavía no hay reservaciones.
-                </div>
+            <% if (!reservaciones.length) { %>
+                <div class="alert alert-info">Todavía no hay reservaciones.</div>
             <% } else { %>
                 <div class="reservaciones-lista">
                     <% reservaciones.forEach(r => { %>
                         <article class="reserva-card">
-
                             <div>
                                 <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
-                                    <h3 class="mb-0">
-                                        Reservación #<%= r.id %>
-                                    </h3>
-
-                                    <span class="badge <%= r.estado === 'cancelada'
-                                        ? 'bg-danger'
-                                        : r.estado === 'pendiente'
-                                            ? 'bg-warning text-dark'
-                                            : r.estado === 'confirmada'
-                                                ? 'bg-success'
-                                                : r.estado === 'en_curso'
-                                                    ? 'bg-primary'
-                                                    : 'bg-secondary' %>">
+                                    <h3 class="mb-0">Reservación #<%= r.id %></h3>
+                                    <span class="badge <%= ({
+                                        pendiente:'bg-warning text-dark',
+                                        confirmada:'bg-success',
+                                        en_curso:'bg-primary',
+                                        cancelada:'bg-danger'
+                                    })[r.estado] || 'bg-secondary' %>">
                                         <%= r.estado %>
                                     </span>
                                 </div>
-
                                 <div class="reserva-info">
                                     <span><strong>Salón:</strong> <%= r.salon_nombre %></span>
                                     <span><strong>Cliente:</strong> <%= r.cliente_nombre %></span>
-                                    <span><strong>Asistentes:</strong> <%= r.cantidad_personas %> personas</span>
+                                    <span><strong>Asistentes:</strong> <%= r.cantidad_personas %></span>
+                                    <span><strong>Paquete:</strong> <%= r.paquete_nombre %></span>
+                                    <span><strong>Total:</strong> $<%= Number(r.precio_total).toFixed(2) %></span>
                                 </div>
                             </div>
-
                             <div class="reserva-fecha">
-                                <small>INICIO DEL EVENTO</small>
+                                <small>INICIO</small>
                                 <strong><%= r.inicio_texto %></strong>
+                                <small>FINAL</small>
+                                <strong><%= r.fin_texto %></strong>
                             </div>
-
                             <div class="reserva-actions">
                                 <a href="/caja/eventos/<%= r.id %>/pagos"
-                                   class="btn btn-outline-primary">
-                                    Pagos
-                                </a>
+                                    class="btn btn-outline-primary">Pagos</a>
                                 <a href="/eventos/<%= r.id %>/control"
-                                   class="btn btn-tarsi">
-                                    Control
-                                </a>
+                                    class="btn btn-tarsi">Control</a>
                             </div>
-
                         </article>
-                    <% }) %>
+                    <% }); %>
                 </div>
-
-                <p class="small text-muted mt-3 mb-0">
-                    Mostrando hasta 100 reservaciones recientes.
-                </p>
+                <p class="form-text mt-3">Mostrando hasta 100 reservaciones recientes.</p>
             <% } %>
         </div>
     </section>
-
 </main>
 
-<!-- JAVASCRIPT DE RESERVACIONES -->
 <script>
-    const $ = id => document.getElementById(id);
+const $ = id => document.getElementById(id);
+const salon = $('salonId'), paquete = $('paqueteId');
+const personas = $('cantidadPersonas'), inicio = $('inicio'), fin = $('fin');
+const hora = $('horaAlimentos'), contenedor = $('contenedorProductos');
 
-    const salon = $('salonId');
-    const paquete = $('paqueteId');
-    const personas = $('cantidadPersonas');
+let productos = [], grupos = [], consultaActual = 0;
+let consultaBrincolines = 0, brincolinesConsultados = false;
 
-    const inicio = $('inicio');
-    const fin = $('fin');
+const moneda = n => Number(n || 0).toLocaleString('es-MX', {
+    style:'currency', currency:'MXN'
+});
 
-    const seccionAlimentos = $('seccionAlimentos');
-    const precioAlimentos = $('precioAlimentos');
-    const horaAlimentos = $('horaAlimentos');
+const escapar = v => String(v ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+})[c]);
 
-    function moneda(valor) {
-        return '$' + Number(valor || 0).toFixed(2);
+const datosSalon = () => salon.selectedOptions[0]?.dataset || {};
+const datosPaquete = () => paquete.selectedOptions[0]?.dataset || {};
+const tieneAlimentos = () => datosPaquete().alimentos === '1';
+const maximoBrincolines = () => Number(datosSalon().brincolines || 0);
+
+const seleccionados = () => [
+    ...document.querySelectorAll('input[name="brincolines_ids"]:checked')
+];
+
+// PRECIOS
+function actualizarPrecios() {
+    const renta = Number(datosSalon().precio || 0);
+    const alimentos = tieneAlimentos() ? Number(datosPaquete().precio || 0) : 0;
+    $('precioRentaTexto').textContent = moneda(renta);
+    $('precioAlimentosTexto').textContent = moneda(alimentos);
+    $('precioTotalTexto').textContent = moneda(renta + alimentos);
+}
+
+// SALÓN
+function actualizarSalon() {
+    const d = datosSalon();
+
+    $('infoSalon').textContent = salon.value
+        ? `Capacidad: ${d.capacidad} personas · Hasta ${d.brincolines} brincolines`
+        : 'Selecciona un salón.';
+
+    personas.max = d.capacidad || '';
+
+    const imagen = $('imagenSalon');
+    imagen.hidden = !d.imagen;
+
+    if (d.imagen) imagen.src = d.imagen;
+    else imagen.removeAttribute('src');
+
+    actualizarPrecios();
+}
+
+$('imagenSalon').onerror = function() { this.hidden = true; };
+
+// BRINCOLINES
+function actualizarSeleccionBrincolines() {
+    const cantidad = seleccionados().length;
+    const maximo = maximoBrincolines();
+
+    $('contadorBrincolines').textContent = `${cantidad} / ${maximo} seleccionados`;
+
+    $('brincolinesResumen').textContent = cantidad
+        ? `${cantidad} incluido(s) en la renta`
+        : 'Ninguno';
+
+    document.querySelectorAll('input[name="brincolines_ids"]').forEach(check => {
+        check.disabled = !check.checked && cantidad >= maximo;
+        const tarjeta = check.closest('.brincolin-card');
+
+        tarjeta.classList.toggle('seleccionado', check.checked);
+        tarjeta.classList.toggle('bloqueado', check.disabled);
+    });
+}
+
+async function cargarBrincolines() {
+    const consulta = ++consultaBrincolines;
+    const lista = $('listaBrincolines');
+    const mensaje = $('mensajeBrincolines');
+    const maximo = maximoBrincolines();
+
+    brincolinesConsultados = false;
+    lista.replaceChildren();
+    mensaje.hidden = false;
+    mensaje.className = 'alert alert-light border';
+    actualizarSeleccionBrincolines();
+
+    if (!salon.value) {
+        mensaje.textContent = 'Selecciona primero un salón.';
+        return;
     }
 
-    function opcionSalon() {
-        return salon.selectedOptions[0];
+    if (maximo === 0) {
+        mensaje.textContent = 'Este salón no admite brincolines.';
+        brincolinesConsultados = true;
+        return;
     }
 
-    function tieneAlimentos() {
-        return paquete.selectedOptions[0]
-            ?.dataset.alimentos === '1';
+    if (!inicio.value || !fin.value || fin.value <= inicio.value) {
+        mensaje.textContent = 'Selecciona el horario completo del evento.';
+        return;
     }
 
-    // INFORMACIÓN DEL SALÓN
-    function actualizarSalon() {
-        const opcion = opcionSalon();
+    mensaje.textContent = 'Consultando brincolines disponibles...';
 
-        const capacidad = Number(
-            opcion?.dataset.capacidad || 0
-        );
+    try {
+        const params = new URLSearchParams({
+            inicio:inicio.value,
+            fin:fin.value
+        });
 
-        const brincolines = Number(
-            opcion?.dataset.brincolines || 0
-        );
+        const respuesta = await fetch('/caja/brincolines/disponibilidad?' + params, {
+            cache:'no-store'
+        });
 
-        $('infoSalon').textContent = capacidad
-            ? `Capacidad: ${capacidad} personas · ` +
-              `${brincolines} brincolín(es) incluido(s)`
-            : 'Selecciona un salón.';
+        const datos = await respuesta.json();
 
-        personas.max = capacidad || '';
+        if (consulta !== consultaBrincolines) return;
 
-        actualizarPrecios();
-    }
-
-    // PAQUETE CON O SIN ALIMENTOS
-    function actualizarPaquete() {
-        const conAlimentos = tieneAlimentos();
-
-        seccionAlimentos.hidden = !conAlimentos;
-
-        precioAlimentos.disabled = !conAlimentos;
-        horaAlimentos.disabled = !conAlimentos;
-
-        precioAlimentos.required = conAlimentos;
-        horaAlimentos.required = conAlimentos;
-
-        if (!conAlimentos) {
-            precioAlimentos.value = '';
-            horaAlimentos.value = '';
+        if (!respuesta.ok || !datos.ok || !Array.isArray(datos.disponibles)) {
+            throw new Error(datos.error || 'No se pudo consultar el inventario.');
         }
 
-        actualizarPrecios();
-    }
+        brincolinesConsultados = true;
 
-    // PRESUPUESTO
-    function actualizarPrecios() {
-        const precioSalon = Number(
-            opcionSalon()?.dataset.precio || 0
-        );
-
-        const alimentos = tieneAlimentos()
-            ? Number(precioAlimentos.value || 0)
-            : 0;
-
-        $('precioRentaTexto').textContent =
-            moneda(precioSalon);
-
-        $('precioAlimentosTexto').textContent =
-            moneda(alimentos);
-
-        $('precioTotalTexto').textContent =
-            moneda(precioSalon + alimentos);
-    }
-
-    // CONSULTAR DISPONIBILIDAD
-    async function consultarDisponibilidad() {
-        const salonId = salon.value;
-        const fecha = $('fechaConsulta').value;
-        const resultado = $('resultadoDisponibilidad');
-
-        if (!salonId || !fecha) {
-            resultado.textContent =
-                'Selecciona primero un salón y una fecha.';
+        if (!datos.disponibles.length) {
+            mensaje.textContent = 'No hay brincolines disponibles para ese horario. Puedes reservar sin brincolines.';
             return;
         }
 
-        resultado.textContent =
-            'Consultando reservaciones...';
+        mensaje.textContent = `Hay ${datos.disponibles.length} brincolín(es) disponibles. Puedes elegir hasta ${maximo}.`;
 
-        try {
-            const parametros = new URLSearchParams({
-                salon_id: salonId,
-                fecha
-            });
+        lista.innerHTML = datos.disponibles.map(b => `
+            <label class="brincolin-card">
+                <input type="checkbox" name="brincolines_ids"
+                    value="${Number(b.id)}"
+                    class="form-check-input brincolin-check"
+                    aria-label="Seleccionar ${escapar(b.nombre)}">
 
-            const respuesta = await fetch(
-                '/caja/eventos/disponibilidad?' +
-                parametros.toString(),
-                { cache: 'no-store' }
-            );
+                ${b.imagen ? `
+                    <img class="brincolin-foto"
+                        src="${escapar(b.imagen)}"
+                        alt="${escapar(b.nombre)}"
+                        onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                    <div class="sin-foto" hidden>🏰</div>
+                ` : '<div class="sin-foto">🏰</div>'}
 
-            const datos = await respuesta.json();
+                <div class="brincolin-info">
+                    <h4>${escapar(b.nombre)}</h4>
+                    <small>Código: ${escapar(b.codigo)}</small>
+                    <small>Tamaño: ${escapar(b.tipo)}</small>
+                    <small>${escapar(b.largo_m)} × ${escapar(b.ancho_m)} m</small>
+                    <span class="badge bg-success mt-2">Disponible</span>
+                </div>
+            </label>
+        `).join('');
 
-            if (!respuesta.ok || !datos.ok) {
-                throw new Error(
-                    datos.error ||
-                    'No se pudo consultar la disponibilidad.'
-                );
+        actualizarSeleccionBrincolines();
+
+    } catch (error) {
+        if (consulta !== consultaBrincolines) return;
+
+        brincolinesConsultados = false;
+        mensaje.className = 'alert alert-danger';
+        mensaje.textContent = error.message;
+    }
+}
+
+$('listaBrincolines').addEventListener('change', e => {
+    if (e.target.name !== 'brincolines_ids') return;
+
+    if (seleccionados().length > maximoBrincolines()) {
+        e.target.checked = false;
+        alert('Ya alcanzaste el máximo de brincolines.');
+    }
+
+    actualizarSeleccionBrincolines();
+});
+
+$('actualizarBrincolines').addEventListener('click', () => {
+    if (seleccionados().length &&
+        !confirm('Se limpiará la selección para consultar nuevamente. ¿Continuar?')) return;
+
+    cargarBrincolines();
+});
+
+// PAQUETE
+function actualizarPaquete() {
+    const activo = tieneAlimentos(), d = datosPaquete();
+
+    $('seccionAlimentos').hidden = !activo;
+    hora.disabled = !activo;
+    hora.required = activo;
+    productos = [];
+    grupos = [];
+
+    if (activo) {
+        try { productos = JSON.parse(d.productos || '[]'); }
+        catch { productos = []; }
+
+        $('nombrePaquete').textContent = paquete.selectedOptions[0].textContent.trim();
+        $('precioAlimentos').value = Number(d.precio || 0).toFixed(2);
+
+        const unidades = productos.reduce((s,p) => s + Number(p.cantidad),0);
+
+        $('infoPaquete').textContent =
+            `${unidades} unidades · ${d.loza === '1' ? 'Incluye loza' : 'No incluye loza'}`;
+
+        grupos = productos.map(p => [{
+            cantidad:Number(p.cantidad), quitados:[], sabores:[]
+        }]);
+    } else {
+        hora.value = '';
+        $('precioAlimentos').value = '';
+    }
+
+    pintarProductos();
+    actualizarPrecios();
+}
+
+// PERSONALIZACIÓN
+function sincronizar() {
+    $('personalizacionAlimentos').value = JSON.stringify(
+        productos.flatMap((p,i) => grupos[i].map(g => ({
+            producto_id:Number(p.id),
+            cantidad:Number(g.cantidad),
+            quitados:g.quitados,
+            sabores:g.sabores
+        })))
+    );
+}
+
+function actualizarCantidad(i) {
+    const total = grupos[i].reduce((s,g) => s + Number(g.cantidad || 0),0);
+    const contratado = Number(productos[i].cantidad);
+    const estado = $(`estado-${i}`);
+
+    estado.textContent = `${total} de ${contratado} unidades`;
+    estado.className = `cantidad-estado ${total === contratado ? 'text-success' : 'text-danger'}`;
+    sincronizar();
+}
+
+function pintarProductos() {
+    contenedor.innerHTML = productos.map((p,i) => `
+        <article class="producto-paquete" data-producto="${i}">
+            <div class="producto-encabezado">
+                ${p.imagen ? `<img src="${escapar(p.imagen)}"
+                    class="producto-imagen" alt="${escapar(p.nombre)}"
+                    onerror="this.hidden=true">` : ''}
+                <div class="producto-titulo">
+                    <h4>${escapar(p.nombre)}</h4>
+                    <small>${Number(p.cantidad)} unidades incluidas</small>
+                </div>
+                <span id="estado-${i}" class="cantidad-estado"></span>
+            </div>
+
+            ${grupos[i].map((g,j) => `
+                <div class="grupo-alimentos" data-grupo="${j}">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <strong>Grupo ${j+1}</strong>
+                        ${grupos[i].length > 1 ? `
+                            <button type="button" class="btn btn-outline-danger"
+                                data-accion="eliminar">Eliminar grupo</button>` : ''}
+                    </div>
+
+                    <label class="form-label">Cantidad
+                        <input type="number" class="form-control grupo-cantidad"
+                            data-campo="cantidad" min="1" max="${Number(p.cantidad)}"
+                            step="1" value="${Number(g.cantidad)}" required>
+                    </label>
+
+                    ${(p.receta || []).length ? '<div class="fw-bold small">Ingredientes incluidos</div>' : ''}
+
+                    <div class="ingredientes-grid">
+                        ${(p.receta || []).map(ing => `
+                            <label class="ingrediente-opcion ${ing.tipo === 'fijo' ? 'ingrediente-fijo' : ''}">
+                                <input type="checkbox" class="form-check-input"
+                                    data-campo="ingrediente" value="${Number(ing.id)}"
+                                    ${!g.quitados.includes(Number(ing.id)) ? 'checked' : ''}
+                                    ${ing.tipo === 'fijo' ? 'disabled' : ''}>
+                                <span>${escapar(ing.nombre)}
+                                    ${ing.tipo === 'fijo' ? '<small>Obligatorio</small>' : ''}
+                                </span>
+                            </label>`).join('')}
+                    </div>
+
+                    ${Number(p.max_sabores) > 0 ? `
+                        <div class="fw-bold small mt-3">
+                            Selecciona de 1 a ${Number(p.max_sabores)} sabor(es)
+                        </div>
+                        <div class="ingredientes-grid">
+                            ${(p.sabores || []).map(s => `
+                                <label class="ingrediente-opcion">
+                                    <input type="checkbox" class="form-check-input"
+                                        data-campo="sabor" value="${Number(s.id)}"
+                                        ${g.sabores.includes(Number(s.id)) ? 'checked' : ''}>
+                                    ${escapar(s.nombre)}
+                                </label>`).join('')}
+                        </div>` : ''}
+                </div>`).join('')}
+
+            <button type="button" class="btn btn-outline-primary" data-accion="dividir">
+                + Dividir en otro grupo
+            </button>
+        </article>`).join('');
+
+    if (tieneAlimentos() && !productos.length) {
+        contenedor.textContent = 'El paquete no tiene productos disponibles.';
+    }
+
+    productos.forEach((p,i) => actualizarCantidad(i));
+    sincronizar();
+}
+
+// MODIFICAR INGREDIENTES Y CANTIDADES
+contenedor.addEventListener('input', e => {
+    const campo = e.target;
+    const tarjeta = campo.closest('[data-producto]');
+    const bloque = campo.closest('[data-grupo]');
+
+    if (!tarjeta || !bloque || !campo.dataset.campo) return;
+
+    const i = Number(tarjeta.dataset.producto);
+    const j = Number(bloque.dataset.grupo);
+    const g = grupos[i][j], id = Number(campo.value);
+
+    if (campo.dataset.campo === 'cantidad') {
+        g.cantidad = id;
+    }
+
+    if (campo.dataset.campo === 'ingrediente') {
+        if (campo.disabled) return;
+        g.quitados = g.quitados.filter(x => x !== id);
+        if (!campo.checked) g.quitados.push(id);
+    }
+
+    if (campo.dataset.campo === 'sabor') {
+        if (campo.checked) {
+            if (g.sabores.length >= Number(productos[i].max_sabores)) {
+                campo.checked = false;
+                return alert('Ya seleccionaste el máximo de sabores.');
             }
-
-            resultado.replaceChildren();
-
-            if (!datos.ocupaciones.length) {
-                const libre = document.createElement('div');
-                libre.className = 'ocupacion-libre';
-                libre.textContent =
-                    '✅ No hay reservaciones en esta fecha.';
-                resultado.appendChild(libre);
-                return;
-            }
-
-            const titulo = document.createElement('p');
-            titulo.className = 'fw-semibold';
-            titulo.textContent = 'Horarios con reservación:';
-            resultado.appendChild(titulo);
-
-            for (const ocupacion of datos.ocupaciones) {
-                const elemento = document.createElement('div');
-                elemento.className = 'ocupacion-item';
-                elemento.textContent =
-                    `Reservación #${ocupacion.id} · ` +
-                    `${ocupacion.inicio} a ${ocupacion.fin} · ` +
-                    `${ocupacion.estado}`;
-
-                resultado.appendChild(elemento);
-            }
-
-        } catch (error) {
-            resultado.textContent = 'Error: ' + error.message;
+            if (!g.sabores.includes(id)) g.sabores.push(id);
+        } else {
+            g.sabores = g.sabores.filter(x => x !== id);
         }
     }
 
-    // VALIDACIONES
-    $('formReservacion').addEventListener('submit', event => {
-        const asistentes = Number(personas.value);
-        const capacidad = Number(
-            opcionSalon()?.dataset.capacidad || 0
-        );
+    actualizarCantidad(i);
+});
 
-        if (
-            !capacidad ||
-            !Number.isInteger(asistentes) ||
-            asistentes < 1 ||
-            asistentes > capacidad
-        ) {
-            event.preventDefault();
-            alert(
-                'La cantidad de personas supera ' +
-                'la capacidad o no es válida.'
-            );
-            return;
+// DIVIDIR O ELIMINAR GRUPOS
+contenedor.addEventListener('click', e => {
+    const boton = e.target.closest('[data-accion]');
+    if (!boton) return;
+
+    const i = Number(boton.closest('[data-producto]').dataset.producto);
+    const lista = grupos[i];
+
+    if (boton.dataset.accion === 'dividir') {
+        if (grupos.flat().length >= 200) return alert('Máximo de grupos alcanzado.');
+
+        const g = lista.find(g => Number.isInteger(g.cantidad) && g.cantidad > 1);
+
+        if (!g) return alert('Necesitas un grupo con más de una unidad.');
+
+        const cantidad = Math.floor(g.cantidad / 2);
+        g.cantidad -= cantidad;
+
+        lista.push({
+            cantidad, quitados:[...g.quitados], sabores:[...g.sabores]
+        });
+    }
+
+    if (boton.dataset.accion === 'eliminar' && lista.length > 1) {
+        const j = Number(boton.closest('[data-grupo]').dataset.grupo);
+
+        if (!confirm('Las unidades adoptarán la personalización del primer grupo restante. ¿Continuar?')) return;
+
+        const eliminado = lista.splice(j,1)[0];
+        lista[0].cantidad += eliminado.cantidad;
+    }
+
+    pintarProductos();
+});
+
+// DISPONIBILIDAD DEL SALÓN
+async function consultarDisponibilidad() {
+    const consulta = ++consultaActual;
+    const fecha = $('fechaConsulta').value;
+    const resultado = $('resultadoDisponibilidad');
+
+    if (!salon.value || !fecha) {
+        resultado.textContent = 'Selecciona un salón y una fecha.';
+        return;
+    }
+
+    resultado.textContent = 'Consultando...';
+
+    try {
+        const params = new URLSearchParams({salon_id:salon.value, fecha});
+        const respuesta = await fetch('/caja/eventos/disponibilidad?' + params, {
+            cache:'no-store'
+        });
+
+        const datos = await respuesta.json();
+
+        if (consulta !== consultaActual) return;
+        if (!respuesta.ok || !datos.ok) throw new Error(datos.error || 'Error de disponibilidad.');
+
+        resultado.innerHTML = datos.ocupaciones.length
+            ? datos.ocupaciones.map(o => `
+                <div class="ocupacion-item">
+                    Reservación #${escapar(o.id)} · ${escapar(o.inicio)}
+                    a ${escapar(o.fin)} · ${escapar(o.estado)}
+                </div>`).join('')
+            : '<div class="ocupacion-libre">✅ No hay reservaciones en esta fecha.</div>';
+
+    } catch (error) {
+        if (consulta === consultaActual) resultado.textContent = error.message;
+    }
+}
+
+// VALIDAR ALIMENTOS
+function validarAlimentos() {
+    if (!productos.length) throw new Error('No hay productos disponibles.');
+    if (grupos.flat().length > 200) throw new Error('Demasiados grupos.');
+
+    productos.forEach((p,i) => {
+        let total = 0;
+
+        grupos[i].forEach(g => {
+            if (!Number.isSafeInteger(g.cantidad) || g.cantidad < 1 ||
+                g.cantidad > Number(p.cantidad)) {
+                throw new Error(`Cantidad inválida de ${p.nombre}.`);
+            }
+
+            total += g.cantidad;
+            const max = Number(p.max_sabores || 0);
+
+            if (g.sabores.length > max || (max > 0 && !g.sabores.length)) {
+                throw new Error(`Selecciona los sabores de ${p.nombre}.`);
+            }
+        });
+
+        if (total !== Number(p.cantidad)) {
+            throw new Error(`Debes completar las ${p.cantidad} unidades de ${p.nombre}.`);
+        }
+    });
+
+    sincronizar();
+}
+
+// REGISTRAR RESERVACIÓN
+$('formReservacion').addEventListener('submit', e => {
+    try {
+        const cantidad = Number(personas.value);
+        const capacidad = Number(datosSalon().capacidad || 0);
+
+        if (!Number.isSafeInteger(cantidad) || cantidad < 1 || cantidad > capacidad) {
+            throw new Error('Revisa la capacidad del salón.');
         }
 
-        if (
-            !inicio.value ||
-            !fin.value ||
-            fin.value <= inicio.value
-        ) {
-            event.preventDefault();
-            alert(
-                'La fecha final debe ser posterior a la inicial.'
-            );
-            return;
+        if (!inicio.value || !fin.value || fin.value <= inicio.value) {
+            throw new Error('Revisa el horario del evento.');
+        }
+
+        if (maximoBrincolines() > 0 && !brincolinesConsultados) {
+            throw new Error('Consulta primero la disponibilidad de los brincolines.');
+        }
+
+        if (seleccionados().length > maximoBrincolines()) {
+            throw new Error('Superaste el máximo de brincolines permitidos.');
         }
 
         if (tieneAlimentos()) {
-            if (
-                !precioAlimentos.value ||
-                Number(precioAlimentos.value) <= 0
-            ) {
-                event.preventDefault();
-                alert(
-                    'Ingresa un precio válido para los alimentos.'
-                );
-                return;
+            if (!hora.value || hora.value < inicio.value || hora.value > fin.value) {
+                throw new Error('La entrega de alimentos debe estar dentro del evento.');
             }
-
-            if (
-                !horaAlimentos.value ||
-                horaAlimentos.value < inicio.value ||
-                horaAlimentos.value > fin.value
-            ) {
-                event.preventDefault();
-                alert(
-                    'La hora de entrega de alimentos ' +
-                    'debe estar dentro del evento.'
-                );
-                return;
-            }
+            validarAlimentos();
+        } else {
+            $('personalizacionAlimentos').value = '[]';
         }
 
-        const aceptar = window.confirm(
-            '¿Registrar esta reservación como PENDIENTE?\n\n' +
-            'No se cobrará todavía la renta, ' +
-            'los alimentos ni el depósito.'
-        );
-
-        if (!aceptar) {
-            event.preventDefault();
+        if (!confirm(
+            `¿Registrar esta reservación con ${seleccionados().length} brincolín(es)?\n\n` +
+            'Quedará pendiente de pagos y confirmación.'
+        )) {
+            e.preventDefault();
+            return;
         }
-    });
 
-    // EVENTOS
-    salon.addEventListener('change', () => {
-        actualizarSalon();
-        consultarDisponibilidad();
-    });
+        $('guardarReservacion').disabled = true;
+        $('guardarReservacion').textContent = 'Registrando...';
 
-    paquete.addEventListener(
-        'change',
-        actualizarPaquete
-    );
+    } catch (error) {
+        e.preventDefault();
+        alert(error.message);
+    }
+});
 
-    precioAlimentos.addEventListener(
-        'input',
-        actualizarPrecios
-    );
-
-    $('consultarDisponibilidad').addEventListener(
-        'click',
-        consultarDisponibilidad
-    );
-
-    // FECHA ACTUAL
-    const hoy = new Date();
-    const anio = hoy.getFullYear();
-    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
-    const dia = String(hoy.getDate()).padStart(2, '0');
-
-    $('fechaConsulta').value =
-        `${anio}-${mes}-${dia}`;
-
+// EVENTOS
+salon.addEventListener('change', () => {
     actualizarSalon();
-    actualizarPaquete();
-</script>
+    consultarDisponibilidad();
+    cargarBrincolines();
+});
 
+paquete.addEventListener('change', actualizarPaquete);
+$('consultarDisponibilidad').addEventListener('click', consultarDisponibilidad);
+
+inicio.addEventListener('change', () => {
+    fin.min = inicio.value;
+    hora.min = inicio.value;
+
+    if (inicio.value) {
+        $('fechaConsulta').value = inicio.value.slice(0,10);
+        consultarDisponibilidad();
+    }
+
+    cargarBrincolines();
+});
+
+fin.addEventListener('change', () => {
+    hora.max = fin.value;
+    cargarBrincolines();
+});
+
+const hoy = new Date();
+
+$('fechaConsulta').value =
+    `${hoy.getFullYear()}-${String(hoy.getMonth()+1).padStart(2,'0')}-${String(hoy.getDate()).padStart(2,'0')}`;
+
+actualizarSalon();
+actualizarPaquete();
+cargarBrincolines();
+</script>
 </body>
 </html>

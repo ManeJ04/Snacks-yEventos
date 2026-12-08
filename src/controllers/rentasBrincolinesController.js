@@ -1,7 +1,7 @@
 const conexion = require('../database/db');
 
 // ============================================
-// SPRINT 5 - RENTAS Y ASIGNACIONES
+// FUNCIONES AUXILIARES
 // ============================================
 
 function permitido(req, res, roles = ['admin', 'cajero']) {
@@ -58,7 +58,7 @@ function fechaLocal(valor) {
 }
 
 function listaIds(valor) {
-    const lista = valor === undefined
+    const lista = valor == null
         ? []
         : Array.isArray(valor) ? valor : [valor];
 
@@ -85,14 +85,12 @@ function rutaAsignaciones(id) {
     return `/admin/brincolines/asignaciones?evento=${id}`;
 }
 
-// Verifica un conflicto de horario sobre una unidad.
-//
-// Una unidad "en_uso" nunca se considera libre hasta
-// que exista una devolución física registrada.
-//
-// Los salones en curso o finalizados también bloquean
-// la unidad hasta que se registre su liberación.
-async function ocupado(db, brincolinId, inicio, fin, ignorarSalon = null) {
+// COMPROBAR DISPONIBILIDAD DE UNA UNIDAD
+
+async function ocupado(
+    db, brincolinId, inicio, fin,
+    ignorarSalon = null, bloquear = false
+) {
     const [filas] = await db.query(`
         SELECT o.id
         FROM ocupaciones_brincolines o
@@ -102,16 +100,11 @@ async function ocupado(db, brincolinId, inicio, fin, ignorarSalon = null) {
 
         WHERE o.brincolin_id = ?
           AND o.estado IN ('reservado', 'en_uso')
-
           AND (
               o.estado = 'en_uso'
               OR e.estado IN ('en_curso', 'finalizada')
-              OR (
-                  o.inicio < ?
-                  AND o.fin > ?
-              )
+              OR (o.inicio < ? AND o.fin > ?)
           )
-
           AND (
               ? IS NULL
               OR o.reservacion_evento_id IS NULL
@@ -119,12 +112,10 @@ async function ocupado(db, brincolinId, inicio, fin, ignorarSalon = null) {
           )
 
         LIMIT 1
+        ${bloquear ? 'FOR UPDATE' : ''}
     `, [
-        brincolinId,
-        fin,
-        inicio,
-        ignorarSalon,
-        ignorarSalon
+        brincolinId, fin, inicio,
+        ignorarSalon, ignorarSalon
     ]);
 
     return filas.length > 0;
@@ -138,7 +129,9 @@ exports.getRentas = async (req, res) => {
     if (!permitido(req, res)) return;
 
     try {
-        const [rentas] = await conexion.promise().query(`
+        const db = conexion.promise();
+
+        const [rentas] = await db.query(`
             SELECT
                 r.id,
                 r.cliente_nombre,
@@ -155,16 +148,12 @@ exports.getRentas = async (req, res) => {
                 b.codigo,
                 b.nombre AS brincolin_nombre,
                 b.requiere_electricidad,
+                b.imagen,
 
                 o.estado AS estado_ocupacion,
 
-                DATE_FORMAT(
-                    r.inicio, '%d/%m/%Y %H:%i'
-                ) AS inicio_texto,
-
-                DATE_FORMAT(
-                    r.fin, '%d/%m/%Y %H:%i'
-                ) AS fin_texto
+                DATE_FORMAT(r.inicio, '%d/%m/%Y %H:%i') AS inicio_texto,
+                DATE_FORMAT(r.fin, '%d/%m/%Y %H:%i') AS fin_texto
 
             FROM rentas_brincolines r
 
@@ -178,8 +167,8 @@ exports.getRentas = async (req, res) => {
             LIMIT 100
         `);
 
-        const [brincolines] = await conexion.promise().query(`
-            SELECT id, codigo, nombre
+        const [brincolines] = await db.query(`
+            SELECT id, codigo, nombre, imagen
             FROM brincolines
             WHERE activo = 1
               AND estado_fisico = 'operativo'
@@ -270,33 +259,14 @@ exports.crearRenta = async (req, res) => {
         const inicio = fechaLocal(req.body.inicio);
         const fin = fechaLocal(req.body.fin);
 
-        const cliente = String(
-            req.body.cliente_nombre || ''
-        ).trim();
+        const cliente = String(req.body.cliente_nombre || '').trim();
+        const telefono = String(req.body.cliente_telefono || '').trim();
+        const domicilio = String(req.body.domicilio || '').trim();
+        const referencias = String(req.body.referencias || '').trim();
+        const observaciones = String(req.body.observaciones || '').trim();
 
-        const telefono = String(
-            req.body.cliente_telefono || ''
-        ).trim();
-
-        const domicilio = String(
-            req.body.domicilio || ''
-        ).trim();
-
-        const referencias = String(
-            req.body.referencias || ''
-        ).trim();
-
-        const observaciones = String(
-            req.body.observaciones || ''
-        ).trim();
-
-        const largo = numeroPositivo(
-            req.body.espacio_disponible_largo_m
-        );
-
-        const ancho = numeroPositivo(
-            req.body.espacio_disponible_ancho_m
-        );
+        const largo = numeroPositivo(req.body.espacio_disponible_largo_m);
+        const ancho = numeroPositivo(req.body.espacio_disponible_ancho_m);
 
         if (!idValido(brincolinId)) {
             throw errorDatos('Selecciona un brincolín.');
@@ -319,25 +289,19 @@ exports.crearRenta = async (req, res) => {
         }
 
         if (largo === null || ancho === null) {
-            throw errorDatos(
-                'Debes registrar las medidas disponibles en el domicilio.'
-            );
+            throw errorDatos('Registra las medidas disponibles en el domicilio.');
         }
 
         if (
             !marcado(req.body.espacio_confirmado) ||
             !marcado(req.body.condiciones_aceptadas)
         ) {
-            throw errorDatos(
-                'Confirma el espacio y la aceptación de condiciones.'
-            );
+            throw errorDatos('Confirma el espacio y la aceptación de condiciones.');
         }
 
         connection = await conexion.promise().getConnection();
         await connection.beginTransaction();
 
-        // Bloqueo exclusivo de la unidad física:
-        // dos cajeros no pueden reservarla al mismo tiempo.
         const [unidades] = await connection.query(`
             SELECT *
             FROM brincolines
@@ -348,9 +312,7 @@ exports.crearRenta = async (req, res) => {
         `, [brincolinId]);
 
         if (!unidades.length) {
-            throw errorDatos(
-                'El brincolín no existe o no está operativo.'
-            );
+            throw errorDatos('El brincolín no existe o no está operativo.');
         }
 
         const b = unidades[0];
@@ -360,13 +322,9 @@ exports.crearRenta = async (req, res) => {
         `, [inicio]);
 
         if (Number(reloj[0].horario_futuro) !== 1) {
-            throw errorDatos(
-                'La fecha de inicio debe ser posterior a la hora actual.'
-            );
+            throw errorDatos('La fecha de inicio debe ser posterior a la hora actual.');
         }
 
-        // Admitir que el inflable pueda girarse
-        // físicamente al instalarse.
         const espacioCorrecto =
             (
                 largo >= Number(b.espacio_minimo_largo_m) &&
@@ -379,72 +337,43 @@ exports.crearRenta = async (req, res) => {
 
         if (!espacioCorrecto) {
             throw errorDatos(
-                'El espacio declarado no cumple las medidas mínimas ' +
-                `de este brincolín: ` +
-                `${b.espacio_minimo_largo_m} × ` +
-                `${b.espacio_minimo_ancho_m} metros.`
+                `El espacio mínimo requerido es de ` +
+                `${b.espacio_minimo_largo_m} × ${b.espacio_minimo_ancho_m} metros.`
             );
         }
 
-        const luzConfirmada = marcado(
-            req.body.electricidad_confirmada
-        );
+        const luzConfirmada = marcado(req.body.electricidad_confirmada);
 
-        if (
-            Number(b.requiere_electricidad) === 1 &&
-            !luzConfirmada
-        ) {
-            throw errorDatos(
-                'El cliente debe confirmar una conexión eléctrica.'
-            );
+        if (Number(b.requiere_electricidad) === 1 && !luzConfirmada) {
+            throw errorDatos('El cliente debe confirmar una conexión eléctrica.');
         }
 
-        // Segunda validación, dentro de la transacción.
-        if (await ocupado(
-            connection,
-            brincolinId,
-            inicio,
-            fin
-        )) {
-            throw errorDatos(
-                'Ese brincolín ya está apartado para el horario seleccionado.'
-            );
+        if (await ocupado(connection, brincolinId, inicio, fin, null, true)) {
+            throw errorDatos('Ese brincolín ya está apartado en ese horario.');
         }
 
         const [resultado] = await connection.query(`
             INSERT INTO rentas_brincolines
-                (
-                    cliente_nombre,
-                    cliente_telefono,
-                    domicilio,
-                    referencias,
-                    inicio,
-                    fin,
-                    espacio_disponible_largo_m,
-                    espacio_disponible_ancho_m,
-                    espacio_confirmado,
-                    electricidad_confirmada,
-                    condiciones_aceptadas,
-                    precio_acordado,
-                    deposito_acordado,
-                    estado,
-                    observaciones,
-                    registrado_por
-                )
-
+            (
+                cliente_nombre, cliente_telefono,
+                domicilio, referencias, inicio, fin,
+                espacio_disponible_largo_m,
+                espacio_disponible_ancho_m,
+                espacio_confirmado,
+                electricidad_confirmada,
+                condiciones_aceptadas,
+                precio_acordado,
+                deposito_acordado,
+                estado, observaciones, registrado_por
+            )
             VALUES (
                 ?, ?, ?, ?, ?, ?, ?, ?,
                 1, ?, 1, ?, ?, 'reservada', ?, ?
             )
         `, [
-            cliente,
-            telefono,
-            domicilio,
-            referencias || null,
-            inicio,
-            fin,
-            largo,
-            ancho,
+            cliente, telefono, domicilio,
+            referencias || null, inicio, fin,
+            largo, ancho,
             luzConfirmada ? 1 : 0,
             b.precio_renta,
             b.deposito_garantia,
@@ -452,51 +381,30 @@ exports.crearRenta = async (req, res) => {
             req.usuario.id
         ]);
 
-        // Se ocupa la unidad exacta, no una cantidad genérica.
         await connection.query(`
             INSERT INTO ocupaciones_brincolines
-                (
-                    brincolin_id,
-                    renta_domicilio_id,
-                    inicio,
-                    fin,
-                    estado
-                )
+            (brincolin_id, renta_domicilio_id, inicio, fin, estado)
             VALUES (?, ?, ?, ?, 'reservado')
         `, [
-            brincolinId,
-            resultado.insertId,
-            inicio,
-            fin
+            brincolinId, resultado.insertId, inicio, fin
         ]);
 
         await connection.commit();
 
         return ir(
-            res,
-            ruta,
-            `Renta #${resultado.insertId} registrada. ` +
-            `Se reservó la unidad ${b.codigo}.`,
+            res, ruta,
+            `Renta #${resultado.insertId} registrada. Se reservó la unidad ${b.codigo}.`,
             true
         );
 
     } catch (error) {
-        if (connection) {
-            try {
-                await connection.rollback();
-            } catch (e) {
-                console.error(e);
-            }
-        }
+        if (connection) await connection.rollback().catch(console.error);
 
         console.error('Error registrando renta:', error);
 
         return ir(
-            res,
-            ruta,
-            error.status
-                ? error.message
-                : 'No se pudo registrar la renta.'
+            res, ruta,
+            error.status ? error.message : 'No se pudo registrar la renta.'
         );
 
     } finally {
@@ -512,6 +420,7 @@ exports.entregarRenta = async (req, res) => {
     if (!permitido(req, res)) return;
 
     const id = Number(req.params.id);
+
     if (!idValido(id)) {
         return res.status(400).send('ID de renta inválido.');
     }
@@ -530,9 +439,7 @@ exports.entregarRenta = async (req, res) => {
         `, [id]);
 
         if (!rentas.length || rentas[0].estado !== 'reservada') {
-            throw errorDatos(
-                'La renta ya fue entregada, cancelada o no existe.'
-            );
+            throw errorDatos('La renta ya fue entregada, cancelada o no existe.');
         }
 
         const [resultado] = await connection.query(`
@@ -544,10 +451,7 @@ exports.entregarRenta = async (req, res) => {
         `, [id]);
 
         if (resultado.affectedRows !== 1) {
-            throw errorDatos(
-                'La ocupación cambió de estado. Actualiza la pantalla.',
-                409
-            );
+            throw errorDatos('La ocupación cambió de estado.', 409);
         }
 
         await connection.query(`
@@ -560,25 +464,18 @@ exports.entregarRenta = async (req, res) => {
         await connection.commit();
 
         return ir(
-            res,
-            '/caja/brincolines',
-            `Renta #${id} marcada como entregada. ` +
-            'La unidad permanecerá bloqueada hasta su devolución.',
+            res, '/caja/brincolines',
+            `Renta #${id} entregada. La unidad permanecerá bloqueada hasta su devolución.`,
             true
         );
 
     } catch (error) {
-        if (connection) {
-            try { await connection.rollback(); } catch (e) {
-                console.error(e);
-            }
-        }
+        if (connection) await connection.rollback().catch(console.error);
 
         console.error('Error entregando brincolín:', error);
 
         return ir(
-            res,
-            '/caja/brincolines',
+            res, '/caja/brincolines',
             error.status ? error.message : 'No se pudo registrar la entrega.'
         );
 
@@ -595,27 +492,24 @@ exports.devolverRenta = async (req, res) => {
     if (!permitido(req, res)) return;
 
     const id = Number(req.params.id);
+
     if (!idValido(id)) {
         return res.status(400).send('ID de renta inválido.');
     }
 
     if (!marcado(req.body?.devolucion_verificada)) {
         return ir(
-            res,
-            '/caja/brincolines',
+            res, '/caja/brincolines',
             'Confirma que el brincolín ya regresó físicamente.'
         );
     }
 
     const danado = marcado(req.body.danos_detectados);
-    const observacion = String(
-        req.body.observaciones_devolucion || ''
-    ).trim();
+    const observacion = String(req.body.observaciones_devolucion || '').trim();
 
     if (observacion.length > 1000 || (danado && !observacion)) {
         return ir(
-            res,
-            '/caja/brincolines',
+            res, '/caja/brincolines',
             'Describe los daños encontrados o revisa las observaciones.'
         );
     }
@@ -634,9 +528,7 @@ exports.devolverRenta = async (req, res) => {
         `, [id]);
 
         if (!rentas.length || rentas[0].estado !== 'en_uso') {
-            throw errorDatos(
-                'Esta renta no se encuentra en uso.'
-            );
+            throw errorDatos('Esta renta no se encuentra en uso.');
         }
 
         const [ocupaciones] = await connection.query(`
@@ -648,9 +540,7 @@ exports.devolverRenta = async (req, res) => {
         `, [id]);
 
         if (ocupaciones.length !== 1) {
-            throw errorDatos(
-                'No se encontró una ocupación activa para liberar.'
-            );
+            throw errorDatos('No se encontró una ocupación activa para liberar.');
         }
 
         const brincolinId = ocupaciones[0].brincolin_id;
@@ -663,8 +553,7 @@ exports.devolverRenta = async (req, res) => {
 
         await connection.query(`
             UPDATE rentas_brincolines
-            SET
-                estado = 'finalizada',
+            SET estado = 'finalizada',
                 fecha_devolucion = NOW(),
                 observaciones = CONCAT_WS(
                     CHAR(10),
@@ -676,15 +565,12 @@ exports.devolverRenta = async (req, res) => {
 
         await connection.query(`
             UPDATE ocupaciones_brincolines
-            SET
-                estado = 'liberado',
+            SET estado = 'liberado',
                 liberado_en = NOW()
             WHERE renta_domicilio_id = ?
               AND estado = 'en_uso'
         `, [id]);
 
-        // Si hay daños, NO puede volver a rentarse
-        // hasta que Administración lo repare.
         if (danado) {
             await connection.query(`
                 UPDATE brincolines
@@ -696,26 +582,20 @@ exports.devolverRenta = async (req, res) => {
         await connection.commit();
 
         return ir(
-            res,
-            '/caja/brincolines',
+            res, '/caja/brincolines',
             danado
-                ? `Renta #${id} finalizada. El brincolín quedó en mantenimiento.`
+                ? `Renta #${id} finalizada. Brincolín en mantenimiento.`
                 : `Renta #${id} finalizada y unidad liberada.`,
             true
         );
 
     } catch (error) {
-        if (connection) {
-            try { await connection.rollback(); } catch (e) {
-                console.error(e);
-            }
-        }
+        if (connection) await connection.rollback().catch(console.error);
 
         console.error('Error al devolver brincolín:', error);
 
         return ir(
-            res,
-            '/caja/brincolines',
+            res, '/caja/brincolines',
             error.status ? error.message : 'No se pudo registrar la devolución.'
         );
 
@@ -725,13 +605,14 @@ exports.devolverRenta = async (req, res) => {
 };
 
 // ============================================
-// 6. CANCELAR RENTA ANTES DE ENTREGA
+// 6. CANCELAR RENTA
 // ============================================
 
 exports.cancelarRenta = async (req, res) => {
     if (!permitido(req, res, ['admin'])) return;
 
     const id = Number(req.params.id);
+
     if (!idValido(id)) {
         return res.status(400).send('ID de renta inválido.');
     }
@@ -750,9 +631,7 @@ exports.cancelarRenta = async (req, res) => {
         `, [id]);
 
         if (!rentas.length || rentas[0].estado !== 'reservada') {
-            throw errorDatos(
-                'Solo se pueden cancelar rentas todavía no entregadas.'
-            );
+            throw errorDatos('Solo puedes cancelar rentas no entregadas.');
         }
 
         await connection.query(`
@@ -776,24 +655,18 @@ exports.cancelarRenta = async (req, res) => {
         await connection.commit();
 
         return ir(
-            res,
-            '/caja/brincolines',
+            res, '/caja/brincolines',
             `Renta #${id} cancelada. La unidad volvió a estar disponible.`,
             true
         );
 
     } catch (error) {
-        if (connection) {
-            try { await connection.rollback(); } catch (e) {
-                console.error(e);
-            }
-        }
+        if (connection) await connection.rollback().catch(console.error);
 
         console.error('Error cancelando renta:', error);
 
         return ir(
-            res,
-            '/caja/brincolines',
+            res, '/caja/brincolines',
             error.status ? error.message : 'No se pudo cancelar la renta.'
         );
 
@@ -812,19 +685,19 @@ exports.getAsignaciones = async (req, res) => {
     try {
         const db = conexion.promise();
 
-        const [eventos] = await db.query(`
+        const consultaEventos = `
             SELECT
                 r.id,
                 r.cliente_nombre,
                 r.estado,
                 r.inicio,
                 r.fin,
+
                 s.nombre AS salon_nombre,
+                s.imagen AS salon_imagen,
                 s.brincolines_incluidos AS requeridos,
 
-                DATE_FORMAT(
-                    r.inicio, '%d/%m/%Y %H:%i'
-                ) AS inicio_texto,
+                DATE_FORMAT(r.inicio, '%d/%m/%Y %H:%i') AS inicio_texto,
 
                 (
                     SELECT COUNT(*)
@@ -837,48 +710,26 @@ exports.getAsignaciones = async (req, res) => {
 
             INNER JOIN salones_evento s
                 ON s.id = r.salon_id
+        `;
 
+        const [eventos] = await db.query(`
+            ${consultaEventos}
             ORDER BY r.inicio DESC, r.id DESC
             LIMIT 100
         `);
 
         const eventoId = Number(req.query.evento || 0);
+
         let evento = null;
         let asignados = [];
         let candidatos = [];
 
         if (idValido(eventoId)) {
-            evento = eventos.find(
-                item => Number(item.id) === eventoId
-            ) || null;
+            evento = eventos.find(e => Number(e.id) === eventoId) || null;
 
-            // Permite consultar también una reserva
-            // que no esté en las primeras 100.
             if (!evento) {
                 const [extra] = await db.query(`
-                    SELECT
-                        r.id,
-                        r.cliente_nombre,
-                        r.estado,
-                        r.inicio,
-                        r.fin,
-                        s.nombre AS salon_nombre,
-                        s.brincolines_incluidos AS requeridos,
-
-                        DATE_FORMAT(
-                            r.inicio, '%d/%m/%Y %H:%i'
-                        ) AS inicio_texto,
-
-                        (
-                            SELECT COUNT(*)
-                            FROM ocupaciones_brincolines o
-                            WHERE o.reservacion_evento_id = r.id
-                              AND o.estado IN ('reservado', 'en_uso')
-                        ) AS asignados
-
-                    FROM reservaciones_evento r
-                    INNER JOIN salones_evento s
-                        ON s.id = r.salon_id
+                    ${consultaEventos}
                     WHERE r.id = ?
                 `, [eventoId]);
 
@@ -891,6 +742,10 @@ exports.getAsignaciones = async (req, res) => {
                         b.id,
                         b.codigo,
                         b.nombre,
+                        b.imagen,
+                        b.tipo,
+                        b.estado_fisico,
+                        b.activo,
                         o.estado
                     FROM ocupaciones_brincolines o
                     INNER JOIN brincolines b
@@ -910,11 +765,6 @@ exports.getAsignaciones = async (req, res) => {
                     ORDER BY codigo
                 `);
 
-                const inicio = new Date(evento.inicio);
-                const fin = new Date(evento.fin);
-
-                // Evitar conversiones de zona horaria:
-                // obtener las fechas formateadas desde MySQL.
                 const [horario] = await db.query(`
                     SELECT
                         DATE_FORMAT(inicio, '%Y-%m-%d %H:%i:%s') AS inicio,
@@ -928,8 +778,7 @@ exports.getAsignaciones = async (req, res) => {
                         candidatos.push({
                             ...b,
                             disponible: !await ocupado(
-                                db,
-                                b.id,
+                                db, b.id,
                                 horario[0].inicio,
                                 horario[0].fin,
                                 eventoId
@@ -962,7 +811,7 @@ exports.getAsignaciones = async (req, res) => {
 };
 
 // ============================================
-// 8. ASIGNAR UNIDADES FÍSICAS A UN SALÓN
+// 8. ASIGNAR BRINCOLINES A UN SALÓN
 // ============================================
 
 exports.asignarSalon = async (req, res) => {
@@ -985,17 +834,12 @@ exports.asignarSalon = async (req, res) => {
             SELECT
                 r.id,
                 r.estado,
-                DATE_FORMAT(
-                    r.inicio, '%Y-%m-%d %H:%i:%s'
-                ) AS inicio,
-                DATE_FORMAT(
-                    r.fin, '%Y-%m-%d %H:%i:%s'
-                ) AS fin,
+                DATE_FORMAT(r.inicio, '%Y-%m-%d %H:%i:%s') AS inicio,
+                DATE_FORMAT(r.fin, '%Y-%m-%d %H:%i:%s') AS fin,
                 s.brincolines_incluidos AS requeridos,
                 (r.fin > NOW()) AS vigente
 
             FROM reservaciones_evento r
-
             INNER JOIN salones_evento s
                 ON s.id = r.salon_id
 
@@ -1013,39 +857,33 @@ exports.asignarSalon = async (req, res) => {
             !['pendiente', 'confirmada'].includes(reserva.estado) ||
             Number(reserva.vigente) !== 1
         ) {
+            throw errorDatos('Solo puedes asignar brincolines antes de abrir el salón.');
+        }
+
+        // AHORA ES UN MÁXIMO, NO UNA CANTIDAD OBLIGATORIA
+
+        if (ids.length > Number(reserva.requeridos)) {
             throw errorDatos(
-                'Solo puedes asignar brincolines antes de abrir el salón.'
+                `Este salón permite máximo ${reserva.requeridos} brincolín(es).`
             );
         }
 
-        if (ids.length !== Number(reserva.requeridos)) {
-            throw errorDatos(
-                `Este salón necesita exactamente ` +
-                `${reserva.requeridos} brincolín(es).`
-            );
-        }
-
-        // Incluimos unidades anteriormente asignadas
-        // para mantener un orden estable de bloqueos.
         const [anteriores] = await connection.query(`
             SELECT brincolin_id, estado
             FROM ocupaciones_brincolines
             WHERE reservacion_evento_id = ?
               AND estado IN ('reservado', 'en_uso')
+            FOR UPDATE
         `, [id]);
 
         if (anteriores.some(a => a.estado === 'en_uso')) {
-            throw errorDatos(
-                'No puedes modificar unidades que ya están en uso.'
-            );
+            throw errorDatos('No puedes modificar unidades que ya están en uso.');
         }
 
-        const bloquearIds = [
-            ...new Set([
-                ...ids,
-                ...anteriores.map(a => Number(a.brincolin_id))
-            ])
-        ].sort((a, b) => a - b);
+        const bloquearIds = [...new Set([
+            ...ids,
+            ...anteriores.map(a => Number(a.brincolin_id))
+        ])].sort((a, b) => a - b);
 
         if (bloquearIds.length) {
             const marcadores = bloquearIds.map(() => '?').join(',');
@@ -1066,30 +904,26 @@ exports.asignarSalon = async (req, res) => {
                 WHERE id = ?
                   AND activo = 1
                   AND estado_fisico = 'operativo'
+                FOR UPDATE
             `, [brincolinId]);
 
             if (!unidades.length) {
-                throw errorDatos(
-                    'Una unidad está desactivada o en mantenimiento.'
-                );
+                throw errorDatos('Una unidad está desactivada o en mantenimiento.');
             }
 
             if (await ocupado(
-                connection,
-                brincolinId,
-                reserva.inicio,
-                reserva.fin,
-                id
+                connection, brincolinId,
+                reserva.inicio, reserva.fin,
+                id, true
             )) {
                 throw errorDatos(
-                    'Uno de los brincolines seleccionados ya está ' +
-                    'ocupado en ese horario.'
+                    'Uno de los brincolines seleccionados ya está ocupado.'
                 );
             }
         }
 
-        // Es seguro sustituir estas asignaciones
-        // porque el salón aún no se ha abierto.
+        // REEMPLAZAR LAS ASIGNACIONES ANTES DE ABRIR EL EVENTO
+
         await connection.query(`
             DELETE FROM ocupaciones_brincolines
             WHERE reservacion_evento_id = ?
@@ -1099,43 +933,33 @@ exports.asignarSalon = async (req, res) => {
         for (const brincolinId of ids) {
             await connection.query(`
                 INSERT INTO ocupaciones_brincolines
-                    (
-                        brincolin_id,
-                        reservacion_evento_id,
-                        inicio,
-                        fin,
-                        estado
-                    )
+                (
+                    brincolin_id,
+                    reservacion_evento_id,
+                    inicio, fin, estado
+                )
                 VALUES (?, ?, ?, ?, 'reservado')
             `, [
-                brincolinId,
-                id,
-                reserva.inicio,
-                reserva.fin
+                brincolinId, id,
+                reserva.inicio, reserva.fin
             ]);
         }
 
         await connection.commit();
 
         return ir(
-            res,
-            '/admin/brincolines/asignaciones',
-            `Asignación del evento #${id} guardada correctamente.`,
+            res, rutaAsignaciones(id),
+            `Evento #${id}: ${ids.length} de ${reserva.requeridos} brincolines asignados.`,
             true
         );
 
     } catch (error) {
-        if (connection) {
-            try { await connection.rollback(); } catch (e) {
-                console.error(e);
-            }
-        }
+        if (connection) await connection.rollback().catch(console.error);
 
         console.error('Error asignando brincolines:', error);
 
         return ir(
-            res,
-            rutaAsignaciones(id),
+            res, rutaAsignaciones(id),
             error.status ? error.message : 'No se pudo guardar la asignación.'
         );
 
@@ -1145,10 +969,12 @@ exports.asignarSalon = async (req, res) => {
 };
 
 // ============================================
-// 9. COMPROBAR ASIGNACIÓN ANTES DE ABRIR SALÓN
+// 9. VALIDAR ASIGNACIÓN ANTES DE ABRIR
 // ============================================
 
 exports.validarAsignacionSalon = async (req, res, next) => {
+    if (!permitido(req, res)) return;
+
     const id = Number(req.params.id);
 
     if (!idValido(id)) {
@@ -1156,28 +982,17 @@ exports.validarAsignacionSalon = async (req, res, next) => {
     }
 
     try {
-        const [filas] = await conexion.promise().query(`
+        const db = conexion.promise();
+
+        const [filas] = await db.query(`
             SELECT
                 r.estado,
                 s.brincolines_incluidos AS requeridos,
-
-                (
-                    SELECT COUNT(*)
-                    FROM ocupaciones_brincolines o
-                    INNER JOIN brincolines b
-                        ON b.id = o.brincolin_id
-
-                    WHERE o.reservacion_evento_id = r.id
-                      AND o.estado = 'reservado'
-                      AND b.activo = 1
-                      AND b.estado_fisico = 'operativo'
-                ) AS asignados
-
+                DATE_FORMAT(r.inicio, '%Y-%m-%d %H:%i:%s') AS inicio,
+                DATE_FORMAT(r.fin, '%Y-%m-%d %H:%i:%s') AS fin
             FROM reservaciones_evento r
-
             INNER JOIN salones_evento s
                 ON s.id = r.salon_id
-
             WHERE r.id = ?
         `, [id]);
 
@@ -1185,22 +1000,60 @@ exports.validarAsignacionSalon = async (req, res, next) => {
             return next();
         }
 
-        if (
-            Number(filas[0].asignados) !==
-            Number(filas[0].requeridos)
-        ) {
-            return ir(
-                res,
-                `/eventos/${id}/control`,
-                'Antes de abrir el salón, Administración debe ' +
-                'asignar todos los brincolines físicos incluidos.'
-            );
+        const reserva = filas[0];
+
+        const [asignados] = await db.query(`
+            SELECT
+                b.id,
+                b.nombre,
+                b.activo,
+                b.estado_fisico,
+                o.estado
+            FROM ocupaciones_brincolines o
+            INNER JOIN brincolines b
+                ON b.id = o.brincolin_id
+            WHERE o.reservacion_evento_id = ?
+              AND o.estado IN ('reservado', 'en_uso')
+        `, [id]);
+
+        // PERMITIR CERO, UNO O HASTA EL MÁXIMO
+
+        if (asignados.length > Number(reserva.requeridos)) {
+            throw errorDatos('La asignación supera la capacidad máxima del salón.');
+        }
+
+        if (new Set(asignados.map(b => Number(b.id))).size !== asignados.length) {
+            throw errorDatos('Hay brincolines duplicados en la asignación.');
+        }
+
+        // REVISAR LAS UNIDADES QUE REALMENTE SE CONTRATARON
+
+        for (const b of asignados) {
+            if (
+                Number(b.activo) !== 1 ||
+                b.estado_fisico !== 'operativo' ||
+                b.estado !== 'reservado'
+            ) {
+                throw errorDatos(
+                    `${b.nombre} no está disponible. Administración debe revisar la asignación.`
+                );
+            }
+
+            if (await ocupado(db, b.id, reserva.inicio, reserva.fin, id)) {
+                throw errorDatos(
+                    `${b.nombre} tiene un conflicto de disponibilidad.`
+                );
+            }
         }
 
         return next();
 
     } catch (error) {
         console.error('Error verificando asignación:', error);
+
+        if (error.status) {
+            return ir(res, `/eventos/${id}/control`, error.message);
+        }
 
         return res.status(500).send(
             'No se pudo comprobar la asignación de brincolines.'
@@ -1224,8 +1077,7 @@ exports.liberarSalon = async (req, res) => {
 
     if (!marcado(req.body?.devolucion_verificada)) {
         return ir(
-            res,
-            rutaAsignaciones(id),
+            res, rutaAsignaciones(id),
             'Confirma la devolución física de los brincolines.'
         );
     }
@@ -1247,12 +1099,8 @@ exports.liberarSalon = async (req, res) => {
             throw errorDatos('Evento no encontrado.');
         }
 
-        if (!['finalizada', 'cancelada'].includes(
-            reservas[0].estado
-        )) {
-            throw errorDatos(
-                'Primero debe finalizarse o cancelarse el evento.'
-            );
+        if (!['finalizada', 'cancelada'].includes(reservas[0].estado)) {
+            throw errorDatos('Primero debe finalizarse o cancelarse el evento.');
         }
 
         const [ocupaciones] = await connection.query(`
@@ -1264,9 +1112,7 @@ exports.liberarSalon = async (req, res) => {
         `, [id]);
 
         if (!ocupaciones.length) {
-            throw errorDatos(
-                'No existen unidades pendientes de liberar.'
-            );
+            throw errorDatos('No existen unidades pendientes de liberar.');
         }
 
         const idsAsignados = new Set(
@@ -1274,9 +1120,7 @@ exports.liberarSalon = async (req, res) => {
         );
 
         if (danados.some(item => !idsAsignados.has(item))) {
-            throw errorDatos(
-                'Una unidad dañada no pertenece al evento.'
-            );
+            throw errorDatos('Una unidad dañada no pertenece al evento.');
         }
 
         const siguienteEstado =
@@ -1303,24 +1147,18 @@ exports.liberarSalon = async (req, res) => {
         await connection.commit();
 
         return ir(
-            res,
-            '/admin/brincolines/asignaciones',
+            res, '/admin/brincolines/asignaciones',
             `Unidades del evento #${id} liberadas correctamente.`,
             true
         );
 
     } catch (error) {
-        if (connection) {
-            try { await connection.rollback(); } catch (e) {
-                console.error(e);
-            }
-        }
+        if (connection) await connection.rollback().catch(console.error);
 
         console.error('Error liberando salón:', error);
 
         return ir(
-            res,
-            rutaAsignaciones(id),
+            res, rutaAsignaciones(id),
             error.status ? error.message : 'No se pudieron liberar las unidades.'
         );
 

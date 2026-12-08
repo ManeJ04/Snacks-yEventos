@@ -395,6 +395,20 @@ main.container{
                 <div class="event-dato">
                     <small>Paquete</small>
                     <strong><%= reserva.paquete_nombre %></strong>
+                    <% if (reserva.productos_paquete) {
+                        const productos = typeof reserva.productos_paquete === 'string'
+                            ? JSON.parse(reserva.productos_paquete) : reserva.productos_paquete;
+                    %>
+                        <ul class="mb-1">
+                            <% productos.forEach(producto => { %>
+                                <li><%= producto.cantidad %> × <%= producto.nombre %></li>
+                            <% }); %>
+                        </ul>
+                        <small><%= Number(reserva.loza_paquete) ? 'Incluye loza' : 'Sin loza' %></small>
+                        <% if (reserva.ajuste_autorizado_por) { %>
+                            <small class="d-block">Precio base: $<%= Number(reserva.precio_base_paquete).toFixed(2) %>. Ajuste autorizado por administrador #<%= reserva.ajuste_autorizado_por %></small>
+                        <% } %>
+                    <% } %>
                 </div>
                 <div class="event-dato">
                     <small>Adulto responsable</small>

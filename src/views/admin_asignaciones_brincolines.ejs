@@ -1,1205 +1,857 @@
-
 <!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Snacks & More | Brincolines de Salones</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        :root {
-            --navy: #263445;
-            --sidebar: #202c3a;
-            --bg: #f4f6f8;
-            --border: #e7ebef;
-            --muted: #788494;
-            --green: #398261;
-        }
-
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--navy);
-            font: 14px 'Segoe UI', Arial, sans-serif;
-        }
-
-        /* NAVEGACIÓN LATERAL */
-        .navbar-tarsi {
-            position: fixed;
-            inset: 0 auto 0 0;
-            width: 245px;
-            padding: 28px 18px !important;
-            background: var(--sidebar);
-            z-index: 100;
-            overflow-y: auto;
-            align-items: stretch;
-        }
-
-        .navbar-tarsi .container {
-            height: 100%;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 22px;
-        }
-
-        .navbar-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 0;
-            padding: 0 0 23px;
-            border-bottom: 1px solid #ffffff20;
-            white-space: normal;
-        }
-
-        .navbar-tarsi img {
-            width: 46px;
-            height: 46px;
-            margin: 0 !important;
-            object-fit: contain;
-            border-radius: 9px;
-        }
-
-        .navbar-tarsi .titulo {
-            color: white !important;
-            font-size: 15px;
-            line-height: 1.4;
-        }
-
-        .nav-seccion {
-            color: #8fa1b4;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
-
-        .nav-enlaces {
-            display: grid;
-            gap: 8px;
-        }
-
-        .nav-enlaces a {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            padding: 12px;
-            border: 1px solid transparent;
-            border-radius: 8px;
-            color: #c7d1dc;
-            font-size: 12px;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .nav-enlaces a:hover {
-            background: #ffffff12;
-            color: white;
-        }
-
-        .nav-enlaces a.activo {
-            background: #ffffff16;
-            border-color: #ffffff15;
-            color: white;
-        }
-
-        .nav-enlaces .nav-icono {
-            width: 20px;
-            text-align: center;
-            font-size: 17px;
-        }
-
-        .nav-inferior {
-            margin-top: auto;
-        }
-
-        .nav-inferior a {
-            display: block;
-            padding: 12px;
-            border: 1px solid #ffffff25;
-            border-radius: 8px;
-            background: #ffffff10;
-            color: white;
-            text-decoration: none;
-            text-align: center;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .nav-inferior a:hover {
-            background: #354557;
-        }
-
-        /* CONTENIDO */
-        main.container {
-            width: calc(100% - 245px);
-            max-width: none;
-            margin-left: 245px;
-            padding: 34px 30px 55px !important;
-        }
-
-        .titulo { color: var(--navy); }
-        .text-muted { color: var(--muted) !important; }
-
-        .encabezado-vista {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-bottom: 26px;
-        }
-
-        .encabezado-vista h2 {
-            margin: 0 0 8px;
-            font-size: 27px;
-            font-weight: 750;
-            letter-spacing: -.6px;
-        }
-
-        .encabezado-vista p {
-            max-width: 750px;
-            margin: 0;
-            color: var(--muted);
-            line-height: 1.65;
-            font-size: 13px;
-        }
-
-        /* TARJETAS */
-        .card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            box-shadow: 0 2px 8px #20304008 !important;
-            overflow: hidden;
-        }
-
-        .card-body { padding: 22px !important; }
-
-        .card-cabecera {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding: 19px 22px;
-            background: #fafbfd;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .card-cabecera h4,
-        .card-cabecera h5 {
-            margin: 0;
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--navy);
-        }
-
-        .card-cabecera small {
-            color: var(--muted);
-            font-size: 11px;
-        }
-
-        /* LISTADO DE EVENTOS */
-        .lista-eventos {
-            display: grid;
-            gap: 11px;
-        }
-
-        .evento-fila {
-            padding: 17px;
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            transition: border-color .2s, background .2s;
-        }
-
-        .evento-fila:hover {
-            background: #fafcfd;
-            border-color: #bbcad8;
-        }
-
-        .evento-fila.seleccionado {
-            border-color: #829aaf;
-            background: #f4f8fb;
-            box-shadow: inset 3px 0 0 #526e88;
-        }
-
-        .evento-fila .evento-nombre {
-            color: var(--navy);
-            font-size: 14px;
-            font-weight: 750;
-        }
-
-        .evento-detalles {
-            margin: 11px 0;
-            display: grid;
-            gap: 5px;
-            color: #64748b;
-            font-size: 12px;
-        }
-
-        .evento-asignacion {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 13px 0;
-            padding: 10px 12px;
-            background: #f6f8fa;
-            border-radius: 7px;
-            font-size: 12px;
-            color: #627084;
-        }
-
-        .evento-asignacion strong {
-            color: var(--navy);
-            font-size: 16px;
-        }
-
-        /* RESUMEN EVENTO */
-        .resumen {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            background: transparent;
-            padding: 0;
-            margin-bottom: 23px;
-        }
-
-        .resumen-dato {
-            min-width: 0;
-            padding: 14px 15px;
-            background: #f7f9fb;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            overflow-wrap: anywhere;
-        }
-
-        .resumen-dato strong {
-            display: block;
-            color: var(--muted);
-            font-size: 11px;
-            font-weight: 650;
-            margin-bottom: 5px;
-        }
-
-        .resumen-dato span {
-            color: var(--navy);
-            font-size: 13px;
-            font-weight: 650;
-        }
-
-        .resumen-dato.destacado {
-            background: var(--navy);
-            border-color: var(--navy);
-        }
-
-        .resumen-dato.destacado strong {
-            color: #b8c7d5;
-        }
-
-        .resumen-dato.destacado span {
-            color: white;
-            font-size: 20px;
-            font-weight: 750;
-        }
-
-        /* SECCIONES DEL DETALLE */
-        .seccion-titulo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--navy);
-            font-size: 15px;
-            font-weight: 700;
-            margin: 0 0 13px;
-        }
-
-        .seccion-titulo .icono {
-            display: grid;
-            place-items: center;
-            width: 34px;
-            height: 34px;
-            background: #eef2f6;
-            border-radius: 8px;
-            font-size: 18px;
-        }
-
-        .separador {
-            border-top: 1px solid var(--border);
-            padding-top: 22px;
-            margin-top: 23px;
-        }
-
-        .lista-asignados {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .lista-asignados .badge {
-            padding: 10px 12px;
-            background: #e9f1f8 !important;
-            color: #456681;
-            border: 1px solid #d3e1ec;
-            border-radius: 7px;
-            font-size: 11px;
-            font-weight: 650;
-        }
-
-        /* CUADRÍCULA DE BRINCOLINES */
-        #listaUnidades {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        .unidad {
-            display: block;
-            min-width: 0;
-            height: 100%;
-            padding: 17px;
-            background: #fbfcfd;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            cursor: pointer;
-            transition: border-color .2s, background .2s;
-        }
-
-        .unidad:hover:not(.unidad-no-disponible) {
-            border-color: #a6b8ca;
-        }
-
-        .unidad:has(input:checked) {
-            background: #edf3f8;
-            border-color: #829aaf;
-            box-shadow: inset 0 0 0 1px #829aaf;
-        }
-
-        .unidad .form-check {
-            padding-left: 25px;
-            margin: 0;
-        }
-
-        .unidad .form-check-input {
-            margin-left: -25px;
-        }
-
-        .unidad .fw-bold {
-            display: block;
-            color: var(--navy);
-            font-size: 13px;
-            overflow-wrap: anywhere;
-        }
-
-        .unidad .small {
-            margin-top: 7px;
-            line-height: 1.55;
-        }
-
-        .unidad-no-disponible {
-            opacity: .55;
-            background: #f5f6f7;
-            cursor: not-allowed;
-        }
-
-        .unidad-no-disponible:has(input:checked) {
-            opacity: .8;
-        }
-
-        /* CONTADOR */
-        .contador-seleccion {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin: 19px 0;
-            padding: 17px;
-            background: #f7f9fb;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-        }
-
-        .contador-seleccion span {
-            color: #64748b;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .contador-seleccion .cantidad {
-            color: var(--navy);
-            font-size: 22px;
-            font-weight: 800;
-        }
-
-        /* DEVOLUCIONES */
-        .lista-mantenimiento {
-            padding: 17px;
-            background: #f8fafb;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-        }
-
-        .lista-mantenimiento .form-check {
-            padding-top: 7px;
-            padding-bottom: 7px;
-        }
-
-        .confirmacion-devolucion {
-            padding: 15px;
-            border: 1px solid #d4e5db;
-            border-radius: 9px;
-            background: #f1f8f3;
-        }
-
-        /* BOTONES */
-        .btn {
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 650;
-        }
-
-        .btn-tarsi {
-            background: var(--navy);
-            border: 1px solid var(--navy);
-            color: white;
-        }
-
-        .btn-tarsi:hover {
-            background: #41546a;
-            color: white;
-            border-color: #41546a;
-        }
-
-        .btn-outline-primary {
-            background: white;
-            color: var(--navy);
-            border-color: #dce3e9;
-        }
-
-        .btn-outline-primary:hover {
-            background: #e9eef3;
-            color: var(--navy);
-            border-color: #c9d4df;
-        }
-
-        .btn-success {
-            background: var(--green);
-            border-color: var(--green);
-        }
-
-        .btn-success:hover {
-            background: #306c52;
-            border-color: #306c52;
-        }
-
-        .btn-accion {
-            min-height: 44px;
-            padding: 11px 15px;
-            font-size: 13px;
-        }
-
-        .form-check-input:checked {
-            background-color: var(--navy);
-            border-color: var(--navy);
-        }
-
-        .badge {
-            border-radius: 6px;
-            font-size: 10px;
-            padding: 6px 9px;
-        }
-
-        .alert {
-            border-radius: 8px;
-            font-size: 12px;
-            line-height: 1.6;
-        }
-
-        /* PANTALLA SIN EVENTO */
-        .sin-seleccion {
-            text-align: center;
-            padding: 58px 22px;
-        }
-
-        .sin-seleccion .ilustracion {
-            display: grid;
-            place-items: center;
-            width: 75px;
-            height: 75px;
-            margin: 0 auto 18px;
-            background: #eef2f6;
-            border-radius: 18px;
-            font-size: 35px;
-        }
-
-        .sin-seleccion h4 {
-            font-size: 18px;
-            font-weight: 700;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 1200px) {
-            #listaUnidades {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 991px) {
-            .navbar-tarsi {
-                position: relative;
-                width: 100%;
-                padding: 16px 18px !important;
-            }
-
-            .navbar-tarsi .container {
-                height: auto;
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-                flex-wrap: wrap;
-            }
-
-            .navbar-brand {
-                padding: 0;
-                border: none;
-            }
-
-            .nav-enlaces {
-                display: flex;
-                flex-wrap: wrap;
-            }
-
-            .nav-inferior {
-                margin: 0;
-            }
-
-            main.container {
-                width: 100%;
-                margin-left: 0;
-                padding: 23px 17px !important;
-            }
-
-            #listaUnidades {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 600px) {
-            .navbar-tarsi .container {
-                align-items: flex-start;
-            }
-
-            .nav-enlaces {
-                width: 100%;
-            }
-
-            .nav-inferior {
-                width: 100%;
-            }
-
-            .encabezado-vista h2 {
-                font-size: 23px;
-            }
-
-            .card-body,
-            .card-cabecera {
-                padding: 17px !important;
-            }
-
-            .resumen,
-            #listaUnidades {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snacks & More | Brincolines de Salones</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --navy:#263445;
+    --sidebar:#202c3a;
+    --bg:#f4f6f8;
+    --border:#e7ebef;
+    --muted:#788494;
+    --green:#398261;
+}
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--navy);
+    font:14px 'Segoe UI',Arial,sans-serif;
+}
+[hidden] { display:none!important; }
+.text-muted { color:var(--muted)!important; }
+
+/* BARRA LATERAL */
+.navbar-tarsi {
+    position:fixed;
+    inset:0 auto 0 0;
+    width:245px;
+    padding:28px 18px!important;
+    background:var(--sidebar);
+    z-index:100;
+    overflow-y:auto;
+    align-items:stretch;
+}
+.navbar-tarsi .container {
+    height:100%;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:22px;
+}
+.navbar-brand {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0;
+    padding-bottom:23px;
+    border-bottom:1px solid #ffffff20;
+    white-space:normal;
+}
+.navbar-tarsi img {
+    width:46px;
+    height:46px;
+    object-fit:contain;
+    border-radius:9px;
+}
+.navbar-tarsi .titulo {
+    color:white;
+    font-size:15px;
+    line-height:1.4;
+}
+.nav-seccion {
+    color:#8fa1b4;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:10px;
+}
+.nav-enlaces { display:grid; gap:8px; }
+.nav-enlaces a {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:12px;
+    border:1px solid transparent;
+    border-radius:8px;
+    color:#c7d1dc;
+    font-size:12px;
+    font-weight:600;
+    text-decoration:none;
+}
+.nav-enlaces a:hover,.nav-enlaces a.activo {
+    background:#ffffff16;
+    color:white;
+}
+.nav-icono { width:23px; text-align:center; font-size:17px; }
+.nav-inferior { margin-top:auto; }
+.nav-inferior a {
+    display:block;
+    padding:12px;
+    border:1px solid #ffffff25;
+    border-radius:8px;
+    background:#ffffff10;
+    color:white;
+    text-decoration:none;
+    text-align:center;
+    font-size:12px;
+}
+.nav-inferior a:hover { background:#354557; }
+
+/* CONTENIDO */
+main.container {
+    width:calc(100% - 245px);
+    max-width:none;
+    margin-left:245px;
+    padding:34px 30px 55px!important;
+}
+.encabezado-vista {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:26px;
+}
+.encabezado-vista h2 {
+    margin:0 0 8px;
+    font-size:27px;
+    font-weight:750;
+}
+.encabezado-vista p {
+    max-width:750px;
+    margin:0;
+    color:var(--muted);
+    line-height:1.65;
+    font-size:13px;
+}
+
+/* TARJETAS */
+.card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:0 2px 8px #20304008;
+    overflow:hidden;
+}
+.card-body { padding:22px!important; }
+.card-cabecera {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:19px 22px;
+    background:#fafbfd;
+    border-bottom:1px solid var(--border);
+}
+.card-cabecera h4 {
+    margin:0;
+    font-size:16px;
+    font-weight:700;
+}
+.card-cabecera small {
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* LISTADO DE EVENTOS */
+.lista-eventos { display:grid; gap:11px; }
+.evento-fila {
+    padding:17px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:10px;
+}
+.evento-fila:hover { border-color:#bbcad8; background:#fafcfd; }
+.evento-fila.seleccionado {
+    border-color:#829aaf;
+    background:#f4f8fb;
+    box-shadow:inset 3px 0 0 #526e88;
+}
+.evento-nombre { font-size:14px; font-weight:750; }
+.evento-detalles {
+    display:grid;
+    gap:5px;
+    margin:11px 0;
+    color:#64748b;
+    font-size:12px;
+}
+.evento-asignacion {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:13px 0;
+    padding:10px 12px;
+    background:#f6f8fa;
+    border-radius:7px;
+    font-size:12px;
+}
+.evento-asignacion strong { font-size:16px; }
+
+/* RESUMEN */
+.resumen {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    margin-bottom:23px;
+}
+.resumen-dato {
+    padding:14px 15px;
+    background:#f7f9fb;
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow-wrap:anywhere;
+}
+.resumen-dato strong {
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-bottom:5px;
+}
+.resumen-dato span { font-size:13px; font-weight:650; }
+.resumen-dato.destacado { background:var(--navy); color:white; }
+.resumen-dato.destacado strong { color:#b8c7d5; }
+.resumen-dato.destacado span { font-size:20px; font-weight:750; }
+.foto-salon {
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+/* SECCIONES */
+.seccion-titulo {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:15px;
+    font-weight:700;
+    margin:0 0 13px;
+}
+.seccion-titulo .icono {
+    display:grid;
+    place-items:center;
+    width:34px;
+    height:34px;
+    background:#eef2f6;
+    border-radius:8px;
+    font-size:18px;
+}
+.separador {
+    border-top:1px solid var(--border);
+    padding-top:22px;
+    margin-top:23px;
+}
+
+/* BRINCOLINES ASIGNADOS */
+.lista-asignados {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:12px;
+}
+.asignado {
+    border:1px solid var(--border);
+    background:#f8fafb;
+    border-radius:9px;
+    overflow:hidden;
+}
+.asignado-info { padding:12px; }
+.asignado-info strong { display:block; font-size:13px; }
+.asignado-info small { display:block; color:var(--muted); }
+.foto-unidad,.sin-foto {
+    width:100%;
+    height:135px;
+    object-fit:cover;
+    background:#edf2f6;
+    border-radius:8px;
+}
+.sin-foto {
+    display:grid;
+    place-items:center;
+    font-size:30px;
+}
+
+/* SELECCIÓN DE UNIDADES */
+#listaUnidades {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+.unidad {
+    position:relative;
+    display:block;
+    padding:13px;
+    background:#fbfcfd;
+    border:1px solid var(--border);
+    border-radius:10px;
+    cursor:pointer;
+    transition:.2s;
+}
+.unidad:hover:not(.unidad-no-disponible) { border-color:#a6b8ca; }
+.unidad:has(input:checked) {
+    background:#edf7f0;
+    border-color:var(--green);
+    box-shadow:inset 0 0 0 1px var(--green);
+}
+.unidad .form-check { padding-left:25px; margin-top:12px; }
+.unidad .fw-bold { display:block; font-size:13px; }
+.unidad .small { margin-top:6px; }
+.unidad-no-disponible {
+    opacity:.55;
+    cursor:not-allowed;
+}
+.contador-seleccion {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin:19px 0;
+    padding:17px;
+    background:#f7f9fb;
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+.contador-seleccion span { font-size:12px; color:var(--muted); }
+.contador-seleccion .cantidad { font-size:22px; font-weight:800; }
+
+/* DEVOLUCIONES */
+.lista-mantenimiento,.confirmacion-devolucion {
+    padding:17px;
+    background:#f8fafb;
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+.lista-mantenimiento .form-check { padding-top:7px; padding-bottom:7px; }
+.confirmacion-devolucion {
+    background:#f1f8f3;
+    border-color:#d4e5db;
+}
+
+/* BOTONES */
+.btn { border-radius:8px; font-size:12px; font-weight:650; }
+.btn-tarsi { background:var(--navy); color:white; border:1px solid var(--navy); }
+.btn-tarsi:hover { background:#41546a; color:white; }
+.btn-outline-primary { color:var(--navy); border-color:#dce3e9; }
+.btn-outline-primary:hover { background:#e9eef3; color:var(--navy); }
+.btn-success { background:var(--green); border-color:var(--green); }
+.btn-accion { min-height:44px; padding:11px 15px; font-size:13px; }
+.form-check-input:checked {
+    background-color:var(--navy);
+    border-color:var(--navy);
+}
+.badge { border-radius:6px; font-size:10px; padding:6px 9px; }
+.alert { border-radius:8px; font-size:12px; line-height:1.6; }
+
+/* SIN EVENTO */
+.sin-seleccion { text-align:center; padding:58px 22px; }
+.ilustracion {
+    display:grid;
+    place-items:center;
+    width:75px;
+    height:75px;
+    margin:0 auto 18px;
+    background:#eef2f6;
+    border-radius:18px;
+    font-size:35px;
+}
+.sin-seleccion h4 { font-size:18px; font-weight:700; }
+
+/* RESPONSIVE */
+@media(max-width:1200px) {
+    #listaUnidades { grid-template-columns:1fr; }
+}
+@media(max-width:991px) {
+    .navbar-tarsi { position:relative; width:100%; padding:16px 18px!important; }
+    .navbar-tarsi .container { height:auto; }
+    .nav-enlaces { display:flex; flex-wrap:wrap; }
+    main.container { width:100%; margin:0; padding:23px 17px!important; }
+    #listaUnidades { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+    .resumen,#listaUnidades { grid-template-columns:1fr; }
+    .card-body,.card-cabecera { padding:17px!important; }
+    .encabezado-vista h2 { font-size:23px; }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- NAVEGACIÓN -->
-    <nav class="navbar navbar-tarsi">
-        <div class="container">
+<%
+    const claseEstado = estado => ({
+        cancelada:'bg-danger',
+        finalizada:'bg-success',
+        en_curso:'bg-primary',
+        confirmada:'bg-success',
+        pendiente:'bg-warning text-dark'
+    })[estado] || 'bg-secondary';
 
-            <a class="navbar-brand d-flex align-items-center"
-               href="/">
-                <img src="/img/logo.jpg"
-                     alt="Snacks & More"
-                     height="55"
-                     class="me-3">
+    const idsAsignados = new Set(asignados.map(b => Number(b.id)));
 
-                <strong class="titulo">
-                    Brincolines de Salones
-                </strong>
+    const asignacionesInvalidas = asignados.filter(b =>
+        !candidatos.some(c => Number(c.id) === Number(b.id) && c.disponible)
+    );
+%>
+
+<!-- BARRA LATERAL -->
+<nav class="navbar navbar-tarsi">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <img src="/img/logo.jpg" alt="Snacks & More">
+            <strong class="titulo">Brincolines de Salones</strong>
+        </a>
+
+        <div class="nav-enlaces">
+            <div class="nav-seccion w-100">Administración</div>
+
+            <a href="/admin/brincolines/asignaciones" class="activo">
+                <span class="nav-icono">📋</span> Asignaciones de eventos
             </a>
 
-            <div class="nav-enlaces">
-                <div class="nav-seccion w-100">
-                    Administración
+            <a href="/admin/brincolines">
+                <span class="nav-icono">🎈</span> Inventario de brincolines
+            </a>
+
+            <a href="/admin/salones">
+                <span class="nav-icono">🏠</span> Administración de salones
+            </a>
+
+            <a href="/caja/eventos">
+                <span class="nav-icono">📅</span> Reservaciones
+            </a>
+        </div>
+
+        <div class="nav-inferior">
+            <a href="/">Volver al panel</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- ENCABEZADO -->
+    <div class="encabezado-vista">
+        <div>
+            <h2>Asignación de Brincolines</h2>
+            <p>
+                Consulta y administra las unidades seleccionadas para cada evento.
+                Los brincolines asignados no estarán disponibles para rentas
+                en horarios incompatibles.
+            </p>
+        </div>
+        <a href="/admin/brincolines" class="btn btn-outline-primary px-3 py-2">
+            🎈 Ver inventario
+        </a>
+    </div>
+
+    <% if (mensaje) { %>
+        <div class="alert alert-success mb-4"><%= mensaje %></div>
+    <% } %>
+
+    <% if (error) { %>
+        <div class="alert alert-danger mb-4"><%= error %></div>
+    <% } %>
+
+    <div class="row g-4 align-items-start">
+
+        <!-- LISTADO DE EVENTOS -->
+        <div class="col-lg-5 col-xl-4">
+            <section class="card">
+                <div class="card-cabecera">
+                    <div>
+                        <h4>Reservaciones</h4>
+                        <small>Selecciona un evento</small>
+                    </div>
+                    <span class="badge bg-secondary"><%= eventos.length %></span>
                 </div>
 
-                <a href="/admin/brincolines/asignaciones"
-                   class="activo">
-                    <span class="nav-icono">📋</span>
-                    Asignaciones de eventos
-                </a>
+                <div class="card-body">
+                    <% if (!eventos.length) { %>
+                        <div class="alert alert-info mb-0">
+                            No hay eventos registrados.
+                        </div>
+                    <% } %>
 
-                <a href="/admin/brincolines">
-                    <span class="nav-icono">🎈</span>
-                    Inventario de brincolines
-                </a>
-            </div>
+                    <div class="lista-eventos">
+                        <% eventos.forEach(e => {
+                            const seleccionado = evento && Number(evento.id) === Number(e.id);
+                        %>
 
-            <div class="nav-inferior">
-                <a href="/">
-                    Volver al panel
-                </a>
-            </div>
+                            <article class="evento-fila <%= seleccionado ? 'seleccionado' : '' %>">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                    <strong class="evento-nombre">Evento #<%= e.id %></strong>
+                                    <span class="badge <%= claseEstado(e.estado) %>">
+                                        <%= e.estado.replace('_',' ') %>
+                                    </span>
+                                </div>
 
+                                <div class="evento-detalles">
+                                    <span>🏠 <%= e.salon_nombre %></span>
+                                    <span>👤 <%= e.cliente_nombre %></span>
+                                    <span>📅 <%= e.inicio_texto %></span>
+                                </div>
+
+                                <div class="evento-asignacion">
+                                    <span>Asignados / máximo</span>
+                                    <strong><%= e.asignados %> / <%= e.requeridos %></strong>
+                                </div>
+
+                                <a href="/admin/brincolines/asignaciones?evento=<%= e.id %>"
+                                    class="btn btn-outline-primary w-100">
+                                    <%= seleccionado ? 'Evento seleccionado' : 'Administrar unidades' %>
+                                </a>
+                            </article>
+
+                        <% }); %>
+                    </div>
+                </div>
+            </section>
         </div>
-    </nav>
 
-    <main class="container">
+        <!-- DETALLE -->
+        <div class="col-lg-7 col-xl-8">
 
-        <!-- ENCABEZADO -->
-        <div class="encabezado-vista">
-            <div>
-                <h2>Asignación de Brincolines</h2>
+            <% if (!evento) { %>
 
-                <p>
-                    Administra las unidades físicas asignadas a los eventos.
-                    Los brincolines utilizados en salones no estarán
-                    disponibles para rentas a domicilio en horarios
-                    incompatibles.
-                </p>
-            </div>
-
-            <a href="/admin/brincolines"
-               class="btn btn-outline-primary px-3 py-2">
-                🎈 Ver inventario
-            </a>
-        </div>
-
-        <!-- MENSAJES -->
-        <% if (mensaje) { %>
-            <div class="alert alert-success mb-4">
-                <%= mensaje %>
-            </div>
-        <% } %>
-
-        <% if (error) { %>
-            <div class="alert alert-danger mb-4">
-                <%= error %>
-            </div>
-        <% } %>
-
-        <div class="row g-4 align-items-start">
-
-            <!-- PANEL DE EVENTOS -->
-            <div class="col-lg-5 col-xl-4">
                 <section class="card">
+                    <div class="sin-seleccion">
+                        <div class="ilustracion">🎈</div>
+                        <h4>Selecciona un evento</h4>
+                        <p class="text-muted mb-0">
+                            Elige una reservación para consultar, modificar
+                            o liberar sus brincolines.
+                        </p>
+                    </div>
+                </section>
 
+            <% } else { %>
+
+                <section class="card">
                     <div class="card-cabecera">
                         <div>
-                            <h4>Reservaciones</h4>
-                            <small>
-                                Selecciona un evento
-                            </small>
+                            <h4>Detalle del evento #<%= evento.id %></h4>
+                            <small>Administración de unidades físicas</small>
                         </div>
-
-                        <span class="badge bg-secondary">
-                            <%= eventos.length %>
+                        <span class="badge <%= claseEstado(evento.estado) %>">
+                            <%= evento.estado.replace('_',' ') %>
                         </span>
                     </div>
 
                     <div class="card-body">
 
-                        <% if (!eventos.length) { %>
-                            <div class="alert alert-info mb-0">
-                                No hay eventos registrados.
-                            </div>
+                        <!-- FOTO DEL SALÓN -->
+                        <% if (evento.salon_imagen) { %>
+                            <img src="<%= evento.salon_imagen %>"
+                                class="foto-salon"
+                                alt="<%= evento.salon_nombre %>"
+                                onerror="this.hidden=true">
                         <% } %>
 
-                        <div class="lista-eventos">
+                        <!-- INFORMACIÓN -->
+                        <div class="resumen">
+                            <div class="resumen-dato">
+                                <strong>Salón</strong>
+                                <span><%= evento.salon_nombre %></span>
+                            </div>
 
-                            <% eventos.forEach(e => { %>
+                            <div class="resumen-dato">
+                                <strong>Cliente</strong>
+                                <span><%= evento.cliente_nombre %></span>
+                            </div>
 
-                                <article class="evento-fila <%= evento &&
-                                    Number(evento.id) === Number(e.id)
-                                        ? 'seleccionado'
-                                        : '' %>">
+                            <div class="resumen-dato">
+                                <strong>Inicio del evento</strong>
+                                <span><%= evento.inicio_texto %></span>
+                            </div>
 
-                                    <div class="d-flex justify-content-between align-items-start gap-2">
-                                        <strong class="evento-nombre">
-                                            Evento #<%= e.id %>
-                                        </strong>
-
-                                        <span class="badge <%= e.estado === 'cancelada'
-                                            ? 'bg-danger'
-                                            : e.estado === 'finalizada'
-                                                ? 'bg-success'
-                                                : e.estado === 'en_curso'
-                                                    ? 'bg-primary'
-                                                    : 'bg-warning text-dark' %>">
-                                            <%= e.estado.replace('_', ' ') %>
-                                        </span>
-                                    </div>
-
-                                    <div class="evento-detalles">
-                                        <span>
-                                            🏠 <%= e.salon_nombre %>
-                                        </span>
-
-                                        <span>
-                                            👤 <%= e.cliente_nombre %>
-                                        </span>
-
-                                        <span>
-                                            📅 <%= e.inicio_texto %>
-                                        </span>
-                                    </div>
-
-                                    <div class="evento-asignacion">
-                                        <span>
-                                            Unidades asignadas
-                                        </span>
-
-                                        <strong>
-                                            <%= e.asignados %> /
-                                            <%= e.requeridos %>
-                                        </strong>
-                                    </div>
-
-                                    <a href="/admin/brincolines/asignaciones?evento=<%= e.id %>"
-                                       class="btn btn-outline-primary w-100">
-                                        <%= evento && Number(evento.id) === Number(e.id)
-                                            ? 'Evento seleccionado'
-                                            : 'Administrar unidades' %>
-                                    </a>
-
-                                </article>
-
-                            <% }) %>
-
+                            <div class="resumen-dato destacado">
+                                <strong>Máximo permitido</strong>
+                                <span><%= evento.requeridos %> brincolines</span>
+                            </div>
                         </div>
 
-                    </div>
-                </section>
-            </div>
+                        <!-- ASIGNADOS -->
+                        <div class="mb-4">
+                            <h5 class="seccion-titulo">
+                                <span class="icono">✅</span>
+                                Brincolines asignados (<%= asignados.length %>)
+                            </h5>
 
-            <!-- DETALLE DEL EVENTO -->
-            <div class="col-lg-7 col-xl-8">
+                            <% if (!asignados.length) { %>
 
-                <% if (!evento) { %>
-
-                    <section class="card">
-                        <div class="sin-seleccion">
-
-                            <div class="ilustracion">
-                                🎈
-                            </div>
-
-                            <h4 class="titulo">
-                                Selecciona un evento
-                            </h4>
-
-                            <p class="text-muted mb-0">
-                                Elige una reservación del listado
-                                para consultar, asignar o liberar
-                                sus brincolines físicos.
-                            </p>
-
-                        </div>
-                    </section>
-
-                <% } else { %>
-
-                    <section class="card">
-
-                        <div class="card-cabecera">
-                            <div>
-                                <h4>
-                                    Detalle del evento #<%= evento.id %>
-                                </h4>
-
-                                <small>
-                                    Administración de unidades físicas
-                                </small>
-                            </div>
-
-                            <span class="badge <%= evento.estado === 'cancelada'
-                                ? 'bg-danger'
-                                : evento.estado === 'finalizada'
-                                    ? 'bg-success'
-                                    : evento.estado === 'en_curso'
-                                        ? 'bg-primary'
-                                        : 'bg-warning text-dark' %>">
-                                <%= evento.estado.replace('_', ' ') %>
-                            </span>
-                        </div>
-
-                        <div class="card-body">
-
-                            <!-- DATOS PRINCIPALES -->
-                            <div class="resumen">
-
-                                <div class="resumen-dato">
-                                    <strong>Salón</strong>
-                                    <span>
-                                        <%= evento.salon_nombre %>
-                                    </span>
+                                <div class="alert alert-light border mb-0">
+                                    No hay brincolines asignados actualmente.
+                                    Es válido reservar un salón sin brincolines.
                                 </div>
 
-                                <div class="resumen-dato">
-                                    <strong>Cliente</strong>
-                                    <span>
-                                        <%= evento.cliente_nombre %>
-                                    </span>
-                                </div>
+                            <% } else { %>
 
-                                <div class="resumen-dato">
-                                    <strong>Horario del evento</strong>
-                                    <span>
-                                        <%= evento.inicio_texto %>
-                                    </span>
-                                </div>
+                                <div class="lista-asignados">
+                                    <% asignados.forEach(b => { %>
+                                        <article class="asignado">
 
-                                <div class="resumen-dato destacado">
-                                    <strong>Unidades requeridas</strong>
-                                    <span>
-                                        <%= evento.requeridos %>
-                                    </span>
-                                </div>
-
-                            </div>
-
-                            <!-- ASIGNADOS -->
-                            <div class="mb-4">
-
-                                <h5 class="seccion-titulo">
-                                    <span class="icono">✅</span>
-                                    Brincolines asignados
-                                </h5>
-
-                                <% if (!asignados.length) { %>
-
-                                    <div class="alert alert-warning mb-0">
-                                        Este evento todavía no tiene
-                                        brincolines físicos asignados.
-                                    </div>
-
-                                <% } else { %>
-
-                                    <div class="lista-asignados">
-                                        <% asignados.forEach(b => { %>
-
-                                            <span class="badge bg-primary">
-                                                <%= b.codigo %>
-                                                · <%= b.nombre %>
-                                            </span>
-
-                                        <% }) %>
-                                    </div>
-
-                                <% } %>
-
-                            </div>
-
-                            <!-- ASIGNAR UNIDADES -->
-                            <% if (
-                                ['pendiente', 'confirmada'].includes(
-                                    evento.estado
-                                )
-                            ) { %>
-
-                                <div class="separador">
-
-                                    <h5 class="seccion-titulo">
-                                        <span class="icono">🎈</span>
-                                        Seleccionar unidades físicas
-                                    </h5>
-
-                                    <p class="text-muted small mb-3">
-                                        Selecciona exactamente
-                                        <strong><%= evento.requeridos %></strong>
-                                        unidad(es). Las demás pueden estar
-                                        ocupadas, en mantenimiento
-                                        o desactivadas.
-                                    </p>
-
-                                    <form action="/admin/brincolines/asignaciones/<%= evento.id %>"
-                                          method="POST"
-                                          id="formAsignacion"
-                                          data-maximo="<%= evento.requeridos %>"
-                                          onsubmit="return confirmarAsignacion()">
-
-                                        <!-- UNIDADES -->
-                                        <div id="listaUnidades">
-
-                                            <% if (!candidatos.length) { %>
-
-                                                <div class="alert alert-warning">
-                                                    No hay unidades operativas.
-                                                </div>
-
+                                            <% if (b.imagen) { %>
+                                                <img src="<%= b.imagen %>" class="foto-unidad"
+                                                    alt="<%= b.nombre %>"
+                                                    onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                                                <div class="sin-foto" hidden>🏰</div>
+                                            <% } else { %>
+                                                <div class="sin-foto">🏰</div>
                                             <% } %>
 
-                                            <% candidatos.forEach(b => { %>
+                                            <div class="asignado-info">
+                                                <strong><%= b.nombre %></strong>
+                                                <small>Código: <%= b.codigo %></small>
 
-                                                <%
-                                                    const seleccionado =
-                                                        asignados.some(a =>
-                                                            Number(a.id) === Number(b.id)
-                                                        );
-
-                                                    const habilitado =
-                                                        b.disponible === true;
-                                                %>
-
-                                                <label class="unidad <%= habilitado
-                                                    ? ''
-                                                    : 'unidad-no-disponible' %>">
-
-                                                    <div class="form-check">
-
-                                                        <input type="checkbox"
-                                                               name="brincolines_ids"
-                                                               value="<%= b.id %>"
-                                                               data-disponible="<%= habilitado ? '1' : '0' %>"
-                                                               class="form-check-input unidad-check"
-                                                               <%= seleccionado ? 'checked' : '' %>
-                                                               <%= habilitado ? '' : 'disabled' %>>
-
-                                                        <span class="fw-bold">
-                                                            <%= b.codigo %>
-                                                            · <%= b.nombre %>
-                                                        </span>
-
-                                                        <div class="small text-muted">
-                                                            <%= b.tipo %>
-                                                            · <%= b.largo_m %> ×
-                                                            <%= b.ancho_m %> m
-                                                        </div>
-
-                                                        <% if (!habilitado) { %>
-                                                            <span class="small text-danger">
-                                                                Ocupado en este horario
-                                                            </span>
-                                                        <% } %>
-
-                                                    </div>
-                                                </label>
-
-                                            <% }) %>
-
-                                        </div>
-
-                                        <!-- CONTADOR -->
-                                        <div class="contador-seleccion">
-                                            <span>
-                                                Unidades seleccionadas
-                                            </span>
-
-                                            <div>
-                                                <strong class="cantidad"
-                                                        id="cantidadSeleccionada">
-                                                    0
-                                                </strong>
-
-                                                <span>
-                                                    / <%= evento.requeridos %>
+                                                <span class="badge bg-primary mt-2">
+                                                    <%= b.estado.replace('_',' ') %>
                                                 </span>
+
+                                                <% if (Number(b.activo) !== 1 || b.estado_fisico !== 'operativo') { %>
+                                                    <span class="badge bg-danger mt-1">
+                                                        Revisar unidad
+                                                    </span>
+                                                <% } %>
                                             </div>
-                                        </div>
-
-                                        <button type="submit"
-                                                class="btn btn-tarsi btn-accion w-100">
-                                            Guardar asignación
-                                        </button>
-
-                                    </form>
-
+                                        </article>
+                                    <% }); %>
                                 </div>
 
                             <% } %>
+                        </div>
 
-                            <!-- LIBERAR UNIDADES -->
-                            <% if (
-                                ['finalizada', 'cancelada'].includes(
-                                    evento.estado
-                                ) && asignados.length > 0
-                            ) { %>
+                        <!-- MODIFICAR ASIGNACIÓN -->
+                        <% if (['pendiente','confirmada'].includes(evento.estado)) { %>
 
-                                <div class="separador">
+                            <div class="separador">
+                                <h5 class="seccion-titulo">
+                                    <span class="icono">🎈</span>
+                                    Seleccionar unidades físicas
+                                </h5>
 
-                                    <h5 class="seccion-titulo">
-                                        <span class="icono">📦</span>
-                                        Devolución de brincolines
-                                    </h5>
+                                <p class="text-muted small mb-3">
+                                    Puedes seleccionar desde cero hasta
+                                    <strong><%= evento.requeridos %></strong> unidades.
+                                    Los brincolines contratados desde caja aparecen seleccionados.
+                                </p>
 
-                                    <p class="text-muted small">
-                                        Después de recibir y revisar
-                                        las unidades, regístralas como
-                                        liberadas. Las dañadas pasarán
-                                        a mantenimiento.
-                                    </p>
+                                <% if (asignacionesInvalidas.length) { %>
+                                    <div class="alert alert-warning">
+                                        Algunas unidades previamente asignadas ya no están disponibles:
+                                        <strong>
+                                            <%= asignacionesInvalidas.map(b => b.nombre).join(', ') %>
+                                        </strong>.
+                                        Revisa la selección antes de guardarla.
+                                    </div>
+                                <% } %>
 
-                                    <form action="/admin/brincolines/asignaciones/<%= evento.id %>/liberar"
-                                          method="POST"
-                                          onsubmit="return confirm('¿Confirmas la devolución física y liberación de estas unidades?')">
+                                <form action="/admin/brincolines/asignaciones/<%= evento.id %>"
+                                    method="POST"
+                                    id="formAsignacion"
+                                    data-maximo="<%= evento.requeridos %>"
+                                    onsubmit="return confirmarAsignacion()">
 
-                                        <div class="lista-mantenimiento mb-3">
+                                    <div id="listaUnidades">
 
-                                            <strong class="d-block mb-2">
-                                                Marca las unidades con daños:
-                                            </strong>
+                                        <% if (!candidatos.length) { %>
+                                            <div class="alert alert-warning">
+                                                No hay unidades operativas.
+                                            </div>
+                                        <% } %>
 
-                                            <% asignados.forEach(b => { %>
+                                        <% candidatos.forEach(b => {
+                                            const habilitado = b.disponible === true;
+                                            const seleccionado = idsAsignados.has(Number(b.id)) && habilitado;
+                                        %>
+
+                                            <label class="unidad <%= habilitado ? '' : 'unidad-no-disponible' %>">
+
+                                                <% if (b.imagen) { %>
+                                                    <img src="<%= b.imagen %>"
+                                                        class="foto-unidad"
+                                                        alt="<%= b.nombre %>"
+                                                        onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                                                    <div class="sin-foto" hidden>🏰</div>
+                                                <% } else { %>
+                                                    <div class="sin-foto">🏰</div>
+                                                <% } %>
 
                                                 <div class="form-check">
                                                     <input type="checkbox"
-                                                           name="mantenimiento_ids"
-                                                           value="<%= b.id %>"
-                                                           class="form-check-input"
-                                                           id="mantenimiento<%= b.id %>">
+                                                        name="brincolines_ids"
+                                                        value="<%= b.id %>"
+                                                        data-disponible="<%= habilitado ? '1' : '0' %>"
+                                                        class="form-check-input unidad-check"
+                                                        <%= seleccionado ? 'checked' : '' %>
+                                                        <%= habilitado ? '' : 'disabled' %>>
 
-                                                    <label for="mantenimiento<%= b.id %>"
-                                                           class="form-check-label">
-                                                        <%= b.codigo %>
-                                                        tiene daños
-                                                    </label>
+                                                    <span class="fw-bold">
+                                                        <%= b.codigo %> · <%= b.nombre %>
+                                                    </span>
+
+                                                    <div class="small text-muted">
+                                                        <%= b.tipo %> ·
+                                                        <%= b.largo_m %> × <%= b.ancho_m %> m
+                                                    </div>
+
+                                                    <span class="badge <%= habilitado ? 'bg-success' : 'bg-danger' %> mt-2">
+                                                        <%= habilitado ? 'Disponible' : 'Ocupado' %>
+                                                    </span>
                                                 </div>
+                                            </label>
 
-                                            <% }) %>
+                                        <% }); %>
+                                    </div>
 
+                                    <div class="contador-seleccion">
+                                        <span>Unidades seleccionadas</span>
+                                        <div>
+                                            <strong class="cantidad" id="cantidadSeleccionada">0</strong>
+                                            <span>/ <%= evento.requeridos %></span>
                                         </div>
+                                    </div>
 
-                                        <div class="confirmacion-devolucion mb-3">
-                                            <div class="form-check">
-                                                <input type="checkbox"
-                                                       name="devolucion_verificada"
-                                                       value="1"
-                                                       class="form-check-input"
-                                                       id="devolucionVerificada"
-                                                       required>
-
-                                                <label for="devolucionVerificada"
-                                                       class="form-check-label">
-                                                    Confirmo que las unidades
-                                                    han sido recibidas y revisadas.
-                                                </label>
-                                            </div>
-                                        </div>
-
-                                        <button type="submit"
-                                                class="btn btn-success btn-accion w-100">
-                                            Recibir y liberar unidades
-                                        </button>
-
-                                    </form>
-
-                                </div>
-
-                            <% } %>
-
-                            <!-- EVENTO EN CURSO -->
-                            <% if (evento.estado === 'en_curso') { %>
-
-                                <div class="alert alert-info mt-3">
-                                    El evento sigue en curso.
-                                    Las unidades permanecen bloqueadas
-                                    hasta su finalización y devolución.
-                                </div>
-
-                            <% } %>
-
-                            <!-- CONTROL DEL EVENTO -->
-                            <div class="separador">
-                                <a href="/eventos/<%= evento.id %>/control"
-                                   class="btn btn-outline-primary btn-accion w-100">
-                                    Ver Control del Evento
-                                </a>
+                                    <button type="submit" class="btn btn-tarsi btn-accion w-100">
+                                        Guardar asignación
+                                    </button>
+                                </form>
                             </div>
 
+                        <% } %>
+
+                        <!-- DEVOLUCIÓN -->
+                        <% if (['finalizada','cancelada'].includes(evento.estado) && asignados.length) { %>
+
+                            <div class="separador">
+                                <h5 class="seccion-titulo">
+                                    <span class="icono">📦</span>
+                                    Devolución de brincolines
+                                </h5>
+
+                                <p class="text-muted small">
+                                    Revisa las unidades antes de liberarlas.
+                                    Las que tengan daños pasarán a mantenimiento.
+                                </p>
+
+                                <form action="/admin/brincolines/asignaciones/<%= evento.id %>/liberar"
+                                    method="POST"
+                                    onsubmit="return confirm('¿Confirmas la devolución física y liberación de las unidades?')">
+
+                                    <div class="lista-mantenimiento mb-3">
+                                        <strong class="d-block mb-2">
+                                            Marca las unidades con daños:
+                                        </strong>
+
+                                        <% asignados.forEach(b => { %>
+                                            <div class="form-check">
+                                                <input type="checkbox"
+                                                    name="mantenimiento_ids"
+                                                    value="<%= b.id %>"
+                                                    class="form-check-input"
+                                                    id="mantenimiento<%= b.id %>">
+
+                                                <label for="mantenimiento<%= b.id %>" class="form-check-label">
+                                                    <%= b.codigo %> · <%= b.nombre %> tiene daños
+                                                </label>
+                                            </div>
+                                        <% }); %>
+                                    </div>
+
+                                    <div class="confirmacion-devolucion mb-3">
+                                        <div class="form-check">
+                                            <input type="checkbox"
+                                                name="devolucion_verificada"
+                                                value="1"
+                                                class="form-check-input"
+                                                id="devolucionVerificada"
+                                                required>
+
+                                            <label for="devolucionVerificada" class="form-check-label">
+                                                Confirmo que las unidades han sido recibidas y revisadas.
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-success btn-accion w-100">
+                                        Recibir y liberar unidades
+                                    </button>
+                                </form>
+                            </div>
+
+                        <% } %>
+
+                        <% if (evento.estado === 'en_curso') { %>
+                            <div class="alert alert-info mt-3">
+                                El evento está en curso. Las unidades asignadas
+                                permanecerán bloqueadas hasta su devolución.
+                            </div>
+                        <% } %>
+
+                        <div class="separador">
+                            <a href="/eventos/<%= evento.id %>/control"
+                                class="btn btn-outline-primary btn-accion w-100">
+                                Ver Control del Evento
+                            </a>
                         </div>
-                    </section>
+                    </div>
+                </section>
 
-                <% } %>
-
-            </div>
+            <% } %>
         </div>
-    </main>
+    </div>
+</main>
 
-    <script>
-        const form = document.getElementById('formAsignacion');
+<script>
+const form = document.getElementById('formAsignacion');
+const maximo = Number(form?.dataset.maximo || 0);
 
-        const maximo = Number(form?.dataset.maximo || 0);
+function actualizarSeleccion() {
+    if (!form) return;
 
-        function actualizarSeleccion() {
-            if (!form) return;
+    const checks = [...form.querySelectorAll('.unidad-check')];
+    const cantidad = checks.filter(c =>
+        c.checked && c.dataset.disponible === '1'
+    ).length;
 
-            const marcados = [
-                ...form.querySelectorAll(
-                    '.unidad-check:checked'
-                )
-            ];
+    document.getElementById('cantidadSeleccionada').textContent = cantidad;
 
-            document.getElementById(
-                'cantidadSeleccionada'
-            ).textContent = marcados.length;
+    checks.forEach(input => {
+        input.disabled = input.dataset.disponible !== '1' ||
+            (!input.checked && cantidad >= maximo);
+    });
+}
 
-            const checks = [
-                ...form.querySelectorAll('.unidad-check')
-            ];
+function confirmarAsignacion() {
+    if (!form) return false;
 
-            checks.forEach(input => {
-                if (input.dataset.disponible !== '1') {
-                    input.disabled = true;
-                    return;
-                }
+    const cantidad = form.querySelectorAll(
+        '.unidad-check:checked:not(:disabled)'
+    ).length;
 
-                input.disabled =
-                    !input.checked &&
-                    marcados.length >= maximo;
-            });
-        }
+    if (cantidad > maximo) {
+        alert(`Puedes seleccionar máximo ${maximo} brincolines.`);
+        return false;
+    }
 
-        function confirmarAsignacion() {
-            const cantidad = form.querySelectorAll(
-                '.unidad-check:checked:not(:disabled)'
-            ).length;
+    return confirm(
+        `¿Guardar la asignación con ${cantidad} brincolín(es)?\n\n` +
+        'Esta selección reemplazará la asignación anterior. ' +
+        'Se verificará nuevamente la disponibilidad.'
+    );
+}
 
-            if (cantidad !== maximo) {
-                alert(
-                    'Debes seleccionar exactamente ' +
-                    maximo + ' brincolín(es).'
-                );
-
-                return false;
-            }
-
-            return confirm(
-                '¿Guardar las unidades físicas para este evento?\n\n' +
-                'Se verificará nuevamente su disponibilidad.'
-            );
-        }
-
-        if (form) {
-            form.addEventListener(
-                'change',
-                actualizarSeleccion
-            );
-
-            actualizarSeleccion();
-        }
-    </script>
+if (form) {
+    form.addEventListener('change', actualizarSeleccion);
+    actualizarSeleccion();
+}
+</script>
 
 </body>
 </html>

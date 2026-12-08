@@ -1,4 +1,3 @@
-
 const conexion = require('../database/db');
 
 const CATEGORIAS = ['comida', 'snack', 'bebida'];
@@ -34,9 +33,42 @@ function precioValido(valor) {
     return /^\d{1,8}(\.\d{1,2})?$/.test(texto);
 }
 
+// VALIDAR RUTAS DE FOTOGRAFÍAS
+
+function rutaImagen(valor, carpeta) {
+    if (valor === undefined) return undefined;
+
+    if (typeof valor !== 'string') return false;
+
+    const ruta = valor.trim();
+
+    if (!ruta) return null;
+
+    const prefijo = '/img/' + carpeta + '/';
+
+    if (ruta.length > 255 || !ruta.startsWith(prefijo)) {
+        return false;
+    }
+
+    const archivo = ruta.slice(prefijo.length);
+
+    if (
+        !/^[\p{L}\p{N}_ .-]+\.(png|jpe?g|webp|gif|avif)$/iu.test(archivo) ||
+        archivo.includes('..')
+    ) {
+        return false;
+    }
+
+    return ruta;
+}
+
 function validarIngrediente(body) {
     const nombre = String(body.nombre || '').trim();
     const categoria = body.categoria;
+
+    const imagen = rutaImagen(body.imagen, 'ingredientes');
+
+    if (imagen === false) return null;
 
     const precio_base = Number(body.precio_base);
     const precio_extra = Number(body.precio_extra);
@@ -74,6 +106,7 @@ function validarIngrediente(body) {
     return {
         nombre,
         categoria,
+        imagen,
         precio_base,
         precio_extra,
         tipos_producto,
@@ -89,6 +122,10 @@ function validarProducto(body) {
     const categoria = body.categoria;
     const precio = Number(body.precio);
     const tipo_producto_id = Number(body.tipo_producto_id);
+
+    const imagen = rutaImagen(body.imagen, 'productos');
+
+    if (imagen === false) return null;
 
     const ids = idsValidos(body.ingredientes);
     const obligatorios = idsValidos(body.obligatorios);
@@ -133,6 +170,7 @@ function validarProducto(body) {
         nombre,
         categoria,
         precio,
+        imagen,
         tipo_producto_id,
         ingredientes
     };
@@ -265,7 +303,8 @@ exports.getProductos = async (req, res) => {
                 pi.ingrediente_id,
                 pi.cantidad,
                 pi.tipo,
-                i.nombre
+                i.nombre,
+                i.imagen
             FROM producto_ingrediente pi
             INNER JOIN ingredientes i
                 ON i.id = pi.ingrediente_id
@@ -303,7 +342,7 @@ async function guardarProducto(req, res, productoId = null) {
 
     if (!datos) {
         return res.status(400).send(
-            'Verifica el producto, tipo, receta y cantidades.'
+            'Verifica el producto, tipo, receta, cantidades y ruta de fotografía.'
         );
     }
 
@@ -336,6 +375,7 @@ async function guardarProducto(req, res, productoId = null) {
 
         // Los sabores y aderezos se eligen en caja,
         // no forman parte de la receta base.
+
         const [validos] = await connection.query(`
             SELECT i.id, i.nombre, i.max_extra
             FROM ingredientes i
@@ -360,6 +400,7 @@ async function guardarProducto(req, res, productoId = null) {
         }
 
         // Verificar máximos también desde el servidor.
+
         for (const seleccionado of datos.ingredientes) {
             const ingrediente = validos.find(
                 ing => Number(ing.id) === seleccionado.ingrediente_id
@@ -379,20 +420,35 @@ async function guardarProducto(req, res, productoId = null) {
         let id = productoId;
 
         if (id !== null) {
-            const [resultado] = await connection.query(`
-                UPDATE productos
-                SET nombre = ?,
-                    precio = ?,
-                    categoria = ?,
-                    tipo_producto_id = ?
-                WHERE id = ?
-            `, [
+
+            const campos = [
+                'nombre = ?',
+                'precio = ?',
+                'categoria = ?',
+                'tipo_producto_id = ?'
+            ];
+
+            const parametrosProducto = [
                 datos.nombre,
                 datos.precio,
                 datos.categoria,
-                datos.tipo_producto_id,
-                id
-            ]);
+                datos.tipo_producto_id
+            ];
+
+            // Conservar la fotografía si no se envía el campo.
+
+            if (datos.imagen !== undefined) {
+                campos.push('imagen = ?');
+                parametrosProducto.push(datos.imagen);
+            }
+
+            parametrosProducto.push(id);
+
+            const [resultado] = await connection.query(`
+                UPDATE productos
+                SET ${campos.join(', ')}
+                WHERE id = ?
+            `, parametrosProducto);
 
             if (resultado.affectedRows === 0) {
                 throw errorDatos(
@@ -407,15 +463,24 @@ async function guardarProducto(req, res, productoId = null) {
             );
 
         } else {
+
             const [resultado] = await connection.query(`
                 INSERT INTO productos
-                    (nombre, precio, categoria, tipo_producto_id, activo)
-                VALUES (?, ?, ?, ?, 1)
+                    (
+                        nombre,
+                        precio,
+                        categoria,
+                        tipo_producto_id,
+                        imagen,
+                        activo
+                    )
+                VALUES (?, ?, ?, ?, ?, 1)
             `, [
                 datos.nombre,
                 datos.precio,
                 datos.categoria,
-                datos.tipo_producto_id
+                datos.tipo_producto_id,
+                datos.imagen ?? null
             ]);
 
             id = resultado.insertId;
@@ -447,6 +512,7 @@ async function guardarProducto(req, res, productoId = null) {
         return res.redirect('/admin/productos');
 
     } catch (error) {
+
         if (connection) {
             try {
                 await connection.rollback();
@@ -531,6 +597,7 @@ async function guardarCompatibilidades(
     }
 
     if (editar) {
+
         const [usos] = await connection.query(`
             SELECT DISTINCT p.tipo_producto_id, p.categoria
             FROM producto_ingrediente pi
@@ -609,6 +676,7 @@ exports.getIngredientes = async (req, res) => {
         });
 
     } catch (error) {
+
         console.error('Error al consultar ingredientes:', error);
 
         res.status(500).send(
@@ -626,9 +694,19 @@ async function crearIngrediente(datos) {
 
         const [resultado] = await connection.query(`
             INSERT INTO ingredientes
-                (nombre, categoria, precio_base, precio_extra,
-                 permite_extra, max_extra, es_sabor, es_aderezo, activo)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)
+                (
+                    nombre,
+                    categoria,
+                    precio_base,
+                    precio_extra,
+                    permite_extra,
+                    max_extra,
+                    es_sabor,
+                    es_aderezo,
+                    imagen,
+                    activo
+                )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
         `, [
             datos.nombre,
             datos.categoria,
@@ -637,7 +715,8 @@ async function crearIngrediente(datos) {
             datos.permite_extra,
             datos.max_extra,
             datos.es_sabor,
-            datos.es_aderezo
+            datos.es_aderezo,
+            datos.imagen ?? null
         ]);
 
         await guardarCompatibilidades(
@@ -651,6 +730,7 @@ async function crearIngrediente(datos) {
         return resultado.insertId;
 
     } catch (error) {
+
         if (connection) {
             try {
                 await connection.rollback();
@@ -658,6 +738,7 @@ async function crearIngrediente(datos) {
                 console.error(e);
             }
         }
+
         throw error;
 
     } finally {
@@ -672,15 +753,18 @@ exports.addIngrediente = async (req, res) => {
 
     if (!datos) {
         return res.status(400).send(
-            'Revisa los datos y tipos del ingrediente.'
+            'Revisa los datos, tipos y fotografía del ingrediente.'
         );
     }
 
     try {
+
         await crearIngrediente(datos);
+
         return res.redirect('/admin/ingredientes');
 
     } catch (error) {
+
         console.error(error);
 
         return res.status(error.status || 500).send(
@@ -702,20 +786,23 @@ exports.addIngredienteRapido = async (req, res) => {
 
     if (!datos) {
         return res.status(400).json({
-            error: 'Verifica los datos del ingrediente.'
+            error: 'Verifica los datos del ingrediente y su fotografía.'
         });
     }
 
     try {
+
         const id = await crearIngrediente(datos);
 
         return res.status(201).json({
             id,
             ...datos,
+            imagen: datos.imagen ?? null,
             tipos: datos.tipos_producto
         });
 
     } catch (error) {
+
         console.error(error);
 
         return res.status(error.status || 500).json({
@@ -741,21 +828,22 @@ exports.editIngrediente = async (req, res) => {
     let connection;
 
     try {
+
         connection = await conexion.promise().getConnection();
         await connection.beginTransaction();
 
-        const [resultado] = await connection.query(`
-            UPDATE ingredientes
-            SET nombre = ?,
-                categoria = ?,
-                precio_base = ?,
-                precio_extra = ?,
-                permite_extra = ?,
-                max_extra = ?,
-                es_sabor = ?,
-                es_aderezo = ?
-            WHERE id = ?
-        `, [
+        const campos = [
+            'nombre = ?',
+            'categoria = ?',
+            'precio_base = ?',
+            'precio_extra = ?',
+            'permite_extra = ?',
+            'max_extra = ?',
+            'es_sabor = ?',
+            'es_aderezo = ?'
+        ];
+
+        const parametros = [
             datos.nombre,
             datos.categoria,
             datos.precio_base,
@@ -763,9 +851,23 @@ exports.editIngrediente = async (req, res) => {
             datos.permite_extra,
             datos.max_extra,
             datos.es_sabor,
-            datos.es_aderezo,
-            id
-        ]);
+            datos.es_aderezo
+        ];
+
+        // Conservar la imagen si no se envía el campo.
+
+        if (datos.imagen !== undefined) {
+            campos.push('imagen = ?');
+            parametros.push(datos.imagen);
+        }
+
+        parametros.push(id);
+
+        const [resultado] = await connection.query(`
+            UPDATE ingredientes
+            SET ${campos.join(', ')}
+            WHERE id = ?
+        `, parametros);
 
         if (resultado.affectedRows === 0) {
             throw errorDatos(
@@ -786,6 +888,7 @@ exports.editIngrediente = async (req, res) => {
         return res.redirect('/admin/ingredientes');
 
     } catch (error) {
+
         if (connection) {
             try {
                 await connection.rollback();
@@ -816,7 +919,6 @@ exports.deleteIngrediente = (req, res) => {
         error => {
             if (error) {
                 console.error(error);
-
                 return res.status(500).send(
                     'Error al eliminar ingrediente'
                 );

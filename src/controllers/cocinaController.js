@@ -203,7 +203,7 @@ exports.getComandas = async (req, res) => {
                 ON r.id = a.reservacion_id
             INNER JOIN salones_evento s ON s.id = r.salon_id
 
-            WHERE r.estado = 'en_curso'
+            WHERE r.estado IN ('confirmada', 'en_curso')
               AND a.estado_preparacion IN
                   ('pendiente', 'preparando', 'listo')
 
@@ -261,7 +261,7 @@ exports.cambiarEstado = async (req, res) => {
                     a.${fecha} = NOW()
                 WHERE a.id = ?
                   AND a.estado_preparacion = ?
-                  AND r.estado = 'en_curso'
+                  AND r.estado IN ('confirmada', 'en_curso')
             `
             : `
                 UPDATE orden_detalles d

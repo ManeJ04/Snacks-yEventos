@@ -340,22 +340,39 @@ router.post(
 // ADMINISTRACIÓN DE PAQUETES DE ALIMENTOS
 // ==========================================
 
+// Consultar paquetes
 router.get(
     '/admin/eventos/paquetes',
     authController.isauthenticated,
     paquetesEventosController.getPaquetes
 );
 
+// Registrar paquete
 router.post(
     '/admin/eventos/paquetes/nuevo',
     authController.isauthenticated,
     paquetesEventosController.crearPaquete
 );
 
+// Editar paquete
 router.post(
     '/admin/eventos/paquetes/:id/editar',
     authController.isauthenticated,
     paquetesEventosController.editarPaquete
+);
+
+// Activar o desactivar paquete
+router.post(
+    '/admin/eventos/paquetes/:id/estado',
+    authController.isauthenticated,
+    paquetesEventosController.cambiarEstadoPaquete
+);
+
+// Eliminar paquete
+router.post(
+    '/admin/eventos/paquetes/:id/eliminar',
+    authController.isauthenticated,
+    paquetesEventosController.eliminarPaquete
 );
 
 // ==========================================
@@ -509,7 +526,7 @@ router.post(
 router.post(
     '/caja/brincolines/rentas/:id/devolver',
     authController.isauthenticated,
-    rentasBrincolinesController.devolverRenta
+    pagosBrincolinesController.devolverRenta
 );
 
 router.post(

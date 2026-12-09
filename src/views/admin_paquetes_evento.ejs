@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="es">
 <head>
@@ -35,9 +34,7 @@
             font: 14px 'Segoe UI', Arial, sans-serif;
         }
 
-        /* =================================
-           BARRA LATERAL
-        ================================= */
+        /* BARRA LATERAL */
 
         .sidebar {
             position: fixed;
@@ -149,9 +146,7 @@
             color: white;
         }
 
-        /* =================================
-           CONTENIDO PRINCIPAL
-        ================================= */
+        /* CONTENIDO PRINCIPAL */
 
         main {
             margin-left: 245px;
@@ -248,14 +243,13 @@
             padding: 22px;
         }
 
-        /* =================================
-           TARJETAS DE PAQUETES
-        ================================= */
+        /* TARJETAS DE PAQUETES */
 
         .paquetes-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 18px;
+            align-items: start;
         }
 
         .paquete-card {
@@ -320,8 +314,10 @@
         .producto-foto {
             width: 44px;
             height: 44px;
-            object-fit: cover;
+            object-fit: contain;
+            background: white;
             border-radius: 8px;
+            flex-shrink: 0;
         }
 
         .producto-icon {
@@ -380,9 +376,60 @@
             color: #788494;
         }
 
-        /* =================================
-           FORMULARIOS
-        ================================= */
+        /* ACCIONES */
+
+        .acciones-paquete {
+            display: grid;
+            gap: 9px;
+            margin-top: 18px;
+        }
+
+        .acciones-paquete form {
+            margin: 0;
+        }
+
+        .btn-accion {
+            width: 100%;
+            border-radius: 8px;
+            font-weight: 650;
+            font-size: 12px;
+            padding: 11px 14px;
+        }
+
+        .btn-activar {
+            background: #398261;
+            border: 1px solid #398261;
+            color: white;
+        }
+
+        .btn-activar:hover {
+            background: #2e6d50;
+            color: white;
+        }
+
+        .btn-desactivar {
+            background: #fff7e7;
+            border: 1px solid #ead8af;
+            color: #956b20;
+        }
+
+        .btn-desactivar:hover {
+            background: #ffedc9;
+            color: #956b20;
+        }
+
+        .btn-eliminar {
+            background: white;
+            color: #b44d4d;
+            border: 1px solid #e8bebe;
+        }
+
+        .btn-eliminar:hover {
+            background: #fce9e9;
+            color: #a43d3d;
+        }
+
+        /* FORMULARIOS */
 
         .form-label {
             font-size: 12px;
@@ -442,13 +489,13 @@
         }
 
         .cantidad-input {
-            width: 85px;
+            width: 75px;
             text-align: center;
             flex-shrink: 0;
         }
 
         .detalle-edicion {
-            margin-top: 18px;
+            margin-top: 12px;
         }
 
         .detalle-edicion summary {
@@ -575,9 +622,7 @@
         });
 %>
 
-<!-- =================================
-     BARRA LATERAL
-================================= -->
+<!-- BARRA LATERAL -->
 
 <nav class="sidebar">
 
@@ -603,10 +648,12 @@
         </a>
 
         <% if (configurados.length < 3) { %>
+
             <a href="#nuevoPaquete">
                 <span class="side-icon">＋</span>
                 Nuevo paquete
             </a>
+
         <% } %>
 
         <a href="/admin/brincolines">
@@ -649,6 +696,7 @@
     <header class="page-heading">
 
         <div>
+
             <span class="eyebrow">
                 Administración / Eventos
             </span>
@@ -656,15 +704,18 @@
             <h1>Paquetes de alimentos</h1>
 
             <p>
-                Configura los productos, cantidades y
-                precios de los paquetes para eventos.
+                Configura los productos, cantidades y precios
+                de los paquetes para eventos.
             </p>
+
         </div>
 
         <% if (configurados.length < 3) { %>
+
             <a href="#nuevoPaquete" class="btn btn-main">
                 + Nuevo paquete
             </a>
+
         <% } %>
 
     </header>
@@ -672,15 +723,19 @@
     <!-- MENSAJES -->
 
     <% if (mensaje) { %>
+
         <div class="alert alert-success">
             <%= mensaje %>
         </div>
+
     <% } %>
 
     <% if (error) { %>
+
         <div class="alert alert-danger">
             <%= error %>
         </div>
+
     <% } %>
 
     <!-- INDICADORES -->
@@ -696,19 +751,23 @@
 
         <div class="col-6 col-xl-3">
             <div class="metric-card">
+
                 <small>Paquetes activos</small>
 
-                <strong>
+                <strong class="text-success">
+
                     <%= configurados.filter(p =>
                         Number(p.activo) === 1
                     ).length %>
+
                 </strong>
+
             </div>
         </div>
 
         <div class="col-6 col-xl-3">
             <div class="metric-card">
-                <small>Borradores</small>
+                <small>Borradores / Inactivos</small>
                 <strong><%= borradores.length %></strong>
             </div>
         </div>
@@ -723,26 +782,25 @@
     </section>
 
     <div class="info-box mb-4">
-        Los nuevos paquetes permanecerán como borradores
-        hasta habilitar su integración con reservaciones.
-        Su precio será fijo y los ingredientes podrán
-        personalizarse desde caja una vez habilitada
-        esa funcionalidad.
+
+        Los paquetes activos se ofrecen para las reservaciones.
+        Puedes desactivarlos para modificar sus productos y precios.
+        Los paquetes utilizados en reservaciones deben conservarse.
+
     </div>
 
-    <!-- =================================
-         CATÁLOGO DE PAQUETES
-    ================================= -->
+    <!-- CATÁLOGO DE PAQUETES -->
 
     <section id="catalogoPaquetes" class="panel-card">
 
         <div class="panel-header">
+
             <h2>Catálogo de paquetes</h2>
 
             <p>
-                Consulta y modifica el contenido de
-                los tres paquetes de alimentos.
+                Consulta y administra los tres paquetes de alimentos.
             </p>
+
         </div>
 
         <div class="panel-body">
@@ -756,15 +814,12 @@
                     <h3>No hay paquetes configurados</h3>
 
                     <p>
-                        Registra tu primer paquete
-                        utilizando el formulario inferior.
+                        Registra tu primer paquete utilizando
+                        el formulario inferior.
                     </p>
 
-                    <a href="#nuevoPaquete"
-                       class="btn btn-main">
-
+                    <a href="#nuevoPaquete" class="btn btn-main">
                         Registrar paquete
-
                     </a>
 
                 </div>
@@ -794,16 +849,14 @@
                                     <% } else { %>
 
                                         <span class="estado estado-borrador">
-                                            Borrador
+                                            Inactivo
                                         </span>
 
                                     <% } %>
 
                                 </div>
 
-                                <h3>
-                                    <%= paquete.nombre %>
-                                </h3>
+                                <h3><%= paquete.nombre %></h3>
 
                                 <div class="paquete-precio">
                                     <%= formatoPrecio(paquete.precio_alimentos) %>
@@ -812,7 +865,9 @@
                                 <small>Precio fijo del paquete</small>
 
                                 <p class="paquete-descripcion">
+
                                     <%= paquete.descripcion || 'Sin descripción' %>
+
                                 </p>
 
                             </div>
@@ -820,6 +875,14 @@
                             <div class="paquete-body">
 
                                 <h4>Productos incluidos</h4>
+
+                                <% if (paquete.productos.length === 0) { %>
+
+                                    <p class="text-muted">
+                                        No tiene productos registrados.
+                                    </p>
+
+                                <% } %>
 
                                 <% paquete.productos.forEach(producto => { %>
 
@@ -874,6 +937,71 @@
                                     <% } else { %>
 
                                         No incluye loza
+
+                                    <% } %>
+
+                                </div>
+
+                                <!-- ACCIONES DEL PAQUETE -->
+
+                                <div class="acciones-paquete">
+
+                                    <% if (Number(paquete.activo) === 1) { %>
+
+                                        <!-- DESACTIVAR -->
+
+                                        <form
+                                            method="POST"
+                                            action="/admin/eventos/paquetes/<%= paquete.id %>/estado"
+                                            onsubmit="return confirm('¿Deseas desactivar este paquete para nuevas reservaciones?')"
+                                        >
+
+                                            <input
+                                                type="hidden"
+                                                name="activo"
+                                                value="0"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-accion btn-desactivar"
+                                            >
+                                                Desactivar paquete
+                                            </button>
+
+                                        </form>
+
+                                        <small class="text-muted text-center">
+
+                                            Desactiva el paquete para editarlo
+                                            o eliminarlo.
+
+                                        </small>
+
+                                    <% } else { %>
+
+                                        <!-- ACTIVAR -->
+
+                                        <form
+                                            method="POST"
+                                            action="/admin/eventos/paquetes/<%= paquete.id %>/estado"
+                                            onsubmit="return confirm('¿Deseas activar este paquete?')"
+                                        >
+
+                                            <input
+                                                type="hidden"
+                                                name="activo"
+                                                value="1"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-accion btn-activar"
+                                            >
+                                                Activar paquete
+                                            </button>
+
+                                        </form>
 
                                     <% } %>
 
@@ -972,9 +1100,8 @@
 
                                                 <div class="alert alert-warning">
 
-                                                    Los productos inactivos
-                                                    no se incluirán al
-                                                    guardar la edición.
+                                                    Los productos inactivos no
+                                                    se incluirán al guardar.
 
                                                 </div>
 
@@ -999,6 +1126,24 @@
                                                 %>
 
                                                     <div class="producto-opcion">
+
+                                                        <% if (producto.imagen) { %>
+
+                                                            <img
+                                                                src="<%= producto.imagen %>"
+                                                                class="producto-foto"
+                                                                alt="<%= producto.nombre %>"
+                                                                loading="lazy"
+                                                                onerror="this.hidden = true"
+                                                            >
+
+                                                        <% } else { %>
+
+                                                            <div class="producto-icon">
+                                                                🍽️
+                                                            </div>
+
+                                                        <% } %>
 
                                                         <div class="producto-info">
 
@@ -1047,6 +1192,24 @@
 
                                     </details>
 
+                                    <!-- ELIMINAR PAQUETE -->
+
+                                    <form
+                                        method="POST"
+                                        action="/admin/eventos/paquetes/<%= paquete.id %>/eliminar"
+                                        class="mt-2"
+                                        onsubmit="return confirm('¿Seguro que deseas eliminar este paquete permanentemente?')"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-accion btn-eliminar"
+                                        >
+                                            Eliminar paquete
+                                        </button>
+
+                                    </form>
+
                                 <% } %>
 
                             </div>
@@ -1063,9 +1226,7 @@
 
     </section>
 
-    <!-- =================================
-         REGISTRAR NUEVO PAQUETE
-    ================================= -->
+    <!-- REGISTRAR NUEVO PAQUETE -->
 
     <% if (configurados.length < 3) { %>
 
@@ -1076,8 +1237,7 @@
                 <h2>Registrar nuevo paquete</h2>
 
                 <p>
-                    Define el precio y selecciona los
-                    alimentos incluidos.
+                    Define el precio y selecciona los alimentos incluidos.
                 </p>
 
             </div>
@@ -1189,10 +1349,8 @@
 
                             <small class="text-muted">
 
-                                Escribe cuántas unidades
-                                incluye el paquete.
-                                Deja en 0 los productos
-                                que no deseas agregar.
+                                Escribe cuántas unidades incluye el paquete.
+                                Deja en 0 los productos que no deseas agregar.
 
                             </small>
 
@@ -1286,9 +1444,10 @@
                     <div class="info-box mt-4">
 
                         El precio del paquete es independiente
-                        de los precios individuales de los
-                        productos. El paquete se guardará
-                        como borrador.
+                        de los precios individuales de los productos.
+
+                        El paquete se guardará como borrador.
+                        Después podrás activarlo desde el catálogo.
 
                     </div>
 
@@ -1314,17 +1473,16 @@
 
         <div class="info-box mb-4">
 
-            Ya tienes configurados los tres paquetes
-            de alimentos. Puedes editar los borradores
-            desde el catálogo.
+            Ya tienes configurados los tres paquetes de alimentos.
+            Puedes desactivarlos para editarlos.
+            Para registrar otro paquete deberás eliminar uno
+            que no tenga reservaciones asociadas.
 
         </div>
 
     <% } %>
 
-    <!-- =================================
-         PAQUETES ANTERIORES
-    ================================= -->
+    <!-- PAQUETES ANTERIORES -->
 
     <section class="panel-card">
 
@@ -1333,9 +1491,10 @@
             <h2>Paquetes anteriores</h2>
 
             <p>
-                Se conservan para mantener la
-                compatibilidad con las reservaciones
-                existentes.
+
+                Se conservan para mantener la compatibilidad
+                con las reservaciones existentes.
+
             </p>
 
         </div>

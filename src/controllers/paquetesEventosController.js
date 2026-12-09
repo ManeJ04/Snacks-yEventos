@@ -417,3 +417,209 @@ exports.editarPaquete = async (req, res) => {
         if (db) db.release();
     }
 };
+// ==========================================
+// ACTIVAR O DESACTIVAR PAQUETE
+// ==========================================
+
+exports.cambiarEstadoPaquete = async (req, res) => {
+    if (!esAdmin(req, res)) return;
+
+    let db;
+
+    try {
+        const id = Number(req.params.id);
+        const estado = String(req.body.activo);
+
+        if (!Number.isSafeInteger(id) || id <= 0) {
+            throw errorDatos('Paquete inválido.');
+        }
+
+        if (!['0', '1'].includes(estado)) {
+            throw errorDatos('Estado inválido.');
+        }
+
+        const activo = Number(estado);
+
+        db = await conexion.promise().getConnection();
+
+        await db.beginTransaction();
+
+        const [paquetes] = await db.query(`
+            SELECT *
+            FROM paquetes_evento
+            WHERE id = ?
+            FOR UPDATE
+        `, [id]);
+
+        if (paquetes.length === 0) {
+            throw errorDatos('Paquete no encontrado.');
+        }
+
+        const paquete = paquetes[0];
+
+        if (
+            Number(paquete.con_alimentos) !== 1 ||
+            paquete.precio_alimentos === null
+        ) {
+            throw errorDatos(
+                'No puedes modificar un paquete anterior.'
+            );
+        }
+
+        // Validar productos antes de activar
+        if (activo === 1) {
+
+            const [productos] = await db.query(`
+                SELECT producto_id, cantidad
+                FROM paquete_evento_productos
+                WHERE paquete_id = ?
+                FOR UPDATE
+            `, [id]);
+
+            if (
+                productos.length === 0 ||
+                productos.some(p => Number(p.cantidad) <= 0)
+            ) {
+                throw errorDatos(
+                    'El paquete debe tener productos válidos.'
+                );
+            }
+
+            await validarProductos(db, productos);
+        }
+
+        await db.query(`
+            UPDATE paquetes_evento
+            SET activo = ?
+            WHERE id = ?
+        `, [activo, id]);
+
+        await db.commit();
+
+        return regresar(
+            res,
+            activo === 1
+                ? 'Paquete activado correctamente.'
+                : 'Paquete desactivado correctamente.',
+            true
+        );
+
+    } catch (error) {
+
+        if (db) {
+            await db.rollback().catch(console.error);
+        }
+
+        console.error(
+            'Error al cambiar estado del paquete:',
+            error
+        );
+
+        return regresar(
+            res,
+            error.status
+                ? error.message
+                : 'No se pudo cambiar el estado del paquete.'
+        );
+
+    } finally {
+        if (db) db.release();
+    }
+};
+// ELIMINAR PAQUETE
+exports.eliminarPaquete = async (req, res) => {
+    if (!esAdmin(req, res)) return;
+
+    let db;
+
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isSafeInteger(id) || id <= 0) {
+            throw errorDatos('Paquete inválido.');
+        }
+
+        db = await conexion.promise().getConnection();
+        await db.beginTransaction();
+
+        const [paquetes] = await db.query(`
+            SELECT *
+            FROM paquetes_evento
+            WHERE id = ?
+            FOR UPDATE
+        `, [id]);
+
+        if (!paquetes.length) {
+            throw errorDatos('Paquete no encontrado.');
+        }
+
+        const paquete = paquetes[0];
+
+        if (
+            Number(paquete.con_alimentos) !== 1 ||
+            paquete.precio_alimentos === null
+        ) {
+            throw errorDatos('No puedes eliminar un paquete anterior.');
+        }
+
+        if (Number(paquete.activo) === 1) {
+            throw errorDatos('Desactiva el paquete antes de eliminarlo.');
+        }
+
+        // Comprobar referencias mediante llaves foráneas
+        const [referencias] = await db.query(`
+            SELECT TABLE_NAME, COLUMN_NAME
+            FROM information_schema.KEY_COLUMN_USAGE
+            WHERE REFERENCED_TABLE_SCHEMA = DATABASE()
+            AND REFERENCED_TABLE_NAME = 'paquetes_evento'
+            AND REFERENCED_COLUMN_NAME = 'id'
+            AND TABLE_NAME <> 'paquete_evento_productos'
+            AND TABLE_SCHEMA = DATABASE()
+        `);
+
+        for (const referencia of referencias) {
+            const [registros] = await db.query(
+                'SELECT 1 FROM ?? WHERE ?? = ? LIMIT 1 FOR UPDATE',
+                [referencia.TABLE_NAME, referencia.COLUMN_NAME, id]
+            );
+
+            if (registros.length) {
+                throw errorDatos(
+                    'No puedes eliminar un paquete utilizado en reservaciones.'
+                );
+            }
+        }
+
+        await db.query(`
+            DELETE FROM paquete_evento_productos
+            WHERE paquete_id = ?
+        `, [id]);
+
+        await db.query(`
+            DELETE FROM paquetes_evento
+            WHERE id = ?
+        `, [id]);
+
+        await db.commit();
+
+        return regresar(res, 'Paquete eliminado correctamente.', true);
+
+    } catch (error) {
+
+        if (db) {
+            await db.rollback().catch(console.error);
+        }
+
+        console.error(error);
+
+        return regresar(
+            res,
+            error.status
+                ? error.message
+                : 'No se pudo eliminar el paquete.'
+        );
+
+    } finally {
+        if (db) db.release();
+    }
+};

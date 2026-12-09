@@ -270,13 +270,14 @@ exports.getControlEvento = async (req, res) => {
                 ) AS verificado_texto,
 
                 CASE
-                    WHEN NOW() >= r.inicio AND NOW() < r.fin
-                    THEN 1 ELSE 0
+                WHEN NOW() >= DATE_SUB(r.inicio, INTERVAL 30 MINUTE)
+                AND NOW() < r.fin
+                THEN 1 ELSE 0
                 END AS dentro_horario,
 
                 CASE
-                    WHEN NOW() >= r.fin
-                    THEN 1 ELSE 0
+                WHEN NOW() >= r.fin
+                THEN 1 ELSE 0
                 END AS horario_terminado
 
             FROM reservaciones_evento r
@@ -474,7 +475,7 @@ exports.iniciarEvento = async (req, res) => {
                 responsable_verificado_por = ?
             WHERE id = ?
               AND estado = 'confirmada'
-              AND NOW() >= inicio
+              AND NOW() >= DATE_SUB(inicio, INTERVAL 30 MINUTE)
               AND NOW() < fin
         `, [req.usuario.id, id]);
 
